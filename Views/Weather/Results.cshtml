@@ -1,0 +1,428 @@
+@using System.Globalization
+@using System.Text.Json
+@model SmartWeatherSystem.Models.Weather.WeatherDisplayViewModel
+@{
+    ViewData["Title"] = "Weather Forecast";
+    const string UnitLabel = "C";
+    var chartLabels = Model.Forecast.Select(day => day.Date.ToString("ddd")).ToList();
+    var tempHighs = Model.Forecast.Select(day => Math.Round(day.High, 1)).ToList();
+    var tempLows = Model.Forecast.Select(day => Math.Round(day.Low, 1)).ToList();
+    var hourlyLabels = Model.HourlyForecast.Select(item => item.Time).ToList();
+    var hourlyHumidity = Model.HourlyForecast.Select(item => Math.Round(item.Humidity, 1)).ToList();
+    var hourlyWind = Model.HourlyForecast.Select(item => Math.Round(item.WindSpeed, 1)).ToList();
+    string NumberValue(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
+}
+
+<section class="dashboard-shell @Model.ThemeClass" data-condition="@Model.Current?.ConditionCode">
+    <div class="dashboard-overlay" id="loadingOverlay" aria-hidden="true">
+        <div class="spinner-border text-light" role="status"></div>
+        <span>Loading weather...</span>
+    </div>
+
+    <div class="container py-4">
+        <section class="dashboard-toolbar card-soft mb-3">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Weather Forecast</h1>
+                <p class="mb-0 text-body-secondary">Plan from the 5-day outlook first, then check today's details.</p>
+            </div>
+            <div class="toolbar-actions">
+                <select class="form-select language-select" id="languageSelect" aria-label="Language">
+                    <option value="en">English</option>
+                    <option value="zu">isiZulu</option>
+                    <option value="af">Afrikaans</option>
+                </select>
+                <button class="btn btn-outline-dark" id="themeToggle" type="button">Theme</button>
+                <div class="btn-group" role="group" aria-label="Temperature unit">
+                    <button class="btn btn-outline-dark unit-btn" type="button" data-unit="C">C</button>
+                    <button class="btn btn-outline-dark unit-btn" type="button" data-unit="F">F</button>
+                    <button class="btn btn-outline-dark unit-btn" type="button" data-unit="K">K</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="small text-body-secondary mb-2" id="locationStatus"></div>
+
+        <form class="weather-search mb-3" asp-controller="Weather" asp-action="Search" method="get" id="weatherSearchForm">
+            <label class="form-label fw-semibold" for="city">Search city</label>
+            <div class="modern-search-row">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text">🔍</span>
+                    <input class="form-control" id="city" name="city" type="search" value="@Model.CityQuery" placeholder="Search city..." required maxlength="80" />
+                    <button class="btn btn-outline-primary" id="voiceSearchBtn" type="button" aria-label="Voice search">🎤</button>
+                </div>
+                <button class="btn btn-outline-primary" id="useLocationBtn" type="button">📍 Current Location</button>
+                <button class="btn btn-primary" type="submit">Search</button>
+            </div>
+            <div class="small text-body-secondary mt-2" id="voiceStatus"></div>
+        </form>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Message))
+        {
+            <div class="alert alert-warning" role="alert">@Model.Message</div>
+        }
+
+        @if (Model.Current is not null)
+        {
+            <div id="weatherAlerts" class="alert-stack"></div>
+
+            <section class="weather-hero-slider card-soft mb-3" id="weatherHeroSlider">
+                <article class="weather-slide active">
+                    <div>
+                        <span class="section-kicker" id="timeGreeting">Good Day</span>
+                        <h2 class="display-6 fw-bold mb-2">@Model.Current.CityName</h2>
+                        <p class="mb-2 place-clean">📍 @Model.Current.CityName@if (!string.IsNullOrWhiteSpace(Model.Current.Country)) { <text>, @Model.Current.Country</text> }</p>
+                        <p class="lead mb-0">@Model.Current.Description</p>
+                    </div>
+                    <div class="hero-weather-art">
+                        <img class="weather-icon-large animated-weather-icon premium-weather-icon" src="@Model.Current.IconUrl" alt="@Model.Current.Description icon" />
+                    </div>
+                    <div class="hero-temp-block">
+                        <span class="temperature-value" data-celsius="@NumberValue(Model.Current.Temperature)">@Model.Current.Temperature.ToString("0")&deg;@UnitLabel</span>
+                        <small>Feels like <span class="temperature-value-inline" data-celsius="@NumberValue(Model.Current.FeelsLike)">@Model.Current.FeelsLike.ToString("0")&deg;@UnitLabel</span></small>
+                    </div>
+                </article>
+                <article class="weather-slide">
+                    <div>
+                        <span class="section-kicker">Weather Advice</span>
+                        <h2 class="h3 fw-bold mb-2">
+                            @(Model.Current.ConditionCode >= 300 && Model.Current.ConditionCode < 600 ? "Rain Expected" : "Smart Forecast")
+                        </h2>
+                        <p class="lead mb-0">
+                            @if (Model.Current.ConditionCode >= 300 && Model.Current.ConditionCode < 600)
+                            {
+                                <text>Carry an umbrella and allow extra travel time.</text>
+                            }
+                            else if (Model.Current.Temperature >= 30)
+                            {
+                                <text>Hydrate well and use sun protection outdoors.</text>
+                            }
+                            else
+                            {
+                                <text>Perfect day for normal outdoor activities.</text>
+                            }
+                        </p>
+                    </div>
+                    <div class="hero-stat-pill">
+                        <span>Humidity</span>
+                        <strong>@Model.Current.Humidity%</strong>
+                    </div>
+                    <div class="hero-stat-pill">
+                        <span>Wind</span>
+                        <strong>@Model.Current.WindSpeed.ToString("0.0") m/s</strong>
+                    </div>
+                </article>
+                <article class="weather-slide">
+                    <div>
+                        <span class="section-kicker">Sun and Air</span>
+                        <h2 class="h3 fw-bold mb-2">Today's Rhythm</h2>
+                        <p class="lead mb-0">Sunrise, sunset, air quality, and visibility at a glance.</p>
+                    </div>
+                    <div class="hero-stat-pill">
+                        <span>Sunrise</span>
+                        <strong>@Model.Current.Sunrise</strong>
+                    </div>
+                    <div class="hero-stat-pill">
+                        <span>Sunset</span>
+                        <strong>@Model.Current.Sunset</strong>
+                    </div>
+                </article>
+                <div class="slide-dots" aria-hidden="true">
+                    <span class="active"></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </section>
+
+            <section class="quick-action-row mb-3">
+                <button class="btn btn-outline-primary" id="useLocationQuickBtn" type="button">📍 Current Location</button>
+                <button class="btn btn-outline-primary" id="saveFavouriteBtn" type="button" data-city="@Model.Current.CityName">❤️ Save City</button>
+                <button class="btn btn-outline-primary" id="quickShareWeatherBtn" type="button">📤 Share Weather</button>
+                <a class="btn btn-outline-primary" asp-controller="Weather" asp-action="Maps">🗺 Open Map</a>
+            </section>
+
+            <section class="quick-action-row mb-3 menu-only-section" id="reportActions">
+                <button class="btn btn-outline-dark" id="printReportBtn" type="button">📄 Print PDF</button>
+                <button class="btn btn-outline-dark" id="downloadSummaryBtn" type="button">📊 Summary</button>
+            </section>
+
+            <section class="card-soft p-3 mb-3 priority-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">Main Forecast</span>
+                        <h2 class="h3 fw-bold mb-0">5-Day Forecast</h2>
+                    </div>
+                    <span class="text-body-secondary small">Daily high, low, and dominant condition</span>
+                </div>
+                <div class="forecast-focus-grid">
+                    @foreach (var day in Model.Forecast)
+                    {
+                        <article class="forecast-card forecast-card-large">
+                            <time datetime="@day.Date.ToString("yyyy-MM-dd")">@day.Date.ToString("ddd, dd MMM")</time>
+                            <img src="@day.IconUrl" alt="@day.Description icon" />
+                            <strong>
+                                <span class="temperature-value-inline" data-celsius="@NumberValue(day.High)">@day.High.ToString("0")&deg;@UnitLabel</span>
+                                /
+                                <span class="temperature-value-inline" data-celsius="@NumberValue(day.Low)">@day.Low.ToString("0")&deg;@UnitLabel</span>
+                            </strong>
+                            <span>@day.Description</span>
+                        </article>
+                    }
+                </div>
+            </section>
+
+            <section class="current-summary card-soft mb-3 visually-hidden" id="weatherReport"
+                     data-city="@Model.Current.CityName"
+                     data-temp="@NumberValue(Model.Current.Temperature)"
+                     data-feels="@NumberValue(Model.Current.FeelsLike)"
+                     data-condition="@Model.Current.Description"
+                     data-wind="@NumberValue(Model.Current.WindSpeed)"
+                     data-humidity="@Model.Current.Humidity">
+                <div>
+                    <span class="section-kicker">Today</span>
+                    <h2 class="h3 fw-bold mb-1">@Model.Current.CityName</h2>
+                    @if (Model.Current.IsBrowserLocation && !string.IsNullOrWhiteSpace(Model.Current.ExactLocationName))
+                    {
+                        <p class="exact-location mb-2">@Model.Current.ExactLocationName</p>
+                    }
+                    <div class="place-stack mb-2">
+                        @if (!string.IsNullOrWhiteSpace(Model.Current.State))
+                        {
+                            <span>@Model.Current.State</span>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.Current.Country))
+                        {
+                            <span>@Model.Current.Country</span>
+                        }
+                        <span>@Model.Current.CurrentDate</span>
+                        <span>@Model.Current.CurrentTime</span>
+                    </div>
+                    <p class="condition-text mb-2">@Model.Current.Description</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        @if (Model.FromCache)
+                        {
+                            <span class="badge text-bg-light border">Loaded from cache</span>
+                        }
+                        @if (Model.IsDemoData)
+                        {
+                            <span class="badge text-bg-warning border">Demo data - add a real API key for live weather</span>
+                        }
+                        <span class="badge text-bg-light border">Updated @Model.RetrievedAt?.ToLocalTime().ToString("HH:mm")</span>
+                    </div>
+                </div>
+                <img class="weather-icon-large animated-weather-icon" src="@Model.Current.IconUrl" alt="@Model.Current.Description icon" />
+                <div class="temperature-readout compact-temp">
+                    <span class="temperature-value" data-celsius="@NumberValue(Model.Current.Temperature)">@Model.Current.Temperature.ToString("0")&deg;@UnitLabel</span>
+                    <small>Feels like <span class="temperature-value-inline" data-celsius="@NumberValue(Model.Current.FeelsLike)">@Model.Current.FeelsLike.ToString("0")&deg;@UnitLabel</span></small>
+                </div>
+            </section>
+
+            <section class="insight-grid mb-3 visually-hidden">
+                <article class="card-soft p-3">
+                    <span class="section-kicker">Smart Insight</span>
+                    <h2 class="h5 fw-bold">Weather Advice</h2>
+                    <p class="mb-0">
+                        @if (Model.Current.ConditionCode >= 300 && Model.Current.ConditionCode < 600)
+                        {
+                            <text>Rain is likely, so keep an umbrella nearby and plan extra travel time.</text>
+                        }
+                        else if (Model.Current.WindSpeed >= 10)
+                        {
+                            <text>Winds are strong today. Outdoor plans may need extra caution.</text>
+                        }
+                        else if (Model.Current.Temperature >= 30)
+                        {
+                            <text>It is warm today. Hydrate well and use sun protection outdoors.</text>
+                        }
+                        else
+                        {
+                            <text>Conditions look comfortable for normal outdoor activities.</text>
+                        }
+                    </p>
+                </article>
+                <article class="card-soft p-3">
+                    <span class="section-kicker">Suggestion</span>
+                    <h2 class="h5 fw-bold">What To Carry</h2>
+                    <p class="mb-0">
+                        @if (Model.Current.ConditionCode >= 300 && Model.Current.ConditionCode < 600)
+                        {
+                            <text>Umbrella, light jacket, and waterproof shoes.</text>
+                        }
+                        else if (Model.Current.Temperature >= 28)
+                        {
+                            <text>Hat, sunscreen, water bottle, and short sleeves.</text>
+                        }
+                        else if (Model.Current.Temperature <= 12)
+                        {
+                            <text>Warm jacket, scarf, and closed shoes.</text>
+                        }
+                        else
+                        {
+                            <text>Comfortable layers and a light jacket for later.</text>
+                        }
+                    </p>
+                </article>
+            </section>
+
+            <section class="card-soft p-3 mb-3 assistant-panel chatbot-panel" id="assistantPanel">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">AI Weather Assistant</span>
+                        <h2 class="h4 fw-bold mb-0">Weather AI</h2>
+                    </div>
+                </div>
+                <div class="bot-intro">
+                    <div class="bot-avatar">🤖</div>
+                    <div class="bot-bubble">
+                        <strong>Hello</strong>
+                        <span>How can I help with your weather plans today?</span>
+                    </div>
+                </div>
+                <div class="suggestion-chips mb-3">
+                    <button type="button" data-question="Will it rain tomorrow?">💬 Will it rain tomorrow?</button>
+                    <button type="button" data-question="Best day to wash clothes?">💬 Best day to wash clothes?</button>
+                    <button type="button" data-question="Is it safe to travel?">💬 Is it safe to travel?</button>
+                    <button type="button" data-question="I am going to Cape Town in 10 days. What should I expect?">💬 Cape Town trip?</button>
+                </div>
+                <div class="input-group input-group-lg">
+                    <input class="form-control" id="assistantQuestion" type="text" placeholder="I am going to Cape Town in 10 days. What should I expect?" />
+                    <button class="btn btn-primary" id="askAssistantBtn" type="button">Ask</button>
+                </div>
+                <div class="assistant-answer bot-answer mt-3" id="assistantAnswer">Ask anything about weather, climate, forecasts, trips, clothing, rain, wind, or outdoor activities.</div>
+            </section>
+
+            <section class="card-soft p-3 mb-3">
+                <div class="section-heading">
+                    <h2 class="h4 fw-bold mb-0">Today's Highlights</h2>
+                    <span class="text-body-secondary small">Only the most useful readings at a glance</span>
+                </div>
+                <div class="metric-grid compact-metrics">
+                    <div class="metric-tile highlight-card"><span>Feels Like</span><strong class="temperature-value-inline" data-celsius="@NumberValue(Model.Current.FeelsLike)">@Model.Current.FeelsLike.ToString("0")&deg;@UnitLabel</strong></div>
+                    <div class="metric-tile"><span>Wind Speed</span><strong>@Model.Current.WindSpeed.ToString("0.0") m/s</strong></div>
+                    <div class="metric-tile"><span>Humidity</span><strong>@Model.Current.Humidity%</strong></div>
+                    <div class="metric-tile"><span>Sunrise</span><strong>@Model.Current.Sunrise</strong></div>
+                    <div class="metric-tile"><span>Sunset</span><strong>@Model.Current.Sunset</strong></div>
+                    <div class="metric-tile"><span>Air Quality</span><strong>@Model.Current.AirQuality</strong></div>
+                    <div class="metric-tile"><span>UV Index</span><strong>@Model.Current.UvIndex</strong></div>
+                    <div class="metric-tile"><span>Visibility</span><strong>@Model.Current.VisibilityKm.ToString("0.0") km</strong></div>
+                </div>
+            </section>
+
+            <section class="card-soft p-3 mb-3">
+                <div class="section-heading">
+                    <h2 class="h4 fw-bold mb-0">Good Day For</h2>
+                    <span class="text-body-secondary small">Activity suitability</span>
+                </div>
+                <div class="activity-grid">
+                    <div class="activity-chip">Walking <strong>Great</strong></div>
+                    <div class="activity-chip">Cycling <strong>Good</strong></div>
+                    <div class="activity-chip">Running <strong>@(Model.Current.WindSpeed > 10 ? "Caution" : "Good")</strong></div>
+                    <div class="activity-chip">Driving <strong>@(Model.Current.ConditionCode >= 300 && Model.Current.ConditionCode < 600 ? "Careful" : "Good")</strong></div>
+                    <div class="activity-chip">Picnic <strong>@(Model.Current.ConditionCode == 800 ? "Excellent" : "Maybe")</strong></div>
+                </div>
+            </section>
+
+            <section class="card-soft p-3 mb-3">
+                <div class="section-heading">
+                    <h2 class="h4 fw-bold mb-0">Hourly Forecast</h2>
+                    <span class="small text-body-secondary">Next 36 hours</span>
+                </div>
+                <div class="hourly-strip">
+                    @foreach (var item in Model.HourlyForecast)
+                    {
+                        <article class="hourly-card">
+                            <time>@item.Time</time>
+                            <img src="@item.IconUrl" alt="@item.Description icon" />
+                            <strong class="temperature-value" data-celsius="@NumberValue(item.Temperature)">@item.Temperature.ToString("0")&deg;@UnitLabel</strong>
+                        </article>
+                    }
+                </div>
+            </section>
+
+            <section class="row g-3 mb-3 secondary-section visually-hidden">
+                <div class="col-lg-7">
+                    <div class="card-soft p-3 h-100">
+                        <h2 class="h4 fw-bold mb-3">Trends</h2>
+                        <canvas id="temperatureChart" height="130"></canvas>
+                        <canvas id="conditionsChart" class="mt-4" height="110"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card-soft p-3 h-100">
+                        <h2 class="h4 fw-bold mb-3">Map</h2>
+                        <div id="weatherMap"
+                             data-lat="@Model.Current.Latitude.ToString(CultureInfo.InvariantCulture)"
+                             data-lon="@Model.Current.Longitude.ToString(CultureInfo.InvariantCulture)"
+                             data-city="@Model.Current.CityName"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="personal-section card-soft p-3 menu-only-section" id="savedCitiesPanel">
+                <div class="section-heading">
+                    <h2 class="h4 fw-bold mb-0">Saved and Recent Cities</h2>
+                    @if (Model.Current is not null)
+                    {
+                        <button class="btn btn-sm btn-outline-primary" type="button" data-city="@Model.Current.CityName">Add current city</button>
+                    }
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <span class="sidebar-title">Favourites</span>
+                        <div class="link-list horizontal-list" id="favouritesList"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="sidebar-title">Recent Searches</span>
+                        <div class="link-list horizontal-list" id="recentSearchesList"></div>
+                    </div>
+                </div>
+            </section>
+        }
+    </div>
+
+    <div class="quick-actions">
+        <button class="quick-action-fab" id="quickActionFab" type="button" aria-expanded="false" aria-controls="quickActionMenu">+</button>
+        <div class="quick-action-menu" id="quickActionMenu" aria-hidden="true">
+            <button type="button" data-action="search">Search City</button>
+            <button type="button" data-action="location">Current Location</button>
+            <button type="button" data-action="favourite">Add Favourite</button>
+            <button type="button" data-action="share">Share Weather</button>
+            <button type="button" data-action="refresh">Refresh Weather</button>
+        </div>
+    </div>
+
+    <div class="share-card-modal" id="shareCardModal" aria-hidden="true">
+        <div class="share-card-panel">
+            <div class="section-heading">
+                <h2 class="h4 fw-bold mb-0">Share Weather Card</h2>
+                <button class="btn btn-sm btn-outline-dark" id="closeShareCardBtn" type="button">Close</button>
+            </div>
+            <canvas id="shareWeatherCanvas" width="900" height="1200"></canvas>
+            <div class="d-flex gap-2 mt-3">
+                <button class="btn btn-primary" id="downloadShareCardBtn" type="button">Download Card</button>
+                <button class="btn btn-outline-dark" id="nativeShareCardBtn" type="button">Share</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        window.weatherDashboardData = {
+            city: @Html.Raw(JsonSerializer.Serialize(Model.Current?.CityName ?? Model.CityQuery ?? "")),
+            conditionCode: @(Model.Current?.ConditionCode ?? 0),
+            temperature: @(Model.Current?.Temperature.ToString(CultureInfo.InvariantCulture) ?? "0"),
+            windSpeed: @(Model.Current?.WindSpeed.ToString(CultureInfo.InvariantCulture) ?? "0"),
+            humidity: @(Model.Current?.Humidity.ToString(CultureInfo.InvariantCulture) ?? "0"),
+            chartLabels: @Html.Raw(JsonSerializer.Serialize(chartLabels)),
+            tempHighs: @Html.Raw(JsonSerializer.Serialize(tempHighs)),
+            tempLows: @Html.Raw(JsonSerializer.Serialize(tempLows)),
+            hourlyLabels: @Html.Raw(JsonSerializer.Serialize(hourlyLabels)),
+            hourlyHumidity: @Html.Raw(JsonSerializer.Serialize(hourlyHumidity)),
+            hourlyWind: @Html.Raw(JsonSerializer.Serialize(hourlyWind))
+        };
+    </script>
+}
+

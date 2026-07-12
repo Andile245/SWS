@@ -1,0 +1,1339 @@
+const storageKeys = {
+  theme: "smart-weather-theme",
+  unit: "smart-weather-unit",
+  favourites: "smart-weather-favourites",
+  recent: "smart-weather-recent",
+  language: "smart-weather-language"
+};
+
+const translations = {
+  en: {
+    search: "Search",
+    useLocation: "Use My Location",
+    compare: "Compare",
+    listening: "Listening... try saying: weather in Durban",
+    voiceUnsupported: "Voice search is not supported in this browser.",
+    locationUnavailable: "Location is not available in this browser.",
+    requestingLocation: "Requesting location permission...",
+    permissionDenied: "Location permission was denied.",
+    locationFailed: "Your location could not be detected.",
+    heard: "Heard",
+    voiceFailed: "Voice search could not hear clearly. Please try again.",
+    noFavourites: "No favourite cities yet.",
+    noRecent: "No recent searches yet."
+  },
+  zu: {
+    search: "Sesha",
+    useLocation: "Sebenzisa Indawo Yami",
+    compare: "Qhathanisa",
+    listening: "Ngilalele... zama ukuthi: weather in Durban",
+    voiceUnsupported: "Ukusesha ngezwi akusekelwa kulesi siphequluli.",
+    locationUnavailable: "Indawo ayitholakali kulesi siphequluli.",
+    requestingLocation: "Kucelwa imvume yendawo...",
+    permissionDenied: "Imvume yendawo inqatshiwe.",
+    locationFailed: "Indawo yakho ayikwazanga ukutholwa.",
+    heard: "Kuzwakele",
+    voiceFailed: "Ukusesha ngezwi akuzwanga kahle. Sicela uzame futhi.",
+    noFavourites: "Ayikho imizi eyintandokazi okwamanje.",
+    noRecent: "Akukho usesho lwakamuva okwamanje."
+  },
+  af: {
+    search: "Soek",
+    useLocation: "Gebruik My Ligging",
+    compare: "Vergelyk",
+    listening: "Luister... probeer: weather in Durban",
+    voiceUnsupported: "Stemsoektog word nie in hierdie blaaier ondersteun nie.",
+    locationUnavailable: "Ligging is nie in hierdie blaaier beskikbaar nie.",
+    requestingLocation: "Liggingtoestemming word aangevra...",
+    permissionDenied: "Liggingtoestemming is geweier.",
+    locationFailed: "Jou ligging kon nie opgespoor word nie.",
+    heard: "Gehoor",
+    voiceFailed: "Stemsoektog kon nie duidelik hoor nie. Probeer asseblief weer.",
+    noFavourites: "Nog geen gunstelingstede nie.",
+    noRecent: "Nog geen onlangse soektogte nie."
+  }
+};
+
+const phraseTranslations = {
+  zu: {
+    "Menu": "Imenyu",
+    "Close": "Vala",
+    "Home": "Ikhaya",
+    "Smart Weather": "Isimo Sezulu Esihlakaniphile",
+    "Smart Weather System": "Uhlelo Lwesimo Sezulu Esihlakaniphile",
+    "Weather Search": "Usesho Lwesimo Sezulu",
+    "Welcome": "Siyakwamukela",
+    "Good Morning": "Sawubona ekuseni",
+    "Good Afternoon": "Sawubona emini",
+    "Good Evening": "Sawubona kusihlwa",
+    "Search a city or use your current location to view the 5-day forecast first, then explore current conditions and supporting details.": "Sesha idolobha noma usebenzise indawo yakho yamanje ukuze uqale ubone isibikezelo sezinsuku ezi-5, bese ubheka imininingwane yanamuhla.",
+    "Ready for your local forecast?": "Usukulungele ukubona isibikezelo sendawo yakho?",
+    "City name": "Igama ledolobha",
+    "Search": "Sesha",
+    "Use My Location": "Sebenzisa Indawo Yami",
+    "📍 Current Location": "📍 Indawo Yamanje",
+    "❤️ Save City": "❤️ Gcina Idolobha",
+    "📤 Share Weather": "📤 Yabelana Ngesimo Sezulu",
+    "🗺 Open Map": "🗺 Vula Imephu",
+    "📄 Print PDF": "📄 Phrinta PDF",
+    "📊 Summary": "📊 Isifinyezo",
+    "Compare Two Cities": "Qhathanisa Amadolobha Amabili",
+    "Loading weather...": "Kulayishwa isimo sezulu...",
+    "Current Location": "Indawo Yamanje",
+    "Compare Cities": "Qhathanisa Amadolobha",
+    "Weather Maps": "Amamephu Esimo Sezulu",
+    "Weather Alerts": "Izixwayiso Zesimo Sezulu",
+    "Air Quality": "Ikhwalithi Yomoya",
+    "Statistics": "Izibalo",
+    "Settings": "Izilungiselelo",
+    "About": "Mayelana",
+    "Weather Forecast": "Isibikezelo Sezulu",
+    "Smart Weather System Report": "Umbiko Wohlelo Lwesimo Sezulu",
+    "City": "Idolobha",
+    "Condition": "Isimo",
+    "Plan from the 5-day outlook first, then check today's details.": "Qala ngesibikezelo sezinsuku ezi-5, bese uhlola imininingwane yanamuhla.",
+    "Language": "Ulimi",
+    "English": "IsiNgisi",
+    "isiZulu": "isiZulu",
+    "Afrikaans": "IsiBhunu",
+    "Theme": "Itimu",
+    "Light": "Okukhanyayo",
+    "Dark": "Okumnyama",
+    "Temperature unit": "Iyunithi yokushisa",
+    "Print / PDF": "Phrinta / PDF",
+    "Summary": "Isifinyezo",
+    "Compare": "Qhathanisa",
+    "Search by city": "Sesha ngedolobha",
+    "Voice search": "Ukusesha ngezwi",
+    "Mic": "Imakrofoni",
+    "Main Forecast": "Isibikezelo Esiyinhloko",
+    "5-Day Forecast": "Isibikezelo Sezinsuku Ezi-5",
+    "Daily high, low, and dominant condition": "Okuphezulu, okuphansi, nesimo esivamile sosuku",
+    "Daily High": "Okuphezulu Kosuku",
+    "Daily Low": "Okuphansi Kosuku",
+    "Current conditions": "Izimo zamanje",
+    "Today": "Namuhla",
+    "Coordinates:": "Amakhodineyithi:",
+    "Marker uses your browser coordinates:": "Umaka usebenzisa amakhodineyithi esiphequluli sakho:",
+    "Loaded from cache": "Kulayishwe kusilondolozi",
+    "Demo data - add a real API key for live weather": "Idatha yesibonelo - faka ukhiye wangempela we-API ukuze uthole isimo sezulu esibukhoma",
+    "Updated": "Kubuyekezwe",
+    "Feels like": "Kuzwakala njenge",
+    "Smart Insight": "Ukuqonda Okuhlakaniphile",
+    "Weather Advice": "Iseluleko Sezulu",
+    "Rain is expected. Keep waterproof gear nearby.": "Kulindeleke imvula. Gcina izinto ezingangeni manzi eduze.",
+    "Thunderstorms are possible. Monitor conditions before travelling.": "Izivunguvungu zingenzeka. Hlola izimo ngaphambi kokuhamba.",
+    "Strong winds are expected. Secure loose outdoor items.": "Kulindeleke imimoya enamandla. Qinisa izinto zangaphandle ezingabambekile.",
+    "Extreme heat risk. Stay hydrated and avoid prolonged sun exposure.": "Ingozi yokushisa kakhulu. Phuza amanzi futhi ugweme ilanga isikhathi eside.",
+    "Very cold conditions. Dress warmly and check road conditions.": "Kubanda kakhulu. Gqoka kahle futhi uhlole izimo zomgwaqo.",
+    "Rain is likely, so keep an umbrella nearby and plan extra travel time.": "Imvula ingenzeka, gcina isambulela eduze futhi uhlele isikhathi esengeziwe sokuhamba.",
+    "Winds are strong today. Outdoor plans may need extra caution.": "Umoya unamandla namuhla. Izinhlelo zangaphandle zingadinga ukuqaphela.",
+    "It is warm today. Hydrate well and use sun protection outdoors.": "Kufudumele namuhla. Phuza amanzi futhi usebenzise ukuvikelwa elangeni.",
+    "Conditions look comfortable for normal outdoor activities.": "Izimo zibukeka zilungele imisebenzi yangaphandle ejwayelekile.",
+    "Suggestion": "Isiphakamiso",
+    "What To Carry": "Okumele Ukuphathe",
+    "Umbrella, light jacket, and waterproof shoes.": "Isambulela, ijakhethi elula, nezicathulo ezingangeni manzi.",
+    "Hat, sunscreen, water bottle, and short sleeves.": "Isigqoko, isivikeli selanga, ibhodlela lamanzi, nemikhono emifushane.",
+    "Warm jacket, scarf, and closed shoes.": "Ijakhethi efudumele, isikhafu, nezicathulo ezivaliwe.",
+    "Comfortable layers and a light jacket for later.": "Izingubo ezilula ngokwendlalelo nejakehethi elula kamuva.",
+    "AI Weather Assistant": "Umsizi Wesimo Sezulu",
+    "Ask About Your Forecast": "Buza Ngesibikezelo Sakho",
+    "Ask": "Buza",
+    "I am going to Cape Town in 10 days. What should I expect?": "Ngiya eCape Town ezinsukwini eziyi-10. Yini engingayilindela?",
+    "Ask about trips, rain, clothing, the best day to travel, or another city.": "Buza ngohambo, imvula, izingubo, usuku olungcono lokuhamba, noma elinye idolobha.",
+    "Ask anything about weather, climate, forecasts, trips, clothing, rain, wind, or outdoor activities.": "Buza noma yini ngesimo sezulu, iklayimethi, izibikezelo, uhambo, izingubo, imvula, umoya, noma imisebenzi yangaphandle.",
+    "Checking the forecast and planning advice...": "Ngihlola isibikezelo neseluleko sokuhlela...",
+    "I could not prepare an answer yet. Please try again.": "Angikwazanga ukulungisa impendulo okwamanje. Sicela uzame futhi.",
+    "Ask a question like \"Is today good for jogging?\" or \"Should I wear a jacket?\"": "Buza umbuzo ofana nokuthi \"Namuhla kulungele ukugijima?\" noma \"Ngigqoke ijakhethi?\"",
+    "Yes, take an umbrella. Rain is showing in the current conditions.": "Yebo, thatha isambulela. Imvula ibonakala ezimeni zamanje.",
+    "An umbrella is probably not needed right now, but keep checking if clouds build up.": "Isambulela cishe asidingeki manje, kodwa qhubeka uhlola uma amafu anda.",
+    "Yes, it looks good for jogging. Conditions are fairly comfortable.": "Yebo, kubukeka kukuhle ukugijima. Izimo zikhululekile.",
+    "Jogging may be less comfortable today because of rain, heat, storms, or wind.": "Ukugijima kungase kungakhululeki namuhla ngenxa yemvula, ukushisa, izivunguvungu, noma umoya.",
+    "looks like the best travel day based on the weekly temperature trend.": "kubukeka kuwusuku olungcono lokuhamba ngokwethrendi yokushisa yeviki.",
+    "A light jacket is a good idea.": "Ijakhethi elula ingumqondo omuhle.",
+    "You probably do not need a jacket for the warmest part of the day.": "Cishe awudingi ijakhethi ngesikhathi esifudumele sosuku.",
+    "Tomorrow's high is about": "Okuphezulu kwakusasa cishe kungu",
+    "degrees Celsius": "amadigri Celsius",
+    "Tomorrow's forecast is not available yet.": "Isibikezelo sakusasa asikatholakali.",
+    "Based on the forecast, check rain, wind, and temperature first. The 5-day forecast above is the best planning view.": "Ngokwesibikezelo, qala uhlole imvula, umoya, nokushisa. Isibikezelo sezinsuku ezi-5 ngenhla sisiza kakhulu ekuhleleni.",
+    "Key Details": "Imininingwane Ebalulekile",
+    "Only the most useful readings at a glance": "Izilinganiso ezibaluleke kakhulu ngokushesha",
+    "Temperature": "Izinga Lokushisa",
+    "Feels Like": "Kuzwakala Njenge",
+    "Humidity": "Umswakama",
+    "Wind Speed": "Ijubane Lomoya",
+    "Wind": "Umoya",
+    "Pressure": "Ingcindezi",
+    "Visibility": "Ukubonakala",
+    "Cloud Cover": "Ukumbozwa Amafu",
+    "Sunrise": "Ukuphuma Kwelanga",
+    "Sunset": "Ukushona Kwelanga",
+    "Day Length": "Ubude Bosuku",
+    "Moon Phase": "Isigaba Senyanga",
+    "Moonrise": "Ukuphuma Kwenyanga",
+    "Moonset": "Ukushona Kwenyanga",
+    "Good Day For": "Usuku Oluhle Lokwenza",
+    "Activity suitability": "Ukufaneleka kwemisebenzi",
+    "Walking": "Ukuhamba",
+    "Cycling": "Ukugibela ibhayisikili",
+    "Running": "Ukugijima",
+    "Driving": "Ukushayela",
+    "Picnic": "Ipikiniki",
+    "Great": "Kuhle kakhulu",
+    "Good": "Kuhle",
+    "Caution": "Qaphela",
+    "Careful": "Qaphela",
+    "Excellent": "Kuhle kakhulu",
+    "Maybe": "Mhlawumbe",
+    "Hourly Forecast": "Isibikezelo Ngehora",
+    "Next 36 hours": "Amahora angu-36 alandelayo",
+    "Trends": "Amathrendi",
+    "Map": "Imephu",
+    "Saved and Recent Cities": "Amadolobha Agciniwe Nawakamuva",
+    "Add current city": "Engeza idolobha lamanje",
+    "Favourites": "Izintandokazi",
+    "Recent Searches": "Usesho Lwakamuva",
+    "Search City": "Sesha Idolobha",
+    "Add Favourite": "Engeza Intandokazi",
+    "Share Weather": "Yabelana Ngesimo Sezulu",
+    "Refresh Weather": "Vuselela Isimo Sezulu",
+    "Share Weather Card": "Yabelana Ngekhadi Lesimo Sezulu",
+    "Download Card": "Landa Ikhadi",
+    "Share": "Yabelana",
+    "Weather Comparison": "Ukuqhathanisa Isimo Sezulu",
+    "First city": "Idolobha lokuqala",
+    "Second city": "Idolobha lesibili",
+    "Weekly Forecast Comparison": "Ukuqhathanisa Isibikezelo Seviki",
+    "AQI": "AQI",
+    "Weather Trends": "Amathrendi Esimo Sezulu",
+    "A clean statistics workspace for temperature, humidity, wind, pressure, and rainfall trends.": "Indawo yezibalo ehlanzekile yamathrendi okushisa, umswakama, umoya, ingcindezi, nemvula.",
+    "A quick analytics view for temperature, humidity, wind, pressure, rainfall, and weekly averages.": "Ukubuka okusheshayo kwezibalo zokushisa, umswakama, umoya, ingcindezi, imvula, nezilinganiso zeviki.",
+    "Temperature and Rainfall": "Ukushisa Nemvula",
+    "Wind and Pressure": "Umoya Nengcindezi",
+    "Rainfall": "Imvula",
+    "Temperature Trend": "Ithrendi Yokushisa",
+    "Humidity Trend": "Ithrendi Yomswakama",
+    "Wind Trend": "Ithrendi Yomoya",
+    "Pressure Trend": "Ithrendi Yengcindezi",
+    "Rainfall Trend": "Ithrendi Yemvula",
+    "Weekly Averages": "Izilinganiso Zeviki",
+    "Interactive Weather Layers": "Izendlalelo Zemephu Ezisebenzisanayo",
+    "Explore rain radar, temperature, wind, clouds, storms, and radar-style map layers.": "Hlola irada yemvula, ukushisa, umoya, amafu, izivunguvungu, nezendlalelo zemephu zohlobo lwerada.",
+    "Switch between rain, temperature, wind, cloud, storm, and radar views on a live map.": "Shintsha phakathi kokubuka imvula, ukushisa, umoya, amafu, izivunguvungu, nerada kumephu ebukhoma.",
+    "Map Layers": "Izendlalelo Zemephu",
+    "Choose a view": "Khetha ukubuka",
+    "Rain radar highlights likely wet zones and storm movement.": "Irada yemvula ibonisa izindawo ezingase zibe manzi nokunyakaza kwezivunguvungu.",
+    "Temperature view shows warmer and cooler areas across the region.": "Ukubuka ukushisa kubonisa izindawo ezifudumele nezibandayo esifundeni.",
+    "Wind view helps you check exposed travel and outdoor activity risk.": "Ukubuka umoya kusiza ukuhlola ubungozi bokuhamba nemisebenzi yangaphandle.",
+    "Cloud view shows likely cloud cover and overcast areas.": "Ukubuka amafu kubonisa ukumbozwa kwamafu nezindawo ezimboziwe.",
+    "Storm view focuses on thunderstorm risk zones.": "Ukubuka izivunguvungu kugxila ezindaweni ezinobungozi.",
+    "Radar view combines rain intensity with short-range movement.": "Ukubuka irada kuhlanganisa amandla emvula nokunyakaza okufushane.",
+    "Map library could not load. Check your internet connection and refresh this page.": "Umtapo wemephu awukwazanga ukulayisha. Hlola uxhumano lwe-inthanethi bese uvuselela ikhasi.",
+    "Rain Radar": "Irada Yemvula",
+    "Rain": "Imvula",
+    "Clouds": "Amafu",
+    "Storms": "Izivunguvungu",
+    "Radar": "Irada",
+    "Layer preview ready for live map integration.": "Ukubuka kuqala kwesendlalelo kulungele imephu ebukhoma.",
+    "App Preferences": "Okuthandwayo Kohlelo",
+    "Alerts": "Izixwayiso",
+    "Weather Warnings": "Izixwayiso Zesimo Sezulu",
+    "Elegant warning cards for conditions that need attention.": "Amakhadi ezixwayiso acacile ezimo ezidinga ukunakwa.",
+    "This page explains the main weather risks and what action to take when they appear in your forecast.": "Leli khasi lichaza ubungozi obukhulu besimo sezulu nokuthi yini ongayenza uma buvela esibikezelweni sakho.",
+    "Heavy Rain Expected": "Kulindeleke Imvula Enamandla",
+    "Strong Winds": "Imimoya Enamandla",
+    "Thunderstorm Warning": "Isixwayiso Sesivunguvungu",
+    "Heatwave Risk": "Ingozi Yokushisa Okukhulu",
+    "Flood Watch": "Ukuqapha Izikhukhula",
+    "Lightning Risk": "Ingozi Yombani",
+    "Warning": "Isixwayiso",
+    "High": "Phezulu",
+    "Medium": "Phakathi",
+    "Meaning:": "Incazelo:",
+    "Action:": "Isenzo:",
+    "Roads may flood quickly and visibility can drop.": "Imigwaqo ingagcwala ngokushesha futhi ukubonakala kwehle.",
+    "Carry rain gear, avoid low bridges, and allow extra travel time.": "Phatha izinto zemvula, gwema amabhuloho aphansi, futhi uhlele isikhathi esengeziwe.",
+    "Loose outdoor items and high-profile vehicles may be affected.": "Izinto zangaphandle ezingaboshiwe nezimoto ezinde zingathinteka.",
+    "Secure outdoor furniture and take care on exposed roads.": "Qinisa ifenisha yangaphandle futhi uqaphele emigwaqeni evulekile.",
+    "Lightning, sudden rain, and gusty winds are possible.": "Umbani, imvula engazelelwe, nemimoya enamandla kungenzeka.",
+    "Move indoors and avoid open fields or tall isolated trees.": "Ngena ngaphakathi futhi ugweme amasimu avulekile noma izihlahla ezinde zodwa.",
+    "Long outdoor exposure can cause heat stress.": "Ukuhlala ngaphandle isikhathi eside kungadala ukukhathala kokushisa.",
+    "Hydrate often, use shade, and avoid midday outdoor activity.": "Phuza amanzi njalo, sebenzisa umthunzi, futhi gwema imisebenzi yasemini ngaphandle.",
+    "Streams, drains, and low roads may become unsafe.": "Imifudlana, imisele, nemigwaqo ephansi kungaba yingozi.",
+    "Do not drive through flooded roads and follow local updates.": "Ungashayeli emigwaqeni egcwele amanzi futhi landela izibuyekezo zendawo.",
+    "Outdoor activity becomes dangerous during active strikes.": "Imisebenzi yangaphandle iba yingozi ngesikhathi sombani.",
+    "Pause sport, construction, and field work until the storm passes.": "Misa ezemidlalo, ukwakha, nomsebenzi wensimu kuze kudlule isivunguvungu.",
+    "Monitor local updates and plan accordingly.": "Landela izibuyekezo zendawo futhi uhlele ngokufanele.",
+    "Air Quality Index": "Inkomba Yekhwalithi Yomoya",
+    "Track AQI, PM2.5, PM10, carbon monoxide, ozone, and health recommendations.": "Landela i-AQI, PM2.5, PM10, i-carbon monoxide, i-ozone, nezincomo zezempilo.",
+    "Low": "Phansi",
+    "Normal": "Kujwayelekile",
+    "Moderate": "Kuphakathi",
+    "Advice": "Iseluleko",
+    "Safe outdoors": "Kuphephile ngaphandle",
+    "Units": "Amayunithi",
+    "Use the dashboard theme toggle for light or dark mode.": "Sebenzisa inkinobho yetimu ukuze ukhethe ukukhanya noma ubumnyama.",
+    "Switch between Celsius, Fahrenheit, and Kelvin on the forecast screen.": "Shintsha phakathi kwe-Celsius, Fahrenheit, ne-Kelvin esikrinini sesibikezelo.",
+    "Choose English, isiZulu, or Afrikaans on the dashboard.": "Khetha isiNgisi, isiZulu, noma isiBhunu kudeshibhodi.",
+    "Use browser location permission for precise local weather.": "Sebenzisa imvume yendawo yesiphequluli ukuze uthole isimo sezulu sendawo ngokunembile.",
+    "A polished ASP.NET MVC weather application with live forecasts, current location, favourites, smart insights, maps, comparisons, and shareable weather cards.": "Uhlelo lwe-ASP.NET MVC lwesimo sezulu olucijile olunokubikezela okubukhoma, indawo yamanje, izintandokazi, ukuqonda okuhlakaniphile, amamephu, ukuqhathanisa, namakhadi okwabelana.",
+    "Location": "Indawo",
+    "NASA.NET": "NASA.NET"
+  },
+  af: {
+    "Menu": "Kieslys",
+    "Close": "Maak toe",
+    "Home": "Tuis",
+    "Smart Weather": "Slim Weer",
+    "Smart Weather System": "Slim Weerstelsel",
+    "Weather Search": "Weersoektog",
+    "Welcome": "Welkom",
+    "Good Morning": "Goeie More",
+    "Good Afternoon": "Goeie Middag",
+    "Good Evening": "Goeie Naand",
+    "Search a city or use your current location to view the 5-day forecast first, then explore current conditions and supporting details.": "Soek 'n stad of gebruik jou huidige ligging om eers die 5-dag voorspelling te sien, en kyk dan na huidige toestande en besonderhede.",
+    "Ready for your local forecast?": "Gereed vir jou plaaslike voorspelling?",
+    "City name": "Stadnaam",
+    "Search": "Soek",
+    "Use My Location": "Gebruik My Ligging",
+    "📍 Current Location": "📍 Huidige Ligging",
+    "❤️ Save City": "❤️ Stoor Stad",
+    "📤 Share Weather": "📤 Deel Weer",
+    "🗺 Open Map": "🗺 Maak Kaart Oop",
+    "📄 Print PDF": "📄 Druk PDF",
+    "📊 Summary": "📊 Opsomming",
+    "Compare Two Cities": "Vergelyk Twee Stede",
+    "Loading weather...": "Weer word gelaai...",
+    "Current Location": "Huidige Ligging",
+    "Compare Cities": "Vergelyk Stede",
+    "Weather Maps": "Weerkaarte",
+    "Weather Alerts": "Weerwaarskuwings",
+    "Air Quality": "Luggehalte",
+    "Statistics": "Statistiek",
+    "Settings": "Instellings",
+    "About": "Oor",
+    "Weather Forecast": "Weervoorspelling",
+    "Smart Weather System Report": "Slim Weerstelsel Verslag",
+    "City": "Stad",
+    "Condition": "Toestand",
+    "Plan from the 5-day outlook first, then check today's details.": "Begin met die 5-dag vooruitblik en kyk daarna na vandag se besonderhede.",
+    "Language": "Taal",
+    "English": "Engels",
+    "isiZulu": "isiZulu",
+    "Afrikaans": "Afrikaans",
+    "Theme": "Tema",
+    "Light": "Lig",
+    "Dark": "Donker",
+    "Temperature unit": "Temperatuureenheid",
+    "Print / PDF": "Druk / PDF",
+    "Summary": "Opsomming",
+    "Compare": "Vergelyk",
+    "Search by city": "Soek volgens stad",
+    "Voice search": "Stemsoektog",
+    "Mic": "Mikrofoon",
+    "Main Forecast": "Hoofvoorspelling",
+    "5-Day Forecast": "5-Dag Voorspelling",
+    "Daily high, low, and dominant condition": "Daaglikse hoog, laag en dominante toestand",
+    "Daily High": "Daaglikse Hoog",
+    "Daily Low": "Daaglikse Laag",
+    "Current conditions": "Huidige toestande",
+    "Today": "Vandag",
+    "Coordinates:": "Koordinate:",
+    "Marker uses your browser coordinates:": "Merker gebruik jou blaaierkoordinate:",
+    "Loaded from cache": "Uit kas gelaai",
+    "Demo data - add a real API key for live weather": "Demodata - voeg 'n regte API-sleutel by vir lewendige weer",
+    "Updated": "Bygewerk",
+    "Feels like": "Voel soos",
+    "Smart Insight": "Slim Insig",
+    "Weather Advice": "Weeradvies",
+    "Rain is expected. Keep waterproof gear nearby.": "Reen word verwag. Hou waterdigte toerusting naby.",
+    "Thunderstorms are possible. Monitor conditions before travelling.": "Donderstorms is moontlik. Hou toestande dop voordat jy reis.",
+    "Strong winds are expected. Secure loose outdoor items.": "Sterk wind word verwag. Maak los buite-items vas.",
+    "Extreme heat risk. Stay hydrated and avoid prolonged sun exposure.": "Uiterste hittegevaar. Drink water en vermy lang sonblootstelling.",
+    "Very cold conditions. Dress warmly and check road conditions.": "Baie koue toestande. Trek warm aan en kyk padtoestande.",
+    "Rain is likely, so keep an umbrella nearby and plan extra travel time.": "Reen is waarskynlik, hou 'n sambreel naby en beplan ekstra reistyd.",
+    "Winds are strong today. Outdoor plans may need extra caution.": "Die wind is vandag sterk. Buitelugplanne vra ekstra versigtigheid.",
+    "It is warm today. Hydrate well and use sun protection outdoors.": "Dit is warm vandag. Drink genoeg water en gebruik sonbeskerming buite.",
+    "Conditions look comfortable for normal outdoor activities.": "Toestande lyk gemaklik vir gewone buitelugaktiwiteite.",
+    "Suggestion": "Voorstel",
+    "What To Carry": "Wat Om Saam Te Neem",
+    "Umbrella, light jacket, and waterproof shoes.": "Sambreel, ligte baadjie en waterdigte skoene.",
+    "Hat, sunscreen, water bottle, and short sleeves.": "Hoed, sonskerm, waterbottel en kort moue.",
+    "Warm jacket, scarf, and closed shoes.": "Warm baadjie, serp en toe skoene.",
+    "Comfortable layers and a light jacket for later.": "Gemaklike lae en 'n ligte baadjie vir later.",
+    "AI Weather Assistant": "Slim Weerassistent",
+    "Ask About Your Forecast": "Vra Oor Jou Voorspelling",
+    "Ask": "Vra",
+    "I am going to Cape Town in 10 days. What should I expect?": "Ek gaan oor 10 dae Kaapstad toe. Wat moet ek verwag?",
+    "Ask about trips, rain, clothing, the best day to travel, or another city.": "Vra oor reise, reen, klere, die beste reisdag, of 'n ander stad.",
+    "Ask anything about weather, climate, forecasts, trips, clothing, rain, wind, or outdoor activities.": "Vra enigiets oor weer, klimaat, voorspellings, reise, klere, reen, wind of buitelugaktiwiteite.",
+    "Checking the forecast and planning advice...": "Voorspelling en beplanningsadvies word nagegaan...",
+    "I could not prepare an answer yet. Please try again.": "Ek kon nog nie 'n antwoord voorberei nie. Probeer asseblief weer.",
+    "Ask a question like \"Is today good for jogging?\" or \"Should I wear a jacket?\"": "Vra iets soos \"Is vandag goed vir draf?\" of \"Moet ek 'n baadjie dra?\"",
+    "Yes, take an umbrella. Rain is showing in the current conditions.": "Ja, neem 'n sambreel. Reen wys in die huidige toestande.",
+    "An umbrella is probably not needed right now, but keep checking if clouds build up.": "'n Sambreel is waarskynlik nie nou nodig nie, maar kyk weer as wolke opbou.",
+    "Yes, it looks good for jogging. Conditions are fairly comfortable.": "Ja, dit lyk goed vir draf. Toestande is redelik gemaklik.",
+    "Jogging may be less comfortable today because of rain, heat, storms, or wind.": "Draf kan vandag minder gemaklik wees weens reen, hitte, storms of wind.",
+    "looks like the best travel day based on the weekly temperature trend.": "lyk soos die beste reisdag volgens die weeklikse temperatuurtrend.",
+    "A light jacket is a good idea.": "'n Ligte baadjie is 'n goeie idee.",
+    "You probably do not need a jacket for the warmest part of the day.": "Jy het waarskynlik nie 'n baadjie nodig vir die warmste deel van die dag nie.",
+    "Tomorrow's high is about": "More se hoogtepunt is ongeveer",
+    "degrees Celsius": "grade Celsius",
+    "Tomorrow's forecast is not available yet.": "More se voorspelling is nog nie beskikbaar nie.",
+    "Based on the forecast, check rain, wind, and temperature first. The 5-day forecast above is the best planning view.": "Volgens die voorspelling, kyk eers na reen, wind en temperatuur. Die 5-dag voorspelling hierbo is die beste beplanningsaansig.",
+    "Key Details": "Belangrike Besonderhede",
+    "Only the most useful readings at a glance": "Net die nuttigste lesings in een oogopslag",
+    "Temperature": "Temperatuur",
+    "Feels Like": "Voel Soos",
+    "Humidity": "Humiditeit",
+    "Wind Speed": "Windsnelheid",
+    "Wind": "Wind",
+    "Pressure": "Druk",
+    "Visibility": "Sigbaarheid",
+    "Cloud Cover": "Wolkbedekking",
+    "Sunrise": "Sonsopkoms",
+    "Sunset": "Sonsondergang",
+    "Day Length": "Daglengte",
+    "Moon Phase": "Maanfase",
+    "Moonrise": "Maanopkoms",
+    "Moonset": "Maanondergang",
+    "Good Day For": "Goeie Dag Vir",
+    "Activity suitability": "Aktiwiteitsgeskiktheid",
+    "Walking": "Stap",
+    "Cycling": "Fietsry",
+    "Running": "Draf",
+    "Driving": "Bestuur",
+    "Picnic": "Piekniek",
+    "Great": "Baie goed",
+    "Good": "Goed",
+    "Caution": "Versigtig",
+    "Careful": "Wees versigtig",
+    "Excellent": "Uitstekend",
+    "Maybe": "Miskien",
+    "Hourly Forecast": "Uurlikse Voorspelling",
+    "Next 36 hours": "Volgende 36 uur",
+    "Trends": "Tendense",
+    "Map": "Kaart",
+    "Saved and Recent Cities": "Gestoorde en Onlangse Stede",
+    "Add current city": "Voeg huidige stad by",
+    "Favourites": "Gunstelinge",
+    "Recent Searches": "Onlangse Soektogte",
+    "Search City": "Soek Stad",
+    "Add Favourite": "Voeg Gunsteling By",
+    "Share Weather": "Deel Weer",
+    "Refresh Weather": "Verfris Weer",
+    "Share Weather Card": "Deel Weerkaart",
+    "Download Card": "Laai Kaart Af",
+    "Share": "Deel",
+    "Weather Comparison": "Weervergelyking",
+    "First city": "Eerste stad",
+    "Second city": "Tweede stad",
+    "Weekly Forecast Comparison": "Weeklikse Voorspellingsvergelyking",
+    "AQI": "LGI",
+    "Weather Trends": "Weertendense",
+    "A clean statistics workspace for temperature, humidity, wind, pressure, and rainfall trends.": "'n Skoon statistiekruimte vir temperatuur-, humiditeit-, wind-, druk- en reenvaltendense.",
+    "A quick analytics view for temperature, humidity, wind, pressure, rainfall, and weekly averages.": "'n Vinnige analitiese aansig vir temperatuur, humiditeit, wind, druk, reenval en weeklikse gemiddeldes.",
+    "Temperature and Rainfall": "Temperatuur en Reenval",
+    "Wind and Pressure": "Wind en Druk",
+    "Rainfall": "Reenval",
+    "Temperature Trend": "Temperatuurtrend",
+    "Humidity Trend": "Humiditeittrend",
+    "Wind Trend": "Windtrend",
+    "Pressure Trend": "Druktrend",
+    "Rainfall Trend": "Reenvaltrend",
+    "Weekly Averages": "Weeklikse Gemiddeldes",
+    "Interactive Weather Layers": "Interaktiewe Weerlae",
+    "Explore rain radar, temperature, wind, clouds, storms, and radar-style map layers.": "Verken reenradar, temperatuur, wind, wolke, storms en radarstyl kaartlae.",
+    "Switch between rain, temperature, wind, cloud, storm, and radar views on a live map.": "Wissel tussen reen-, temperatuur-, wind-, wolk-, storm- en radaraansigte op 'n lewendige kaart.",
+    "Map Layers": "Kaartlae",
+    "Choose a view": "Kies 'n aansig",
+    "Rain radar highlights likely wet zones and storm movement.": "Reenradar wys waarskynlike nat gebiede en stormbeweging.",
+    "Temperature view shows warmer and cooler areas across the region.": "Temperatuuraansig wys warmer en koeler gebiede in die streek.",
+    "Wind view helps you check exposed travel and outdoor activity risk.": "Windaansig help om reis- en buitelugrisiko te beoordeel.",
+    "Cloud view shows likely cloud cover and overcast areas.": "Wolkaansig wys waarskynlike wolkbedekking en bewolkte gebiede.",
+    "Storm view focuses on thunderstorm risk zones.": "Stormaansig fokus op donderstormrisikogebiede.",
+    "Radar view combines rain intensity with short-range movement.": "Radaraansig kombineer reenintensiteit met kortafstandbeweging.",
+    "Map library could not load. Check your internet connection and refresh this page.": "Die kaartbiblioteek kon nie laai nie. Gaan jou internetverbinding na en verfris die bladsy.",
+    "Rain Radar": "Reenradar",
+    "Rain": "Reen",
+    "Clouds": "Wolke",
+    "Storms": "Storms",
+    "Radar": "Radar",
+    "Layer preview ready for live map integration.": "Laagvoorskou is gereed vir lewendige kaartintegrasie.",
+    "App Preferences": "Programvoorkeure",
+    "Alerts": "Waarskuwings",
+    "Weather Warnings": "Weerwaarskuwings",
+    "Elegant warning cards for conditions that need attention.": "Netjiese waarskuwingskaarte vir toestande wat aandag nodig het.",
+    "This page explains the main weather risks and what action to take when they appear in your forecast.": "Hierdie bladsy verduidelik die belangrikste weerrisiko's en watter aksie om te neem wanneer dit in jou voorspelling verskyn.",
+    "Heavy Rain Expected": "Swaar Reen Verwag",
+    "Strong Winds": "Sterk Wind",
+    "Thunderstorm Warning": "Donderstormwaarskuwing",
+    "Heatwave Risk": "Hittegolf Risiko",
+    "Flood Watch": "Vloedwag",
+    "Lightning Risk": "Weerlig Risiko",
+    "Warning": "Waarskuwing",
+    "High": "Hoog",
+    "Medium": "Medium",
+    "Meaning:": "Betekenis:",
+    "Action:": "Aksie:",
+    "Roads may flood quickly and visibility can drop.": "Paaie kan vinnig oorstroom en sigbaarheid kan daal.",
+    "Carry rain gear, avoid low bridges, and allow extra travel time.": "Neem reentoerusting saam, vermy lae brue en beplan ekstra reistyd.",
+    "Loose outdoor items and high-profile vehicles may be affected.": "Los buite-items en hoe voertuie kan geraak word.",
+    "Secure outdoor furniture and take care on exposed roads.": "Maak buitemeubels vas en wees versigtig op oop paaie.",
+    "Lightning, sudden rain, and gusty winds are possible.": "Weerlig, skielike reen en rukwinde is moontlik.",
+    "Move indoors and avoid open fields or tall isolated trees.": "Beweeg binnenshuis en vermy oop velde of hoe alleenstaande bome.",
+    "Long outdoor exposure can cause heat stress.": "Lang blootstelling buite kan hittestres veroorsaak.",
+    "Hydrate often, use shade, and avoid midday outdoor activity.": "Drink gereeld water, gebruik skadu en vermy middagaktiwiteit buite.",
+    "Streams, drains, and low roads may become unsafe.": "Strome, dreine en lae paaie kan onveilig raak.",
+    "Do not drive through flooded roads and follow local updates.": "Moenie deur oorstroomde paaie ry nie en volg plaaslike opdaterings.",
+    "Outdoor activity becomes dangerous during active strikes.": "Buitelugaktiwiteit raak gevaarlik tydens aktiewe weerlig.",
+    "Pause sport, construction, and field work until the storm passes.": "Stop sport, konstruksie en veldwerk totdat die storm verby is.",
+    "Monitor local updates and plan accordingly.": "Hou plaaslike opdaterings dop en beplan daarvolgens.",
+    "Air Quality Index": "Luggehalte-indeks",
+    "Track AQI, PM2.5, PM10, carbon monoxide, ozone, and health recommendations.": "Volg LGI, PM2.5, PM10, koolstofmonoksied, osoon en gesondheidsaanbevelings.",
+    "Low": "Laag",
+    "Normal": "Normaal",
+    "Moderate": "Matig",
+    "Advice": "Advies",
+    "Safe outdoors": "Veilig buite",
+    "Units": "Eenhede",
+    "Use the dashboard theme toggle for light or dark mode.": "Gebruik die tema-skakelaar vir ligte of donker modus.",
+    "Switch between Celsius, Fahrenheit, and Kelvin on the forecast screen.": "Wissel tussen Celsius, Fahrenheit en Kelvin op die voorspellingskerm.",
+    "Choose English, isiZulu, or Afrikaans on the dashboard.": "Kies Engels, isiZulu of Afrikaans op die dashboard.",
+    "Use browser location permission for precise local weather.": "Gebruik blaaier-liggingtoestemming vir presiese plaaslike weer.",
+    "A polished ASP.NET MVC weather application with live forecasts, current location, favourites, smart insights, maps, comparisons, and shareable weather cards.": "'n Afgeronde ASP.NET MVC weerprogram met lewendige voorspellings, huidige ligging, gunstelinge, slim insigte, kaarte, vergelykings en deelbare weerkaarte.",
+    "Location": "Ligging",
+    "NASA.NET": "NASA.NET"
+  }
+};
+
+const weatherTranslations = {
+  zu: {
+    "Clear Sky": "Isibhakabhaka Esicacile",
+    "Few Clouds": "Amafu Ambalwa",
+    "Scattered Clouds": "Amafu Ahlakazekile",
+    "Broken Clouds": "Amafu Aphukile",
+    "Overcast Clouds": "Amafu Agcwele",
+    "Light Rain": "Imvula Encane",
+    "Moderate Rain": "Imvula Ephakathi",
+    "Heavy Rain": "Imvula Enamandla",
+    "Thunderstorm": "Isivunguvungu",
+    "Snow": "Iqhwa",
+    "Mist": "Inkungu Encane",
+    "Fog": "Inkungu",
+    "Haze": "Inkungu Yothuli"
+  },
+  af: {
+    "Clear Sky": "Helder Lug",
+    "Few Clouds": "Min Wolke",
+    "Scattered Clouds": "Verspreide Wolke",
+    "Broken Clouds": "Gebroke Wolke",
+    "Overcast Clouds": "Bewolkte Lug",
+    "Light Rain": "Ligte Reen",
+    "Moderate Rain": "Matige Reen",
+    "Heavy Rain": "Swaar Reen",
+    "Thunderstorm": "Donderstorm",
+    "Snow": "Sneeu",
+    "Mist": "Mis",
+    "Fog": "Digte Mis",
+    "Haze": "Waas"
+  }
+};
+
+const dateWordTranslations = {
+  zu: {
+    Monday: "uMsombuluko", Tuesday: "uLwesibili", Wednesday: "uLwesithathu", Thursday: "uLwesine", Friday: "uLwesihlanu", Saturday: "uMgqibelo", Sunday: "iSonto",
+    Mon: "Msomb", Tue: "Lwesib", Wed: "Lwesith", Thu: "Lwesin", Fri: "Lwesihl", Sat: "Mgqib", Sun: "Sonto",
+    January: "Januwari", February: "Febhuwari", March: "Mashi", April: "Ephreli", May: "Meyi", June: "Juni", July: "Julayi", August: "Agasti", September: "Septhemba", October: "Okthoba", November: "Novemba", December: "Disemba",
+    Jan: "Jan", Feb: "Feb", Mar: "Mas", Apr: "Eph", Jun: "Jun", Jul: "Jul", Aug: "Aga", Sep: "Sep", Oct: "Okt", Nov: "Nov", Dec: "Dis"
+  },
+  af: {
+    Monday: "Maandag", Tuesday: "Dinsdag", Wednesday: "Woensdag", Thursday: "Donderdag", Friday: "Vrydag", Saturday: "Saterdag", Sunday: "Sondag",
+    Mon: "Maa", Tue: "Din", Wed: "Woe", Thu: "Don", Fri: "Vry", Sat: "Sat", Sun: "Son",
+    January: "Januarie", February: "Februarie", March: "Maart", April: "April", May: "Mei", June: "Junie", July: "Julie", August: "Augustus", September: "September", October: "Oktober", November: "November", December: "Desember",
+    Jan: "Jan", Feb: "Feb", Mar: "Mrt", Apr: "Apr", Jun: "Jun", Jul: "Jul", Aug: "Aug", Sep: "Sep", Oct: "Okt", Nov: "Nov", Dec: "Des"
+  }
+};
+
+const chartInstances = [];
+
+function readList(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function writeList(key, value) {
+  localStorage.setItem(key, JSON.stringify(value.slice(0, 10)));
+}
+
+function currentLanguage() {
+  return localStorage.getItem(storageKeys.language) || "en";
+}
+
+function titleCase(value) {
+  return String(value || "").replace(/\w\S*/g, (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
+}
+
+function preserveWhitespace(original, replacement) {
+  const leading = original.match(/^\s*/)?.[0] || "";
+  const trailing = original.match(/\s*$/)?.[0] || "";
+  return `${leading}${replacement}${trailing}`;
+}
+
+function localizeDateWords(value, language) {
+  if (language === "en") return value;
+  const words = dateWordTranslations[language] || {};
+  return Object.entries(words).reduce((text, [english, translated]) => {
+    return text.replace(new RegExp(`\\b${english}\\b`, "g"), translated);
+  }, value);
+}
+
+function translateStatic(value, language = currentLanguage()) {
+  const original = String(value ?? "");
+  if (!original.trim()) return original;
+  if (language === "en") return original;
+
+  const trimmed = original.trim();
+  const phraseDictionary = phraseTranslations[language] || {};
+  const weatherDictionary = weatherTranslations[language] || {};
+  const translated = phraseDictionary[trimmed]
+    || weatherDictionary[trimmed]
+    || weatherDictionary[titleCase(trimmed)]
+    || localizeDateWords(trimmed, language);
+
+  return preserveWhitespace(original, translated);
+}
+
+function translateAttributes(language) {
+  document.querySelectorAll("[placeholder], [aria-label], [title]").forEach((element) => {
+    ["placeholder", "aria-label", "title"].forEach((attribute) => {
+      if (!element.hasAttribute(attribute)) return;
+      const key = `i18nOriginal${attribute.replace(/[^a-z]/gi, "")}`;
+      if (!element.dataset[key]) element.dataset[key] = element.getAttribute(attribute) || "";
+      element.setAttribute(attribute, translateStatic(element.dataset[key], language));
+    });
+  });
+}
+
+function translateTextNodes(language) {
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT,
+    {
+      acceptNode(node) {
+        if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (node.parentElement?.closest("script, style, canvas, noscript, [data-i18n-skip]")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    }
+  );
+
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach((node) => {
+    if (!node.__smartWeatherOriginalText) node.__smartWeatherOriginalText = node.nodeValue;
+    node.nodeValue = translateStatic(node.__smartWeatherOriginalText, language);
+  });
+}
+
+function refreshTranslations() {
+  applyLanguage(currentLanguage(), false);
+}
+
+function toUnit(celsius, unit) {
+  if (unit === "F") return (celsius * 9 / 5) + 32;
+  if (unit === "K") return celsius + 273.15;
+  return celsius;
+}
+
+function formatTemperature(celsius, unit) {
+  const value = toUnit(Number(celsius), unit);
+  if (!Number.isFinite(value)) return `--${String.fromCharCode(176)}${unit}`;
+  return `${Math.round(value)}${String.fromCharCode(176)}${unit}`;
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.bsTheme = theme;
+  document.body.classList.toggle("dark-mode", theme === "dark");
+  const toggle = document.getElementById("themeToggle");
+  if (toggle) {
+    toggle.textContent = theme === "dark" ? "Light" : "Dark";
+    toggle.__smartWeatherOriginalText = toggle.textContent;
+    refreshTranslations();
+  }
+}
+
+function applyUnit(unit) {
+  localStorage.setItem(storageKeys.unit, unit);
+  document.querySelectorAll(".temperature-value, .temperature-value-inline").forEach((element) => {
+    element.textContent = formatTemperature(element.dataset.celsius, unit);
+  });
+  document.querySelectorAll(".unit-btn").forEach((button) => {
+    button.classList.toggle("active", button.dataset.unit === unit);
+  });
+}
+
+function applyLanguage(language, persist = true) {
+  localStorage.setItem(storageKeys.language, language);
+  document.documentElement.lang = language;
+  translateTextNodes(language);
+  translateAttributes(language);
+  updateChartLanguage(language);
+  const select = document.getElementById("languageSelect");
+  if (select) select.value = language;
+  if (persist) localStorage.setItem(storageKeys.language, language);
+  initGreeting();
+}
+
+function makeCityLink(city, removable = false) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "city-pill";
+
+  const link = document.createElement("a");
+  link.href = `/Weather/Search?city=${encodeURIComponent(city)}`;
+  link.textContent = city;
+  wrapper.appendChild(link);
+
+  if (removable) {
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "x";
+    remove.setAttribute("aria-label", `Remove ${city}`);
+    remove.addEventListener("click", () => {
+      const updated = readList(storageKeys.favourites).filter((item) => item.toLowerCase() !== city.toLowerCase());
+      writeList(storageKeys.favourites, updated);
+      renderCityLists();
+    });
+    wrapper.appendChild(remove);
+  }
+
+  return wrapper;
+}
+
+function renderCityLists() {
+  const favouritesList = document.getElementById("favouritesList");
+  const recentList = document.getElementById("recentSearchesList");
+  const language = currentLanguage();
+
+  if (favouritesList) {
+    favouritesList.replaceChildren(...readList(storageKeys.favourites).map((city) => makeCityLink(city, true)));
+    if (!favouritesList.children.length) favouritesList.textContent = translations[language]?.noFavourites || translations.en.noFavourites;
+  }
+
+  if (recentList) {
+    recentList.replaceChildren(...readList(storageKeys.recent).map((city) => makeCityLink(city)));
+    if (!recentList.children.length) recentList.textContent = translations[language]?.noRecent || translations.en.noRecent;
+  }
+
+  refreshTranslations();
+}
+
+function rememberCurrentCity() {
+  const data = window.weatherDashboardData;
+  if (!data?.city) return;
+
+  const recent = readList(storageKeys.recent).filter((city) => city.toLowerCase() !== data.city.toLowerCase());
+  recent.unshift(data.city);
+  writeList(storageKeys.recent, recent);
+}
+
+function initLocationButton() {
+  const button = document.getElementById("useLocationBtn");
+  const quickButton = document.getElementById("useLocationQuickBtn");
+  const status = document.getElementById("locationStatus");
+  if (!button && !quickButton) return;
+
+  const requestLocation = () => {
+    if (!navigator.geolocation) {
+      if (status) status.textContent = translations[currentLanguage()]?.locationUnavailable || translations.en.locationUnavailable;
+      return;
+    }
+
+    if (status) status.textContent = translations[currentLanguage()]?.requestingLocation || translations.en.requestingLocation;
+    showLoading();
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude, accuracy } = position.coords;
+        window.location.href = `/Weather/Location?lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}&accuracy=${encodeURIComponent(Math.round(accuracy || 0))}`;
+      },
+      (error) => {
+        hideLoading();
+        if (!status) return;
+        status.textContent = error.code === error.PERMISSION_DENIED
+          ? translations[currentLanguage()]?.permissionDenied || translations.en.permissionDenied
+          : translations[currentLanguage()]?.locationFailed || translations.en.locationFailed;
+      },
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+    );
+  };
+
+  button?.addEventListener("click", requestLocation);
+  quickButton?.addEventListener("click", requestLocation);
+}
+
+function showLoading() {
+  document.getElementById("loadingOverlay")?.classList.add("show");
+}
+
+function hideLoading() {
+  document.getElementById("loadingOverlay")?.classList.remove("show");
+}
+
+function initAlerts() {
+  const target = document.getElementById("weatherAlerts");
+  const data = window.weatherDashboardData;
+  if (!target || !data) return;
+
+  const alerts = [];
+  if (data.conditionCode >= 300 && data.conditionCode < 600) alerts.push("Rain is expected. Keep waterproof gear nearby.");
+  if (data.conditionCode >= 200 && data.conditionCode < 300) alerts.push("Thunderstorms are possible. Monitor conditions before travelling.");
+  if (Number(data.windSpeed) >= 10) alerts.push("Strong winds are expected. Secure loose outdoor items.");
+  if (Number(data.temperature) >= 35) alerts.push("Extreme heat risk. Stay hydrated and avoid prolonged sun exposure.");
+  if (Number(data.temperature) <= 3) alerts.push("Very cold conditions. Dress warmly and check road conditions.");
+
+  target.replaceChildren(...alerts.map((message) => {
+    const alert = document.createElement("div");
+    alert.className = "alert alert-info";
+    alert.role = "alert";
+    alert.textContent = message;
+    return alert;
+  }));
+  refreshTranslations();
+}
+
+function initCharts() {
+  const data = window.weatherDashboardData;
+  if (!data || typeof Chart === "undefined") return;
+  const language = currentLanguage();
+
+  const tempCanvas = document.getElementById("temperatureChart");
+  if (tempCanvas) {
+    chartInstances.push(new Chart(tempCanvas, {
+      type: "line",
+      data: {
+        labels: data.chartLabels,
+        datasets: [
+          { label: translateStatic("Daily High", language), data: data.tempHighs, borderColor: "#0d6efd", backgroundColor: "rgba(13, 110, 253, .12)", tension: 0.35, fill: true },
+          { label: translateStatic("Daily Low", language), data: data.tempLows, borderColor: "#20c997", backgroundColor: "rgba(32, 201, 151, .10)", tension: 0.35, fill: true }
+        ]
+      },
+      options: { responsive: true, plugins: { legend: { position: "bottom" } } }
+    }));
+  }
+
+  const conditionsCanvas = document.getElementById("conditionsChart");
+  if (conditionsCanvas) {
+    chartInstances.push(new Chart(conditionsCanvas, {
+      type: "bar",
+      data: {
+        labels: data.hourlyLabels,
+        datasets: [
+          { label: `${translateStatic("Humidity", language)} %`, data: data.hourlyHumidity, backgroundColor: "rgba(13, 110, 253, .45)" },
+          { label: `${translateStatic("Wind", language)} m/s`, data: data.hourlyWind, backgroundColor: "rgba(233, 30, 99, .45)" }
+        ]
+      },
+      options: { responsive: true, plugins: { legend: { position: "bottom" } } }
+    }));
+  }
+}
+
+function updateChartLanguage(language) {
+  chartInstances.forEach((chart) => {
+    chart.data.datasets.forEach((dataset) => {
+      const label = dataset.label || "";
+      if (label.includes("High")) dataset.label = translateStatic("Daily High", language);
+      else if (label.includes("Low")) dataset.label = translateStatic("Daily Low", language);
+      else if (label.includes("Humidity") || label.includes("Umswakama") || label.includes("Humiditeit")) dataset.label = `${translateStatic("Humidity", language)} %`;
+      else if (label.includes("Wind") || label.includes("Umoya")) dataset.label = `${translateStatic("Wind", language)} m/s`;
+    });
+    chart.update("none");
+  });
+}
+
+function initMap() {
+  const mapTarget = document.getElementById("weatherMap");
+  if (!mapTarget || typeof L === "undefined") return;
+
+  const lat = Number(mapTarget.dataset.lat);
+  const lon = Number(mapTarget.dataset.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+
+  const map = L.map(mapTarget).setView([lat, lon], 10);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(map);
+  L.marker([lat, lon]).addTo(map).bindPopup(mapTarget.dataset.city || "Selected location").openPopup();
+}
+
+function initWeatherLayersMap() {
+  const target = document.getElementById("weatherLayersMap");
+  if (!target) return;
+
+  if (typeof L === "undefined") {
+    target.innerHTML = "<div class='map-fallback'>Map library could not load. Check your internet connection and refresh this page.</div>";
+    return;
+  }
+
+  const lat = Number(target.dataset.lat) || -29.8587;
+  const lon = Number(target.dataset.lon) || 31.0218;
+  const map = L.map(target).setView([lat, lon], 8);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(map);
+
+  const overlay = L.rectangle([[-33.2, 27.8], [-27.1, 33.5]], {
+    color: "#0d6efd",
+    fillColor: "#0d6efd",
+    fillOpacity: 0.18,
+    weight: 2
+  }).addTo(map);
+
+  const marker = L.marker([lat, lon]).addTo(map).bindPopup("Durban region").openPopup();
+  const notes = {
+    rain: "Rain radar highlights likely wet zones and storm movement.",
+    temperature: "Temperature view shows warmer and cooler areas across the region.",
+    wind: "Wind view helps you check exposed travel and outdoor activity risk.",
+    clouds: "Cloud view shows likely cloud cover and overcast areas.",
+    storms: "Storm view focuses on thunderstorm risk zones.",
+    radar: "Radar view combines rain intensity with short-range movement."
+  };
+  const styles = {
+    rain: ["#0d6efd", 0.2],
+    temperature: ["#fd7e14", 0.22],
+    wind: ["#20c997", 0.18],
+    clouds: ["#64748b", 0.18],
+    storms: ["#6f42c1", 0.22],
+    radar: ["#e91e63", 0.2]
+  };
+
+  document.getElementById("weatherLayerControls")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-layer]");
+    if (!button) return;
+    const layer = button.dataset.layer;
+    const [color, opacity] = styles[layer] || styles.rain;
+    overlay.setStyle({ color, fillColor: color, fillOpacity: opacity });
+    document.querySelectorAll(".layer-control").forEach((control) => control.classList.toggle("active", control === button));
+    const note = document.getElementById("mapLayerNote");
+    if (note) note.textContent = notes[layer] || notes.rain;
+    refreshTranslations();
+  });
+
+  document.getElementById("mapUseLocationBtn")?.addEventListener("click", () => {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition((position) => {
+      const { latitude, longitude } = position.coords;
+      target.dataset.lat = latitude;
+      target.dataset.lon = longitude;
+      marker.setLatLng([latitude, longitude]).bindPopup("Your current location").openPopup();
+      map.setView([latitude, longitude], 12);
+    });
+  });
+}
+
+function initStatisticsPage() {
+  if (typeof Chart === "undefined" || !document.getElementById("statisticsTemperatureChart")) return;
+
+  const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  new Chart(document.getElementById("statisticsTemperatureChart"), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: translateStatic("Temperature"), data: [22, 24, 26, 25, 23, 21, 24], borderColor: "#0d6efd", backgroundColor: "rgba(13,110,253,.14)", tension: 0.35, fill: true },
+        { label: translateStatic("Rainfall"), data: [3, 0, 8, 12, 4, 0, 11], borderColor: "#20c997", backgroundColor: "rgba(32,201,151,.12)", tension: 0.35, fill: true }
+      ]
+    },
+    options: { responsive: true, plugins: { legend: { position: "bottom" } } }
+  });
+
+  new Chart(document.getElementById("statisticsHumidityChart"), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [{ label: translateStatic("Humidity"), data: [61, 66, 70, 73, 69, 64, 68], backgroundColor: "rgba(13,110,253,.45)" }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { suggestedMax: 100 } } }
+  });
+
+  new Chart(document.getElementById("statisticsWindChart"), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: translateStatic("Wind Speed"), data: [10, 12, 18, 16, 14, 11, 13], borderColor: "#e91e63", tension: 0.35 },
+        { label: translateStatic("Pressure"), data: [1014, 1012, 1009, 1011, 1016, 1018, 1015], borderColor: "#6f42c1", tension: 0.35, yAxisID: "pressure" }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: "bottom" } },
+      scales: { pressure: { position: "right", grid: { drawOnChartArea: false } } }
+    }
+  });
+}
+
+function initExports() {
+  document.getElementById("printReportBtn")?.addEventListener("click", () => window.print());
+
+  document.getElementById("downloadSummaryBtn")?.addEventListener("click", () => {
+    const report = document.getElementById("weatherReport");
+    if (!report) return;
+    const language = currentLanguage();
+
+    const lines = [
+      translateStatic("Smart Weather System Report", language),
+      `${translateStatic("City", language)}: ${report.dataset.city}`,
+      `${translateStatic("Condition", language)}: ${translateStatic(report.dataset.condition, language)}`,
+      `${translateStatic("Temperature", language)}: ${formatTemperature(report.dataset.temp, localStorage.getItem(storageKeys.unit) || "C")}`,
+      `${translateStatic("Feels Like", language)}: ${formatTemperature(report.dataset.feels, localStorage.getItem(storageKeys.unit) || "C")}`,
+      `${translateStatic("Humidity", language)}: ${report.dataset.humidity}%`,
+      `${translateStatic("Wind Speed", language)}: ${report.dataset.wind} m/s`
+    ];
+
+    const blob = new Blob([lines.join("\n")], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "weather-summary.txt";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+}
+
+function initQuickActions() {
+  const fab = document.getElementById("quickActionFab");
+  const menu = document.getElementById("quickActionMenu");
+  if (!fab || !menu) return;
+
+  const setOpen = (open) => {
+    fab.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-hidden", String(!open));
+    menu.classList.toggle("show", open);
+  };
+
+  fab.addEventListener("click", () => {
+    setOpen(fab.getAttribute("aria-expanded") !== "true");
+  });
+
+  menu.addEventListener("click", async (event) => {
+    const action = event.target?.dataset?.action;
+    if (!action) return;
+    setOpen(false);
+
+    if (action === "search") {
+      document.getElementById("city")?.focus();
+      return;
+    }
+
+    if (action === "location") {
+      document.getElementById("useLocationBtn")?.click();
+      return;
+    }
+
+    if (action === "favourite") {
+      document.getElementById("saveFavouriteBtn")?.click();
+      return;
+    }
+
+    if (action === "refresh") {
+      showLoading();
+      window.location.reload();
+      return;
+    }
+
+    if (action === "share") {
+      openShareCard();
+    }
+  });
+}
+
+function initDrawerAnchors() {
+  document.querySelectorAll(".drawer-nav a[href^='#']").forEach((link) => {
+    link.addEventListener("click", () => {
+      const drawer = document.getElementById("appDrawer");
+      const instance = drawer && window.bootstrap ? bootstrap.Offcanvas.getInstance(drawer) : null;
+      instance?.hide();
+    });
+  });
+}
+
+function initHeroSlideshow() {
+  const slider = document.getElementById("weatherHeroSlider");
+  if (!slider) return;
+
+  const slides = [...slider.querySelectorAll(".weather-slide")];
+  const dots = [...slider.querySelectorAll(".slide-dots span")];
+  if (slides.length < 2) return;
+
+  let index = 0;
+  const showSlide = (nextIndex) => {
+    index = nextIndex % slides.length;
+    slides.forEach((slide, slideIndex) => slide.classList.toggle("active", slideIndex === index));
+    dots.forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === index));
+  };
+
+  dots.forEach((dot, dotIndex) => dot.addEventListener("click", () => showSlide(dotIndex)));
+  window.setInterval(() => showSlide(index + 1), 5000);
+}
+
+function parseCityFromSpeech(text) {
+  const cleaned = text.toLowerCase().replace(/[?.!]/g, "").trim();
+  const patterns = [/weather in (.+)$/i, /weather for (.+)$/i, /forecast for (.+)$/i, /in (.+) today$/i, /in (.+)$/i];
+  for (const pattern of patterns) {
+    const match = cleaned.match(pattern);
+    if (match?.[1]) return match[1].replace(/^the /, "").trim();
+  }
+  return cleaned;
+}
+
+function initVoiceSearch() {
+  const button = document.getElementById("voiceSearchBtn");
+  const status = document.getElementById("voiceStatus");
+  const input = document.getElementById("city");
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!button) return;
+
+  if (!SpeechRecognition) {
+    button.addEventListener("click", () => {
+      if (status) status.textContent = translations[currentLanguage()].voiceUnsupported;
+    });
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-ZA";
+  recognition.interimResults = false;
+
+  button.addEventListener("click", () => {
+    if (status) status.textContent = translations[currentLanguage()].listening;
+    button.classList.add("listening");
+    recognition.start();
+  });
+
+  recognition.addEventListener("result", (event) => {
+    const transcript = event.results[0][0].transcript;
+    const city = parseCityFromSpeech(transcript);
+    if (input) input.value = city;
+    if (status) status.textContent = `${translations[currentLanguage()].heard}: "${transcript}"`;
+    document.getElementById("weatherSearchForm")?.requestSubmit();
+  });
+
+  recognition.addEventListener("end", () => button.classList.remove("listening"));
+  recognition.addEventListener("error", () => {
+    button.classList.remove("listening");
+    if (status) status.textContent = translations[currentLanguage()].voiceFailed;
+  });
+}
+
+function initGreeting() {
+  const target = document.getElementById("timeGreeting");
+  const timeline = document.getElementById("homeTimeLine");
+  if (!target && !timeline) return;
+
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good Morning" : hour < 17 ? "Good Afternoon" : "Good Evening";
+  if (target) {
+    target.textContent = translateStatic(greeting);
+    target.__smartWeatherOriginalText = greeting;
+  }
+  if (timeline) {
+    const formatted = new Date().toLocaleString(currentLanguage() === "zu" ? "zu-ZA" : currentLanguage() === "af" ? "af-ZA" : "en-ZA", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+    timeline.textContent = `${translateStatic("Ready for your local forecast?")} ${formatted}`;
+    timeline.__smartWeatherOriginalText = "Ready for your local forecast?";
+  }
+}
+
+function initAssistant() {
+  const input = document.getElementById("assistantQuestion");
+  const button = document.getElementById("askAssistantBtn");
+  const answer = document.getElementById("assistantAnswer");
+  const data = window.weatherDashboardData;
+  if (!input || !button || !answer || !data) return;
+
+  const localRespond = () => {
+    const question = input.value.toLowerCase();
+    const rainy = data.conditionCode >= 300 && data.conditionCode < 600;
+    const storm = data.conditionCode >= 200 && data.conditionCode < 300;
+    const hot = Number(data.temperature) >= 30;
+    const windy = Number(data.windSpeed) >= 10;
+    const bestDayIndex = data.tempHighs?.reduce((best, value, index, arr) => Math.abs(value - 24) < Math.abs(arr[best] - 24) ? index : best, 0) ?? 0;
+    const bestDay = data.chartLabels?.[bestDayIndex] || "the mildest day";
+
+    if (question.includes("umbrella") || question.includes("rain")) {
+      answer.textContent = rainy ? translateStatic("Yes, take an umbrella. Rain is showing in the current conditions.") : translateStatic("An umbrella is probably not needed right now, but keep checking if clouds build up.");
+    } else if (question.includes("jog") || question.includes("running")) {
+      answer.textContent = !rainy && !storm && !hot && !windy ? translateStatic("Yes, it looks good for jogging. Conditions are fairly comfortable.") : translateStatic("Jogging may be less comfortable today because of rain, heat, storms, or wind.");
+    } else if (question.includes("travel") || question.includes("best day")) {
+      answer.textContent = `${translateStatic(bestDay)} ${translateStatic("looks like the best travel day based on the weekly temperature trend.")}`;
+    } else if (question.includes("jacket") || question.includes("wear")) {
+      answer.textContent = Number(data.temperature) <= 18 || windy ? translateStatic("A light jacket is a good idea.") : translateStatic("You probably do not need a jacket for the warmest part of the day.");
+    } else if (question.includes("tomorrow")) {
+      answer.textContent = data.tempHighs?.length > 1 ? `${translateStatic("Tomorrow's high is about")} ${Math.round(data.tempHighs[1])} ${translateStatic("degrees Celsius")}.` : translateStatic("Tomorrow's forecast is not available yet.");
+    } else {
+      answer.textContent = translateStatic("Based on the forecast, check rain, wind, and temperature first. The 5-day forecast above is the best planning view.");
+    }
+  };
+
+  const respond = async () => {
+    const question = input.value.trim();
+    if (!question) {
+      answer.textContent = translateStatic("Ask a question like \"Is today good for jogging?\" or \"Should I wear a jacket?\"");
+      return;
+    }
+
+    button.disabled = true;
+    answer.textContent = translateStatic("Checking the forecast and planning advice...");
+
+    try {
+      const url = `/Weather/Assistant?question=${encodeURIComponent(question)}&currentCity=${encodeURIComponent(data.city || "")}`;
+      const response = await fetch(url, { headers: { "Accept": "application/json" } });
+      if (!response.ok) throw new Error("Assistant request failed");
+      const payload = await response.json();
+      answer.textContent = payload.answer || translateStatic("I could not prepare an answer yet. Please try again.");
+      refreshTranslations();
+    } catch {
+      localRespond();
+    } finally {
+      button.disabled = false;
+    }
+  };
+
+  button.addEventListener("click", respond);
+  document.querySelectorAll(".suggestion-chips [data-question]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      input.value = chip.dataset.question || "";
+      respond();
+    });
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") respond();
+  });
+}
+
+function drawShareCard() {
+  const canvas = document.getElementById("shareWeatherCanvas");
+  const report = document.getElementById("weatherReport");
+  if (!canvas || !report) return null;
+  const ctx = canvas.getContext("2d");
+  const unit = localStorage.getItem(storageKeys.unit) || "C";
+  const language = currentLanguage();
+  const gradient = ctx.createLinearGradient(0, 0, 900, 1200);
+  gradient.addColorStop(0, "#0d6efd");
+  gradient.addColorStop(1, "#6f42c1");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 900, 1200);
+  ctx.fillStyle = "rgba(255,255,255,.16)";
+  ctx.beginPath();
+  ctx.arc(760, 150, 170, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#fff";
+  ctx.font = "700 42px Segoe UI, Arial";
+  ctx.fillText(translateStatic("Smart Weather System", language), 70, 100);
+  ctx.font = "800 76px Segoe UI, Arial";
+  ctx.fillText(report.dataset.city || "Weather", 70, 250);
+  ctx.font = "900 150px Segoe UI, Arial";
+  ctx.fillText(formatTemperature(report.dataset.temp, unit), 70, 450);
+  ctx.font = "600 48px Segoe UI, Arial";
+  ctx.fillText(translateStatic(report.dataset.condition || "Current conditions", language), 70, 540);
+  ctx.font = "500 34px Segoe UI, Arial";
+  ctx.fillText(`${translateStatic("Feels like", language)} ${formatTemperature(report.dataset.feels, unit)}`, 70, 620);
+  ctx.fillText(new Date().toLocaleString(language === "zu" ? "zu-ZA" : language === "af" ? "af-ZA" : undefined), 70, 690);
+  ctx.fillText("NASA.NET", 70, 1060);
+  return canvas;
+}
+
+function openShareCard() {
+  const modal = document.getElementById("shareCardModal");
+  if (!modal) return;
+  drawShareCard();
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function initShareCard() {
+  document.getElementById("quickShareWeatherBtn")?.addEventListener("click", openShareCard);
+  document.getElementById("closeShareCardBtn")?.addEventListener("click", () => {
+    const modal = document.getElementById("shareCardModal");
+    modal?.classList.remove("show");
+    modal?.setAttribute("aria-hidden", "true");
+  });
+  document.getElementById("downloadShareCardBtn")?.addEventListener("click", () => {
+    const canvas = drawShareCard();
+    if (!canvas) return;
+    const link = document.createElement("a");
+    link.download = "weather-card.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+  document.getElementById("nativeShareCardBtn")?.addEventListener("click", async () => {
+    const canvas = drawShareCard();
+    if (!canvas) return;
+    canvas.toBlob(async (blob) => {
+      const file = new File([blob], "weather-card.png", { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Weather Card" });
+      else document.getElementById("downloadShareCardBtn")?.click();
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(localStorage.getItem(storageKeys.theme) || "light");
+  applyUnit(localStorage.getItem(storageKeys.unit) || "C");
+  rememberCurrentCity();
+  renderCityLists();
+  initLocationButton();
+  initAlerts();
+  initCharts();
+  initMap();
+  initWeatherLayersMap();
+  initStatisticsPage();
+  initExports();
+  initQuickActions();
+  initDrawerAnchors();
+  initHeroSlideshow();
+  initGreeting();
+  initVoiceSearch();
+  initAssistant();
+  initShareCard();
+  applyLanguage(localStorage.getItem(storageKeys.language) || "en");
+
+  document.getElementById("languageSelect")?.addEventListener("change", (event) => {
+    applyLanguage(event.target.value);
+  });
+
+  document.getElementById("themeToggle")?.addEventListener("click", () => {
+    const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
+    localStorage.setItem(storageKeys.theme, nextTheme);
+    applyTheme(nextTheme);
+  });
+
+  document.querySelectorAll(".unit-btn").forEach((button) => {
+    button.addEventListener("click", () => applyUnit(button.dataset.unit || "C"));
+  });
+
+  document.getElementById("saveFavouriteBtn")?.addEventListener("click", (event) => {
+    const city = event.currentTarget.dataset.city;
+    if (!city) return;
+    const favourites = readList(storageKeys.favourites).filter((item) => item.toLowerCase() !== city.toLowerCase());
+    favourites.unshift(city);
+    writeList(storageKeys.favourites, favourites);
+    renderCityLists();
+  });
+
+  document.getElementById("weatherSearchForm")?.addEventListener("submit", showLoading);
+  hideLoading();
+});
+
