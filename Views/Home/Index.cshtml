@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Weather Search";
+}
+
+<section class="search-hero theme-clear">
+    <div class="container py-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <p class="section-kicker mb-2" id="timeGreeting">Welcome</p>
+                <h1 class="display-5 fw-bold">Smart Weather System</h1>
+                <p class="hero-attention mb-3" id="homeTimeLine" data-i18n-skip="true">Ready for your local forecast?</p>
+                <p class="lead mb-0">Search a city or use your current location to view the 5-day forecast first, then explore current conditions and supporting details.</p>
+            </div>
+            <div class="col-lg-5">
+                <form class="weather-search" asp-controller="Weather" asp-action="Search" method="get" id="weatherSearchForm">
+                    <label class="form-label fw-semibold" for="city">City name</label>
+                    <div class="input-group input-group-lg mb-3">
+                        <input class="form-control" id="city" name="city" type="search" placeholder="Durban" required maxlength="80" />
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </div>
+                    <button class="btn btn-outline-primary w-100" id="useLocationBtn" type="button">Use My Location</button>
+                    <a class="btn btn-outline-dark w-100 mt-2" asp-controller="Weather" asp-action="Compare">Compare Two Cities</a>
+                    <div class="small text-body-secondary mt-2" id="locationStatus"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="dashboard-overlay" id="loadingOverlay" aria-hidden="true">
+    <div class="spinner-border text-light" role="status"></div>
+    <span>Loading weather...</span>
+</div>

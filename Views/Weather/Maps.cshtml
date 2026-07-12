@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Weather Maps";
+}
+
+<section class="dashboard-shell theme-clouds">
+    <div class="container py-4">
+        <div class="card-soft p-3 mb-3 map-hero">
+            <div>
+                <span class="section-kicker">Weather Maps</span>
+                <h1 class="h3 fw-bold">Interactive Weather Layers</h1>
+                <p class="text-body-secondary mb-0">Switch between rain, temperature, wind, cloud, storm, and radar views on a live map.</p>
+            </div>
+            <button class="btn btn-primary" id="mapUseLocationBtn" type="button">Use My Location</button>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <div class="card-soft p-3 h-100">
+                    <div id="weatherLayersMap" class="weather-layers-map" data-lat="-29.8587" data-lon="31.0218"></div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card-soft p-3 h-100">
+                    <span class="section-kicker">Map Layers</span>
+                    <h2 class="h5 fw-bold mb-3">Choose a view</h2>
+                    <div class="layer-control-list" id="weatherLayerControls">
+                        <button class="layer-control active" type="button" data-layer="rain"><span class="layer-swatch rain"></span>Rain Radar</button>
+                        <button class="layer-control" type="button" data-layer="temperature"><span class="layer-swatch temperature"></span>Temperature</button>
+                        <button class="layer-control" type="button" data-layer="wind"><span class="layer-swatch wind"></span>Wind</button>
+                        <button class="layer-control" type="button" data-layer="clouds"><span class="layer-swatch clouds"></span>Clouds</button>
+                        <button class="layer-control" type="button" data-layer="storms"><span class="layer-swatch storms"></span>Storms</button>
+                        <button class="layer-control" type="button" data-layer="radar"><span class="layer-swatch radar"></span>Radar</button>
+                    </div>
+                    <div class="map-layer-note mt-3" id="mapLayerNote">Rain radar highlights likely wet zones and storm movement.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+}

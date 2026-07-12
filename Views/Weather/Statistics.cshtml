@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Statistics";
+}
+
+<section class="dashboard-shell theme-default">
+    <div class="container py-4">
+        <div class="card-soft p-3 mb-3">
+            <span class="section-kicker">Statistics</span>
+            <h1 class="h3 fw-bold">Weather Trends</h1>
+            <p class="text-body-secondary mb-0">A quick analytics view for temperature, humidity, wind, pressure, rainfall, and weekly averages.</p>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <div class="card-soft p-3 h-100">
+                    <h2 class="h5 fw-bold">Temperature and Rainfall</h2>
+                    <canvas id="statisticsTemperatureChart" height="150"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card-soft p-3 h-100">
+                    <h2 class="h5 fw-bold">Weekly Averages</h2>
+                    <div class="metric-grid compact-metrics">
+                        <div class="metric-tile"><span>Temperature</span><strong>24°C</strong></div>
+                        <div class="metric-tile"><span>Humidity</span><strong>68%</strong></div>
+                        <div class="metric-tile"><span>Wind Speed</span><strong>14 km/h</strong></div>
+                        <div class="metric-tile"><span>Rainfall</span><strong>38 mm</strong></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card-soft p-3 h-100">
+                    <h2 class="h5 fw-bold">Humidity Trend</h2>
+                    <canvas id="statisticsHumidityChart" height="150"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card-soft p-3 h-100">
+                    <h2 class="h5 fw-bold">Wind and Pressure</h2>
+                    <canvas id="statisticsWindChart" height="150"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+}

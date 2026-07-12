@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Weather Alerts";
+    var alerts = new[]
+    {
+        new { Title = "Heavy Rain Expected", Level = "High", Meaning = "Roads may flood quickly and visibility can drop.", Action = "Carry rain gear, avoid low bridges, and allow extra travel time." },
+        new { Title = "Strong Winds", Level = "Medium", Meaning = "Loose outdoor items and high-profile vehicles may be affected.", Action = "Secure outdoor furniture and take care on exposed roads." },
+        new { Title = "Thunderstorm Warning", Level = "High", Meaning = "Lightning, sudden rain, and gusty winds are possible.", Action = "Move indoors and avoid open fields or tall isolated trees." },
+        new { Title = "Heatwave Risk", Level = "Medium", Meaning = "Long outdoor exposure can cause heat stress.", Action = "Hydrate often, use shade, and avoid midday outdoor activity." },
+        new { Title = "Flood Watch", Level = "High", Meaning = "Streams, drains, and low roads may become unsafe.", Action = "Do not drive through flooded roads and follow local updates." },
+        new { Title = "Lightning Risk", Level = "High", Meaning = "Outdoor activity becomes dangerous during active strikes.", Action = "Pause sport, construction, and field work until the storm passes." }
+    };
+}
+
+<section class="dashboard-shell theme-storm">
+    <div class="container py-4">
+        <div class="card-soft p-3 mb-3">
+            <span class="section-kicker">Alerts</span>
+            <h1 class="h3 fw-bold">Weather Warnings</h1>
+            <p class="text-body-secondary mb-0">This page explains the main weather risks and what action to take when they appear in your forecast.</p>
+        </div>
+        <div class="alert-page-grid">
+            @foreach (var alert in alerts)
+            {
+                <article class="card-soft p-3 warning-card">
+                    <div class="d-flex align-items-start justify-content-between gap-3">
+                        <div>
+                            <span class="section-kicker">Warning</span>
+                            <h2 class="h5 fw-bold">@alert.Title</h2>
+                        </div>
+                        <span class="risk-badge">@alert.Level</span>
+                    </div>
+                    <p class="mb-2 text-body-secondary"><strong>Meaning:</strong> @alert.Meaning</p>
+                    <p class="mb-0 text-body-secondary"><strong>Action:</strong> @alert.Action</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>

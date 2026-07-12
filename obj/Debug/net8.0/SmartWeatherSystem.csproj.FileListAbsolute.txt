@@ -1,0 +1,67 @@
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\bin\Debug\net8.0\SmartWeatherSystem.exe
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\bin\Debug\net8.0\SmartWeatherSystem.dll
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\bin\Debug\net8.0\appsettings.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\bin\Debug\net8.0\SmartWeatherSystem.staticwebassets.runtime.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\bin\Debug\net8.0\SmartWeatherSystem.staticwebassets.endpoints.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\SmartWeatherSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\SmartWeatherSystem.AssemblyInfoInputs.cache
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\SmartWeatherSystem.AssemblyInfo.cs
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\SmartWeatherSystem.csproj.CoreCompileInputs.cache
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\SmartWeatherSystem.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\SmartWeatherSystem.RazorAssemblyInfo.cache
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\SmartWeatherSystem.RazorAssemblyInfo.cs
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\scopedcss\bundle\SmartWeatherSystem.styles.css
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\scopedcss\projectbundle\SmartWeatherSystem.bundle.scp.css
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\swae.build.ex.cache
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\SmartWeatherSystem.dll
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\refint\SmartWeatherSystem.dll
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\SmartWeatherSystem.pdb
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\bin\Debug\net8.0\SmartWeatherSystem.deps.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\bin\Debug\net8.0\SmartWeatherSystem.runtimeconfig.json
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\bin\Debug\net8.0\SmartWeatherSystem.pdb
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\SmartWeatherSystem.genruntimeconfig.cache
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\ref\SmartWeatherSystem.dll
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\bin\Debug\net8.0\appsettings.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\bin\Debug\net8.0\SmartWeatherSystem.staticwebassets.endpoints.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\bin\Debug\net8.0\SmartWeatherSystem.staticwebassets.runtime.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\bin\Debug\net8.0\SmartWeatherSystem.exe
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\bin\Debug\net8.0\SmartWeatherSystem.deps.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\bin\Debug\net8.0\SmartWeatherSystem.runtimeconfig.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\bin\Debug\net8.0\SmartWeatherSystem.dll
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\bin\Debug\net8.0\SmartWeatherSystem.pdb
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\SmartWeatherSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\SmartWeatherSystem.AssemblyInfoInputs.cache
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\SmartWeatherSystem.AssemblyInfo.cs
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\SmartWeatherSystem.csproj.CoreCompileInputs.cache
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\SmartWeatherSystem.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\SmartWeatherSystem.RazorAssemblyInfo.cache
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\SmartWeatherSystem.RazorAssemblyInfo.cs
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\scopedcss\bundle\SmartWeatherSystem.styles.css
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\scopedcss\projectbundle\SmartWeatherSystem.bundle.scp.css
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\swae.build.ex.cache
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\SmartWeatherSystem.dll
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\refint\SmartWeatherSystem.dll
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\SmartWeatherSystem.pdb
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\SmartWeatherSystem.genruntimeconfig.cache
+C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\f082e5aae489a12\obj\Debug\net8.0\ref\SmartWeatherSystem.dll
+C:\Users\mdlet\OneDrive\Documentos\smart weather  system\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
