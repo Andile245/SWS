@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "AI Weather Assistant";
+}
+
+<section class="dashboard-shell theme-default">
+    <div class="container py-4">
+        <section class="card-soft p-3 mb-3 assistant-panel chatbot-panel" id="assistantPanel">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">AI Weather Assistant</span>
+                    <h1 class="h3 fw-bold mb-0">Ask a weather question</h1>
+                </div>
+            </div>
+            <p class="text-body-secondary">Ask about a city, rain, travel, clothing, wind, or the best day for an outdoor activity.</p>
+            <div class="suggestion-chips mb-3">
+                <button type="button" data-question="Will it rain in Durban tomorrow?">Will it rain in Durban tomorrow?</button>
+                <button type="button" data-question="What should I wear in Cape Town tomorrow?">What should I wear in Cape Town tomorrow?</button>
+                <button type="button" data-question="Is it safe to travel to Johannesburg today?">Is it safe to travel to Johannesburg today?</button>
+            </div>
+            <div class="input-group input-group-lg">
+                <input class="form-control" id="assistantQuestion" type="text" placeholder="Ask a weather question" />
+                <button class="btn btn-primary" id="askAssistantBtn" type="button">Ask</button>
+            </div>
+            <div class="assistant-answer bot-answer mt-3" id="assistantAnswer">Include a city name for the most helpful answer.</div>
+        </section>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        window.weatherDashboardData = { city: "", conditionCode: 0, temperature: 0, windSpeed: 0, tempHighs: [], chartLabels: [] };
+    </script>
+}

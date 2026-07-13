@@ -708,6 +708,7 @@ body.dark-mode .chatbot-panel {
 }
 
 .drawer-nav a,
+.drawer-location-link,
 .bottom-nav a {
   align-items: center;
   color: var(--text-main);
@@ -722,12 +723,19 @@ body.dark-mode .chatbot-panel {
   color: var(--text-main);
 }
 
-.drawer-nav a {
+.drawer-nav a,
+.drawer-location-link {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  width: 100%;
   border-radius: 14px;
   padding: 0.75rem 0.9rem;
 }
 
-.drawer-nav a:hover {
+.drawer-nav a:hover,
+.drawer-location-link:hover {
   background: rgba(13, 110, 253, 0.12);
 }
 

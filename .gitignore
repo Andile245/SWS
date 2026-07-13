@@ -4,4 +4,4 @@ bin/
 obj/
 *.user
 *.log
-
+appsettings.Development.json

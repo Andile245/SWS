@@ -162,6 +162,19 @@ public sealed class WeatherController : Controller
     public IActionResult Statistics() => View();
 
     [HttpGet]
+    public IActionResult AssistantPage() => View();
+
+    [HttpGet]
+    public IActionResult Collections() => View();
+
+    [HttpGet]
+    public IActionResult Report()
+    {
+        var city = GetHistory().FirstOrDefault();
+        return RedirectToAction(nameof(Search), new { city });
+    }
+
+    [HttpGet]
     public IActionResult Alerts() => View();
 
     [HttpGet]

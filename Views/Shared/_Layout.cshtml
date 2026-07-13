@@ -26,15 +26,15 @@
         <div class="offcanvas-body">
             <nav class="drawer-nav">
                 <a asp-controller="Home" asp-action="Index"><span class="nav-icon icon-home"></span>Home</a>
-                <a href="#assistantPanel"><span class="nav-icon icon-ai"></span>AI Assistant</a>
-                <a asp-controller="Weather" asp-action="Location" asp-route-lat="-29.8587" asp-route-lon="31.0218"><span class="nav-icon icon-location"></span>Current Location</a>
+                <a asp-controller="Weather" asp-action="AssistantPage"><span class="nav-icon icon-ai"></span>AI Assistant</a>
+                <button class="drawer-location-link" id="drawerLocationBtn" type="button"><span class="nav-icon icon-location"></span>Current Location</button>
                 <a asp-controller="Weather" asp-action="Search"><span class="nav-icon icon-search"></span>Search</a>
                 <a asp-controller="Weather" asp-action="Compare"><span class="nav-icon icon-compare"></span>Compare Cities</a>
                 <a asp-controller="Weather" asp-action="Maps"><span class="nav-icon icon-map"></span>Weather Maps</a>
                 <a asp-controller="Weather" asp-action="Statistics"><span class="nav-icon icon-stats"></span>Weather Trends</a>
-                <a href="#savedCitiesPanel"><span class="nav-icon icon-heart"></span>Saved Cities</a>
-                <a href="#savedCitiesPanel"><span class="nav-icon icon-clock"></span>Recent Searches</a>
-                <a href="#reportActions"><span class="nav-icon icon-report"></span>Export Report</a>
+                <a asp-controller="Weather" asp-action="Collections"><span class="nav-icon icon-heart"></span>Saved Cities</a>
+                <a asp-controller="Weather" asp-action="Collections"><span class="nav-icon icon-clock"></span>Recent Searches</a>
+                <a asp-controller="Weather" asp-action="Report"><span class="nav-icon icon-report"></span>Export Report</a>
                 <a asp-controller="Weather" asp-action="Alerts"><span class="nav-icon icon-alert"></span>Weather Alerts</a>
                 <a asp-controller="Weather" asp-action="AirQuality"><span class="nav-icon icon-air"></span>Air Quality</a>
                 <a asp-controller="Weather" asp-action="Settings"><span class="nav-icon icon-settings"></span>Settings</a>
@@ -49,7 +49,7 @@
 
     <nav class="bottom-nav" aria-label="Primary">
         <a asp-controller="Home" asp-action="Index"><span class="nav-icon icon-home"></span>Home</a>
-        <a href="#assistantPanel"><span class="nav-icon icon-ai"></span>AI</a>
+        <a asp-controller="Weather" asp-action="AssistantPage"><span class="nav-icon icon-ai"></span>AI</a>
         <a asp-controller="Weather" asp-action="Maps"><span class="nav-icon icon-map"></span>Maps</a>
         <a asp-controller="Weather" asp-action="Statistics"><span class="nav-icon icon-stats"></span>Trends</a>
         <a asp-controller="Weather" asp-action="Settings"><span class="nav-icon icon-settings"></span>Settings</a>

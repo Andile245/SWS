@@ -776,6 +776,31 @@ function initLocationButton() {
   quickButton?.addEventListener("click", requestLocation);
 }
 
+function initDrawerLocationButton() {
+  const button = document.getElementById("drawerLocationBtn");
+  if (!button) return;
+
+  button.addEventListener("click", () => {
+    if (!navigator.geolocation) {
+      window.location.href = "/Weather/Search";
+      return;
+    }
+
+    button.disabled = true;
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude, accuracy } = position.coords;
+        window.location.href = `/Weather/Location?lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}&accuracy=${encodeURIComponent(Math.round(accuracy || 0))}`;
+      },
+      () => {
+        button.disabled = false;
+        window.alert(translations[currentLanguage()]?.locationFailed || translations.en.locationFailed);
+      },
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+    );
+  });
+}
+
 function showLoading() {
   document.getElementById("loadingOverlay")?.classList.add("show");
 }
@@ -1295,6 +1320,7 @@ document.addEventListener("DOMContentLoaded", () => {
   rememberCurrentCity();
   renderCityLists();
   initLocationButton();
+  initDrawerLocationButton();
   initAlerts();
   initCharts();
   initMap();
