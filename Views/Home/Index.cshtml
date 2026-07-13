@@ -2,32 +2,74 @@
     ViewData["Title"] = "Weather Search";
 }
 
-<section class="search-hero theme-clear">
-    <div class="container py-5">
-        <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-                <p class="section-kicker mb-2" id="timeGreeting">Welcome</p>
-                <h1 class="display-5 fw-bold">Smart Weather System</h1>
-                <p class="hero-attention mb-3" id="homeTimeLine" data-i18n-skip="true">Ready for your local forecast?</p>
-                <p class="lead mb-0">Search a city or use your current location to view the 5-day forecast first, then explore current conditions and supporting details.</p>
-            </div>
-            <div class="col-lg-5">
-                <form class="weather-search" asp-controller="Weather" asp-action="Search" method="get" id="weatherSearchForm">
-                    <label class="form-label fw-semibold" for="city">City name</label>
-                    <div class="input-group input-group-lg mb-3">
-                        <input class="form-control" id="city" name="city" type="search" placeholder="Durban" required maxlength="80" />
-                        <button class="btn btn-primary" type="submit">Search</button>
-                    </div>
-                    <button class="btn btn-outline-primary w-100" id="useLocationBtn" type="button">Use My Location</button>
-                    <a class="btn btn-outline-dark w-100 mt-2" asp-controller="Weather" asp-action="Compare">Compare Two Cities</a>
-                    <div class="small text-body-secondary mt-2" id="locationStatus"></div>
-                </form>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- Import Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-<div class="dashboard-overlay" id="loadingOverlay" aria-hidden="true">
-    <div class="spinner-border text-light" role="status"></div>
-    <span>Loading weather...</span>
+<div class="hero-wrapper">
+    <!-- Video Background -->
+    <video class="hero-video" autoplay loop muted playsinline>
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content-container">
+        <!-- Navbar -->
+        <nav class="hero-navbar liquid-glass">
+            <div class="nav-logo">Smart Weather</div>
+            <div class="nav-links">
+                <!-- Points to the default Homepage -->
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                
+                <!-- Points to the Compare Cities page we know exists -->
+                <a asp-controller="Weather" asp-action="Compare">Compare</a>
+                
+                <!-- Points to the actual Privacy view we see in your folder structure -->
+                <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a> 
+            </div>
+            <!-- Changed the button text to match the form's action -->
+            <button class="nav-btn">My Location</button>
+        </nav>
+
+        <!-- Hero Content -->
+        <main class="hero-main">
+            <div class="hero-grid">
+                <!-- Left Column (Your Animated Text) -->
+                <div class="hero-left">
+                    <h1 id="animated-heading" class="hero-heading"></h1>
+                    <p class="hero-subheading fade-in-800">We back visionaries and craft ventures that define what comes next.</p>
+                    <div class="hero-buttons fade-in-1200">
+                        <button class="btn-primary">Start a Chat</button>
+                        <button class="btn-secondary liquid-glass">Explore Now</button>
+                    </div>
+                </div>
+
+                <!-- Right Column (The Group's Form inside Liquid Glass) -->
+                <div class="hero-right fade-in-1400">
+                    <div class="hero-tag liquid-glass" style="padding: 2rem; width: 100%; max-width: 450px;">
+                        <h3 style="margin-top: 0; font-weight: 500; font-size: 1.5rem; margin-bottom: 1rem;">Check the Weather</h3>
+                        
+                        <!-- EXISTING FORM FROM THE ORIGINAL PROJECT -->
+                        <form class="weather-search" asp-controller="Weather" asp-action="Search" method="get" id="weatherSearchForm">
+                            <label class="form-label" style="font-size:0.875rem; color:#d1d5db; margin-bottom:0.5rem; display:block;" for="city">City name</label>
+                            <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                                <input id="city" name="city" type="search" placeholder="Durban" required maxlength="80" style="flex: 1; padding: 0.75rem; border-radius: 0.5rem; border: none; outline: none; background: rgba(255,255,255,0.9);" />
+                                <button class="btn-primary" type="submit" style="padding: 0.75rem 1.5rem;">Search</button>
+                            </div>
+                            <button id="useLocationBtn" type="button" class="btn-secondary liquid-glass" style="width: 100%; margin-bottom: 0.5rem; padding: 0.75rem;">Use My Location</button>
+                            <a asp-controller="Weather" asp-action="Compare" class="btn-secondary liquid-glass" style="display: block; text-align: center; width: 100%; padding: 0.75rem; text-decoration: none; box-sizing: border-box;">Compare Two Cities</a>
+                            <div class="small text-body-secondary mt-2" id="locationStatus"></div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Existing Loading Overlay -->
+    <div class="dashboard-overlay" id="loadingOverlay" aria-hidden="true" style="display:none;">
+        <div class="spinner-border text-light" role="status"></div>
+        <span>Loading weather...</span>
+    </div>
 </div>

@@ -1337,3 +1337,37 @@ document.addEventListener("DOMContentLoaded", () => {
   hideLoading();
 });
 
+/* --- HERO UI ANIMATIONS --- */
+document.addEventListener("DOMContentLoaded", () => {
+    const heading = document.getElementById("animated-heading");
+    if (!heading) return;
+
+    const text = "Shaping tomorrow\nwith vision and action.";
+    const lines = text.split('\n');
+    heading.innerHTML = '';
+    
+    let charCount = 0;
+    const initialDelay = 200;
+    const charDelay = 30;
+
+    lines.forEach((line) => {
+        const lineDiv = document.createElement('div');
+        
+        for (let i = 0; i < line.length; i++) {
+            const char = line[i];
+            const span = document.createElement('span');
+            
+            // Render spaces as non-breaking spaces so the layout doesn't collapse
+            span.textContent = char === ' ' ? '\u00A0' : char;
+            span.className = 'anim-char';
+            
+            // Calculate staggered delay for each letter
+            const delay = initialDelay + (charCount * charDelay);
+            span.style.animationDelay = `${delay}ms`;
+            
+            lineDiv.appendChild(span);
+            charCount++;
+        }
+        heading.appendChild(lineDiv);
+    });
+});
