@@ -2,74 +2,39 @@
     ViewData["Title"] = "Weather Search";
 }
 
-<!-- Import Google Font -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<div class="hero-wrapper">
-    <!-- Video Background -->
-    <video class="hero-video" autoplay loop muted playsinline>
-        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" type="video/mp4">
-    </video>
-
-    <div class="hero-content-container">
-        <!-- Navbar -->
-        <nav class="hero-navbar liquid-glass">
-            <div class="nav-logo">Smart Weather</div>
-            <div class="nav-links">
-                <!-- Points to the default Homepage -->
-                <a asp-controller="Home" asp-action="Index">Home</a>
-                
-                <!-- Points to the Compare Cities page we know exists -->
-                <a asp-controller="Weather" asp-action="Compare">Compare</a>
-                
-                <!-- Points to the actual Privacy view we see in your folder structure -->
-                <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a> 
+<section class="sky-landing">
+    <div class="container sky-landing-grid">
+        <div class="sky-hero-copy">
+            <span class="section-kicker">Forecasts, beautifully clear</span>
+            <h1>See every layer of<br /><span>your day.</span></h1>
+            <p>Live conditions, a five-day outlook, local alerts, maps, and thoughtful guidance for every plan you make.</p>
+            <div class="sky-hero-pills">
+                <span><i data-lucide="sparkles"></i>Live weather</span>
+                <span><i data-lucide="shield-check"></i>Plan with confidence</span>
             </div>
-            <!-- Changed the button text to match the form's action -->
-            <button class="nav-btn">My Location</button>
-        </nav>
+        </div>
 
-        <!-- Hero Content -->
-        <main class="hero-main">
-            <div class="hero-grid">
-                <!-- Left Column (Your Animated Text) -->
-                <div class="hero-left">
-                    <h1 id="animated-heading" class="hero-heading"></h1>
-                    <p class="hero-subheading fade-in-800">We back visionaries and craft ventures that define what comes next.</p>
-                    <div class="hero-buttons fade-in-1200">
-                        <button class="btn-primary">Start a Chat</button>
-                        <button class="btn-secondary liquid-glass">Explore Now</button>
-                    </div>
-                </div>
-
-                <!-- Right Column (The Group's Form inside Liquid Glass) -->
-                <div class="hero-right fade-in-1400">
-                    <div class="hero-tag liquid-glass" style="padding: 2rem; width: 100%; max-width: 450px;">
-                        <h3 style="margin-top: 0; font-weight: 500; font-size: 1.5rem; margin-bottom: 1rem;">Check the Weather</h3>
-                        
-                        <!-- EXISTING FORM FROM THE ORIGINAL PROJECT -->
-                        <form class="weather-search" asp-controller="Weather" asp-action="Search" method="get" id="weatherSearchForm">
-                            <label class="form-label" style="font-size:0.875rem; color:#d1d5db; margin-bottom:0.5rem; display:block;" for="city">City name</label>
-                            <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
-                                <input id="city" name="city" type="search" placeholder="Durban" required maxlength="80" style="flex: 1; padding: 0.75rem; border-radius: 0.5rem; border: none; outline: none; background: rgba(255,255,255,0.9);" />
-                                <button class="btn-primary" type="submit" style="padding: 0.75rem 1.5rem;">Search</button>
-                            </div>
-                            <button id="useLocationBtn" type="button" class="btn-secondary liquid-glass" style="width: 100%; margin-bottom: 0.5rem; padding: 0.75rem;">Use My Location</button>
-                            <a asp-controller="Weather" asp-action="Compare" class="btn-secondary liquid-glass" style="display: block; text-align: center; width: 100%; padding: 0.75rem; text-decoration: none; box-sizing: border-box;">Compare Two Cities</a>
-                            <div class="small text-body-secondary mt-2" id="locationStatus"></div>
-                        </form>
-
-                    </div>
-                </div>
+        <section class="glass-card sky-search-card">
+            <div class="sky-card-heading">
+                <span class="glass-icon-button"><i data-lucide="cloud-sun"></i></span>
+                <div><span class="section-kicker">Start exploring</span><h2>Where should we look?</h2></div>
             </div>
-        </main>
+            <form class="sky-search-bar" asp-controller="Weather" asp-action="Search" method="get" id="weatherSearchForm">
+                <label class="visually-hidden" for="city">City name</label>
+                <i data-lucide="search"></i>
+                <input id="city" name="city" type="search" placeholder="Search a city, for example Durban" required maxlength="80" />
+                <button class="glass-button glass-button-primary" type="submit"><i data-lucide="arrow-right"></i><span>View weather</span></button>
+            </form>
+            <div class="sky-search-actions">
+                <button class="glass-button" id="useLocationBtn" type="button"><i data-lucide="crosshair"></i>Use my location</button>
+                <a class="glass-button" asp-controller="Weather" asp-action="Compare"><i data-lucide="git-compare-arrows"></i>Compare cities</a>
+            </div>
+            <p class="sky-search-status" id="locationStatus">Your location is only used to find local weather.</p>
+        </section>
     </div>
+</section>
 
-    <!-- Existing Loading Overlay -->
-    <div class="dashboard-overlay" id="loadingOverlay" aria-hidden="true" style="display:none;">
-        <div class="spinner-border text-light" role="status"></div>
-        <span>Loading weather...</span>
-    </div>
+<div class="dashboard-overlay" id="loadingOverlay" aria-hidden="true">
+    <div class="spinner-border text-light" role="status"></div>
+    <span>Loading weather...</span>
 </div>

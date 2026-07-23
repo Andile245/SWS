@@ -6,39 +6,46 @@
     <title>@ViewData["Title"] - Smart Weather System</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/sky-layers.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/SmartWeatherSystem.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="sky-app">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-light border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <button class="btn btn-outline-dark me-2 menu-trigger" type="button" data-bs-toggle="offcanvas" data-bs-target="#appDrawer" aria-controls="appDrawer"><span class="nav-icon icon-menu"></span>Menu</button>
-                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">Smart Weather System</a>
+        <nav class="glass-header">
+            <div class="container sky-header-inner">
+                <a class="sky-brand" asp-area="" asp-controller="Home" asp-action="Index"><span class="brand-icon"><i data-lucide="cloud-sun"></i></span><span>Smart Weather</span></a>
+                <div class="sky-primary-links" aria-label="Primary navigation">
+                    <a asp-controller="Home" asp-action="Index"><i data-lucide="house"></i>Overview</a>
+                    <a asp-controller="Weather" asp-action="Compare"><i data-lucide="git-compare-arrows"></i>Compare</a>
+                    <a asp-controller="Weather" asp-action="Maps"><i data-lucide="map"></i>Maps</a>
+                    <a asp-controller="Weather" asp-action="Alerts"><i data-lucide="shield-alert"></i>Alerts</a>
+                </div>
+                <button class="glass-icon-button menu-trigger" type="button" data-bs-toggle="offcanvas" data-bs-target="#appDrawer" aria-controls="appDrawer" aria-label="Open navigation"><i data-lucide="menu"></i></button>
             </div>
         </nav>
     </header>
 
     <div class="offcanvas offcanvas-start app-drawer" tabindex="-1" id="appDrawer" aria-labelledby="appDrawerLabel">
         <div class="offcanvas-header">
-            <h2 class="offcanvas-title h5 fw-bold" id="appDrawerLabel">Smart Weather</h2>
+            <h2 class="offcanvas-title h5 fw-bold" id="appDrawerLabel">Explore weather</h2>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
             <nav class="drawer-nav">
-                <a asp-controller="Home" asp-action="Index"><span class="nav-icon icon-home"></span>Home</a>
-                <a href="#assistantPanel"><span class="nav-icon icon-ai"></span>AI Assistant</a>
-                <a asp-controller="Weather" asp-action="Location" asp-route-lat="-29.8587" asp-route-lon="31.0218"><span class="nav-icon icon-location"></span>Current Location</a>
-                <a asp-controller="Weather" asp-action="Search"><span class="nav-icon icon-search"></span>Search</a>
-                <a asp-controller="Weather" asp-action="Compare"><span class="nav-icon icon-compare"></span>Compare Cities</a>
-                <a asp-controller="Weather" asp-action="Maps"><span class="nav-icon icon-map"></span>Weather Maps</a>
-                <a asp-controller="Weather" asp-action="Statistics"><span class="nav-icon icon-stats"></span>Weather Trends</a>
-                <a href="#savedCitiesPanel"><span class="nav-icon icon-heart"></span>Saved Cities</a>
-                <a href="#savedCitiesPanel"><span class="nav-icon icon-clock"></span>Recent Searches</a>
-                <a href="#reportActions"><span class="nav-icon icon-report"></span>Export Report</a>
-                <a asp-controller="Weather" asp-action="Alerts"><span class="nav-icon icon-alert"></span>Weather Alerts</a>
-                <a asp-controller="Weather" asp-action="AirQuality"><span class="nav-icon icon-air"></span>Air Quality</a>
-                <a asp-controller="Weather" asp-action="Settings"><span class="nav-icon icon-settings"></span>Settings</a>
-                <a asp-controller="Weather" asp-action="About"><span class="nav-icon icon-about"></span>About</a>
+                <a asp-controller="Home" asp-action="Index"><i data-lucide="house"></i>Overview</a>
+                <a href="#assistantPanel"><i data-lucide="bot"></i>Weather AI</a>
+                <button class="drawer-location-button" id="drawerLocationBtn" type="button"><i data-lucide="crosshair"></i>Current location</button>
+                <a asp-controller="Weather" asp-action="Search"><i data-lucide="search"></i>Search weather</a>
+                <a asp-controller="Weather" asp-action="Compare"><i data-lucide="git-compare-arrows"></i>Compare cities</a>
+                <a asp-controller="Weather" asp-action="Maps"><i data-lucide="map"></i>Weather maps</a>
+                <a asp-controller="Weather" asp-action="Statistics"><i data-lucide="chart-no-axes-combined"></i>Weather trends</a>
+                <a href="#savedCitiesPanel"><i data-lucide="heart"></i>Saved cities</a>
+                <a href="#savedCitiesPanel"><i data-lucide="history"></i>Recent searches</a>
+                <a href="#reportActions"><i data-lucide="file-down"></i>Export report</a>
+                <a asp-controller="Weather" asp-action="Alerts"><i data-lucide="triangle-alert"></i>Weather alerts</a>
+                <a asp-controller="Weather" asp-action="AirQuality"><i data-lucide="wind"></i>Air quality</a>
+                <a asp-controller="Weather" asp-action="Settings"><i data-lucide="settings-2"></i>Settings</a>
+                <a asp-controller="Weather" asp-action="About"><i data-lucide="circle-help"></i>About</a>
             </nav>
         </div>
     </div>
@@ -47,22 +54,24 @@
         @RenderBody()
     </main>
 
-    <nav class="bottom-nav" aria-label="Primary">
-        <a asp-controller="Home" asp-action="Index"><span class="nav-icon icon-home"></span>Home</a>
-        <a href="#assistantPanel"><span class="nav-icon icon-ai"></span>AI</a>
-        <a asp-controller="Weather" asp-action="Maps"><span class="nav-icon icon-map"></span>Maps</a>
-        <a asp-controller="Weather" asp-action="Statistics"><span class="nav-icon icon-stats"></span>Trends</a>
-        <a asp-controller="Weather" asp-action="Settings"><span class="nav-icon icon-settings"></span>Settings</a>
+    <nav class="glass-bottom-navigation" aria-label="Quick navigation">
+        <a asp-controller="Home" asp-action="Index"><i data-lucide="house"></i><span>Overview</span></a>
+        <a asp-controller="Weather" asp-action="Compare"><i data-lucide="git-compare-arrows"></i><span>Compare</span></a>
+        <a href="#assistantPanel"><i data-lucide="bot"></i><span>Weather AI</span></a>
+        <a asp-controller="Weather" asp-action="Maps"><i data-lucide="map"></i><span>Maps</span></a>
+        <a asp-controller="Weather" asp-action="Settings"><i data-lucide="settings-2"></i><span>Settings</span></a>
     </nav>
 
-    <footer class="border-top footer text-muted">
+    <footer class="sky-footer">
         <div class="container">
             &copy; 2026 - Smart Weather System
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>window.lucide?.createIcons();</script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -661,8 +661,11 @@ function applyTheme(theme) {
   document.body.classList.toggle("dark-mode", theme === "dark");
   const toggle = document.getElementById("themeToggle");
   if (toggle) {
-    toggle.textContent = theme === "dark" ? "Light" : "Dark";
-    toggle.__smartWeatherOriginalText = toggle.textContent;
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    toggle.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+    toggle.setAttribute("title", `Switch to ${nextTheme} theme`);
+    toggle.innerHTML = `<i data-lucide="${theme === "dark" ? "sun" : "moon-star"}"></i>`;
+    window.lucide?.createIcons();
     refreshTranslations();
   }
 }
@@ -774,6 +777,33 @@ function initLocationButton() {
 
   button?.addEventListener("click", requestLocation);
   quickButton?.addEventListener("click", requestLocation);
+}
+
+function initDrawerLocationButton() {
+  const button = document.getElementById("drawerLocationBtn");
+  if (!button) return;
+
+  button.addEventListener("click", () => {
+    if (!navigator.geolocation) {
+      window.alert(translations[currentLanguage()]?.locationUnavailable || translations.en.locationUnavailable);
+      return;
+    }
+
+    button.disabled = true;
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude, accuracy } = position.coords;
+        window.location.href = `/Weather/Location?lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}&accuracy=${encodeURIComponent(Math.round(accuracy || 0))}`;
+      },
+      (error) => {
+        button.disabled = false;
+        window.alert(error.code === error.PERMISSION_DENIED
+          ? translations[currentLanguage()]?.permissionDenied || translations.en.permissionDenied
+          : translations[currentLanguage()]?.locationFailed || translations.en.locationFailed);
+      },
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+    );
+  });
 }
 
 function showLoading() {
@@ -896,7 +926,7 @@ function initWeatherLayersMap() {
     weight: 2
   }).addTo(map);
 
-  const marker = L.marker([lat, lon]).addTo(map).bindPopup("Durban region").openPopup();
+  const marker = L.marker([lat, lon]).addTo(map).bindPopup("Selected map location").openPopup();
   const notes = {
     rain: "Rain radar highlights likely wet zones and storm movement.",
     temperature: "Temperature view shows warmer and cooler areas across the region.",
@@ -1295,6 +1325,7 @@ document.addEventListener("DOMContentLoaded", () => {
   rememberCurrentCity();
   renderCityLists();
   initLocationButton();
+  initDrawerLocationButton();
   initAlerts();
   initCharts();
   initMap();

@@ -67,7 +67,7 @@ public sealed class OpenWeatherMapService : IWeatherService
         return await GetWeatherCoreAsync(cacheKey, query, "your location", options, cancellationToken, latitude, longitude, location);
     }
 
-    private WeatherResult GetDemoOrMissingKeyResult(string cacheKey, string place, WeatherOptions options, double latitude = -29.8587, double longitude = 31.0218)
+    private WeatherResult GetDemoOrMissingKeyResult(string cacheKey, string place, WeatherOptions options, double? latitude = null, double? longitude = null)
     {
         if (!options.EnableDemoDataWhenApiKeyMissing)
         {
@@ -287,11 +287,13 @@ public sealed class OpenWeatherMapService : IWeatherService
         return values.FirstOrDefault(value => !string.IsNullOrWhiteSpace(value)) ?? string.Empty;
     }
 
-    private static WeatherBundle CreateDemoBundle(string city, double latitude, double longitude)
+    private static WeatherBundle CreateDemoBundle(string requestedCity, double? requestedLatitude, double? requestedLongitude)
     {
+        var location = ResolveDemoLocation(requestedCity, requestedLatitude, requestedLongitude);
+        var city = location.Name;
         var now = DateTimeOffset.Now;
         var condition = GetDemoCondition(city);
-        var hash = Math.Abs(city.GetHashCode());
+        var hash = GetDemoSeed(city);
         var baseTemperature = 18 + hash % 10;
         var sunrise = new DateTimeOffset(now.Year, now.Month, now.Day, 6, 10, 0, now.Offset).ToUnixTimeSeconds();
         var sunset = new DateTimeOffset(now.Year, now.Month, now.Day, 17, 35, 0, now.Offset).ToUnixTimeSeconds();
@@ -308,7 +310,7 @@ public sealed class OpenWeatherMapService : IWeatherService
                 Pressure = 1012 + hash % 16
             },
             Wind = new WindInfo { Speed = 2.4 + hash % 30 / 10.0 },
-            Coord = new CoordinateInfo { Latitude = latitude, Longitude = longitude },
+            Coord = new CoordinateInfo { Latitude = location.Latitude, Longitude = location.Longitude },
             Clouds = new CloudInfo { All = condition.Id > 800 ? 72 : 18 },
             Visibility = 10000,
             Weather =
@@ -360,14 +362,7 @@ public sealed class OpenWeatherMapService : IWeatherService
         {
             Current = current,
             Forecast = forecast,
-            Location = new GeoLocationInfo
-            {
-                Name = city,
-                State = "KwaZulu-Natal",
-                Country = "ZA",
-                Latitude = latitude,
-                Longitude = longitude
-            },
+            Location = location,
             AirQuality = new AirQualityApiResponse
             {
                 List = [new AirQualityItemInfo { Main = new AirQualityMainInfo { Aqi = 2 } }]
@@ -379,13 +374,66 @@ public sealed class OpenWeatherMapService : IWeatherService
 
     private static WeatherConditionInfo GetDemoCondition(string city)
     {
-        return (Math.Abs(city.GetHashCode()) % 4) switch
+        return (GetDemoSeed(city) % 4) switch
         {
             0 => new WeatherConditionInfo { Id = 800, Main = "Clear", Description = "clear sky", Icon = "01d" },
             1 => new WeatherConditionInfo { Id = 500, Main = "Rain", Description = "light rain", Icon = "10d" },
             2 => new WeatherConditionInfo { Id = 802, Main = "Clouds", Description = "scattered clouds", Icon = "03d" },
             _ => new WeatherConditionInfo { Id = 701, Main = "Mist", Description = "mist", Icon = "50d" }
         };
+    }
+
+    private static GeoLocationInfo ResolveDemoLocation(string requestedCity, double? latitude, double? longitude)
+    {
+        if (latitude.HasValue && longitude.HasValue)
+        {
+            return new GeoLocationInfo
+            {
+                Name = string.IsNullOrWhiteSpace(requestedCity) ? "Your Current Location" : requestedCity,
+                Country = "Demo",
+                Latitude = latitude.Value,
+                Longitude = longitude.Value
+            };
+        }
+
+        var normalized = string.Join(' ', requestedCity.Trim().ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        return normalized switch
+        {
+            "cape town" or "capetown" => DemoLocation("Cape Town", "Western Cape", -33.9249, 18.4241),
+            "durban" => DemoLocation("Durban", "KwaZulu-Natal", -29.8587, 31.0218),
+            "johannesburg" or "joburg" or "jozi" => DemoLocation("Johannesburg", "Gauteng", -26.2041, 28.0473),
+            "pretoria" or "tshwane" => DemoLocation("Pretoria", "Gauteng", -25.7479, 28.2293),
+            "gqeberha" or "port elizabeth" => DemoLocation("Gqeberha", "Eastern Cape", -33.9608, 25.6022),
+            "bloemfontein" => DemoLocation("Bloemfontein", "Free State", -29.0852, 26.1596),
+            "mbombela" or "nelspruit" => DemoLocation("Mbombela", "Mpumalanga", -25.4658, 30.9853),
+            "polokwane" => DemoLocation("Polokwane", "Limpopo", -23.9045, 29.4689),
+            "kimberley" => DemoLocation("Kimberley", "Northern Cape", -28.7282, 24.7499),
+            "mahikeng" or "mafikeng" => DemoLocation("Mahikeng", "North West", -25.8652, 25.6442),
+            _ => new GeoLocationInfo { Name = requestedCity.Trim(), Country = "Demo" }
+        };
+    }
+
+    private static GeoLocationInfo DemoLocation(string name, string state, double latitude, double longitude) => new()
+    {
+        Name = name,
+        State = state,
+        Country = "ZA",
+        Latitude = latitude,
+        Longitude = longitude
+    };
+
+    private static int GetDemoSeed(string value)
+    {
+        unchecked
+        {
+            var hash = 17;
+            foreach (var character in value.Trim().ToUpperInvariant())
+            {
+                hash = (hash * 31) + character;
+            }
+
+            return hash == int.MinValue ? int.MaxValue : Math.Abs(hash);
+        }
     }
 
     private sealed class ApiResult<T>

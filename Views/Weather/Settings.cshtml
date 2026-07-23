@@ -4,14 +4,36 @@
 
 <section class="dashboard-shell theme-default">
     <div class="container py-4">
-        <div class="card-soft p-3">
-            <span class="section-kicker">Settings</span>
+        <div class="card-soft p-4 settings-glass-panel">
+            <span class="section-kicker">Personalise your forecast</span>
             <h1 class="h3 fw-bold">App Preferences</h1>
-            <div class="settings-list">
-                <div><strong>Theme</strong><span>Use the dashboard theme toggle for light or dark mode.</span></div>
-                <div><strong>Units</strong><span>Switch between Celsius, Fahrenheit, and Kelvin on the forecast screen.</span></div>
-                <div><strong>Language</strong><span>Choose English, isiZulu, or Afrikaans on the dashboard.</span></div>
-                <div><strong>Location</strong><span>Use browser location permission for precise local weather.</span></div>
+            <p class="text-body-secondary">Your choices are saved privately in this browser.</p>
+
+            <div class="settings-control-grid">
+                <section class="settings-control-card">
+                    <div><i data-lucide="languages"></i><h2>Language</h2><p>Choose the interface language.</p></div>
+                    <select class="weather-language-select" id="languageSelect" aria-label="Language">
+                        <option value="en">English</option>
+                        <option value="zu">isiZulu</option>
+                        <option value="af">Afrikaans</option>
+                    </select>
+                </section>
+                <section class="settings-control-card">
+                    <div><i data-lucide="sun-moon"></i><h2>Theme</h2><p>Switch the glass layer contrast.</p></div>
+                    <button class="glass-icon-button settings-theme-button" id="themeToggle" type="button" aria-label="Change theme"><i data-lucide="moon-star"></i></button>
+                </section>
+                <section class="settings-control-card settings-unit-control">
+                    <div><i data-lucide="thermometer"></i><h2>Temperature unit</h2><p>Use your preferred temperature scale.</p></div>
+                    <div class="unit-control" role="group" aria-label="Temperature unit">
+                        <button class="unit-btn" type="button" data-unit="C">&deg;C</button>
+                        <button class="unit-btn" type="button" data-unit="F">&deg;F</button>
+                        <button class="unit-btn" type="button" data-unit="K">K</button>
+                    </div>
+                </section>
+                <section class="settings-control-card">
+                    <div><i data-lucide="locate-fixed"></i><h2>Location</h2><p>Browser permission is only used to look up local weather.</p></div>
+                    <button class="glass-button" id="useLocationBtn" type="button"><i data-lucide="crosshair"></i>Use my location</button>
+                </section>
             </div>
         </div>
     </div>
