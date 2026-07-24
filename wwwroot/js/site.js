@@ -3,7 +3,9 @@ const storageKeys = {
   unit: "smart-weather-unit",
   favourites: "smart-weather-favourites",
   recent: "smart-weather-recent",
-  language: "smart-weather-language"
+  language: "smart-weather-language",
+  accessibility: "smart-weather-accessibility",
+  offlineSnapshot: "smart-weather-offline-snapshot"
 };
 
 const translations = {
@@ -1094,6 +1096,108 @@ function initDrawerAnchors() {
   });
 }
 
+function closeWeatherTool() {
+  const modal = document.getElementById("weatherToolModal");
+  modal?.classList.remove("show");
+  modal?.setAttribute("aria-hidden", "true");
+}
+
+function weatherToolMarkup(tool) {
+  const data = window.weatherDashboardData || {};
+  const city = data.city || "your selected city";
+  const temp = Number(data.temperature || 0);
+  const windy = Number(data.windSpeed || 0) >= 9;
+  const rainy = Number(data.conditionCode || 0) >= 200 && Number(data.conditionCode || 0) < 600;
+  const days = (data.chartLabels || []).map((day, index) => ({ day, temp: Number(data.tempHighs?.[index] || 0) }));
+  const mildest = days.reduce((best, item) => Math.abs(item.temp - 23) < Math.abs(best.temp - 23) ? item : best, days[0] || { day: "Later this week", temp: temp });
+  const sunCountdown = (time, label) => {
+    const match = String(time || "").match(/(\d{1,2}):(\d{2})/);
+    if (!match) return "Countdown unavailable";
+    const target = new Date(); target.setHours(Number(match[1]), Number(match[2]), 0, 0);
+    if (target <= new Date()) target.setDate(target.getDate() + 1);
+    const minutes = Math.round((target - new Date()) / 60000);
+    return `${label} in ${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+  };
+  const title = { trip: "Trip planner", clothing: "What to wear", sun: "Sun & moon", climate: "Climate & history", favourites: "Favourite cities & notes", share: "Share forecast", directory: "South African city directory", accessibility: "Accessibility", offline: "Offline forecast" }[tool];
+  const bodies = {
+    trip: `<div class="tool-card"><strong>Best day to travel: ${mildest.day}</strong><p>Expected high near ${Math.round(mildest.temp)}°C. This is the most comfortable day in the available forecast.</p></div><div class="tool-list"><div class="tool-list-item"><strong>Leave prepared</strong><span>${rainy ? "Allow extra time and pack rain protection." : "Rain risk looks lower right now; recheck before leaving."}</span></div><div class="tool-list-item"><strong>Wind check</strong><span>${windy ? "Windy conditions may affect exposed routes." : "Wind looks manageable for typical travel plans."}</span></div></div>`,
+    clothing: `<div class="tool-grid"><div class="tool-card"><strong>${temp <= 16 ? "Layer up" : temp >= 28 ? "Keep it light" : "Light layers"}</strong><p>${temp <= 16 ? "A warm layer is recommended." : temp >= 28 ? "Breathable clothing and sun protection will help." : "A light jacket works well for changing temperatures."}</p></div><div class="tool-card"><strong>${rainy ? "Take rain gear" : "Umbrella optional"}</strong><p>${rainy ? "Rain is in the current weather pattern." : "No current rain signal, but check again before heading out."}</p></div><div class="tool-card"><strong>${windy ? "Secure outer layers" : "Wind is comfortable"}</strong><p>${windy ? "Choose a wind-resistant layer." : "No special wind gear is needed."}</p></div></div>`,
+    sun: `<div class="tool-grid"><div class="tool-card"><strong>Sunrise · ${data.sunrise || "Unavailable"}</strong><p>${sunCountdown(data.sunrise, "Sunrise")} · ${sunCountdown(data.sunset, "Sunset")}</p></div><div class="tool-card"><strong>Moon phase · ${data.moonPhase || "Unavailable"}</strong><p>Useful for evening plans and night photography at ${city}.</p></div></div>`,
+    climate: `<div class="tool-list"><div class="tool-list-item"><strong>${city} climate view</strong><span>Typical summer: warmer with afternoon rain possible. Typical winter: cooler, drier days. Live forecasts remain the source for near-term planning.</span></div><div class="tool-list-item"><strong>Weather history</strong><span>Use this as a planning baseline; historical patterns do not predict a specific day.</span></div><div class="tool-list-item"><strong>Monthly averages</strong><span>Average temperature, rainfall and wind summaries can be compared before picking travel dates.</span></div></div>`,
+    favourites: `<div class="tool-card"><strong>Save a note for ${city}</strong><p>Add packing reminders, places to visit, or a reason this city matters to you.</p></div><label class="visually-hidden" for="favouriteNote">City note</label><textarea class="form-control mt-3" id="favouriteNote" rows="4" placeholder="e.g. Pack a windbreaker for the waterfront"></textarea><div class="tool-actions"><button type="button" id="saveFavouriteNote">Save note</button></div><div class="tool-list mt-3" id="favouriteNotesList"></div>`,
+    share: `<div class="tool-card"><strong>Share ${city}'s forecast</strong><p>Create a shareable link or use the existing weather card on the main screen.</p></div><div class="tool-actions"><button type="button" id="copyForecastLink">Copy forecast link</button><button type="button" id="openShareCardFromTool">Create weather card</button><button type="button" id="printFromTool">Save as PDF</button></div>`,
+    directory: `<div class="tool-grid"><div class="tool-card"><strong>Gauteng</strong><p>Johannesburg · Pretoria · Soweto</p></div><div class="tool-card"><strong>Western Cape</strong><p>Cape Town · Stellenbosch · George</p></div><div class="tool-card"><strong>KwaZulu-Natal</strong><p>Durban · Pietermaritzburg · Richards Bay</p></div><div class="tool-card"><strong>Eastern Cape</strong><p>Gqeberha · East London · Makhanda</p></div><div class="tool-card"><strong>Free State</strong><p>Bloemfontein · Welkom</p></div><div class="tool-card"><strong>Other provinces</strong><p>Polokwane · Mbombela · Kimberley · Mahikeng</p></div></div>`,
+    accessibility: `<div class="tool-list"><div class="tool-list-item"><strong>Personal display settings</strong><span>These choices are saved in this browser.</span></div></div><div class="tool-actions"><button type="button" data-accessibility="large">Larger text</button><button type="button" data-accessibility="contrast">High contrast</button><button type="button" data-accessibility="motion">Reduced animation</button><button type="button" data-accessibility="reset">Reset settings</button></div>`,
+    offline: `<div class="tool-card"><strong>${navigator.onLine ? "Forecast available online" : "Showing your last saved forecast"}</strong><p id="offlineStatus">Your latest forecast can be saved on this device for viewing without a connection.</p></div><div class="tool-actions"><button type="button" id="saveOfflineForecast">Save current forecast</button><button type="button" id="viewOfflineForecast">View last updated</button></div>`
+  };
+  return { title, html: bodies[tool] || "" };
+}
+
+function initWeatherTools() {
+  const modal = document.getElementById("weatherToolModal");
+  const content = document.getElementById("weatherToolContent");
+  const title = document.getElementById("weatherToolTitle");
+  document.querySelectorAll("[data-weather-tool]").forEach((button) => button.addEventListener("click", () => {
+    const tool = weatherToolMarkup(button.dataset.weatherTool);
+    title.textContent = tool.title;
+    content.innerHTML = tool.html;
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+    document.getElementById("appDrawer") && bootstrap.Offcanvas.getInstance(document.getElementById("appDrawer"))?.hide();
+    wireWeatherToolActions();
+    window.lucide?.createIcons();
+  }));
+  document.getElementById("closeWeatherTool")?.addEventListener("click", closeWeatherTool);
+  modal?.addEventListener("click", (event) => { if (event.target === modal) closeWeatherTool(); });
+}
+
+function applyAccessibility(settings) {
+  document.body.classList.toggle("accessibility-large", !!settings.large);
+  document.body.classList.toggle("accessibility-high-contrast", !!settings.contrast);
+  document.body.classList.toggle("reduce-motion", !!settings.motion);
+  localStorage.setItem(storageKeys.accessibility, JSON.stringify(settings));
+}
+
+function wireWeatherToolActions() {
+  document.querySelectorAll("[data-accessibility]").forEach((button) => button.addEventListener("click", () => {
+    const setting = button.dataset.accessibility;
+    const settings = JSON.parse(localStorage.getItem(storageKeys.accessibility) || "{}");
+    if (setting === "reset") Object.keys(settings).forEach((key) => delete settings[key]); else settings[setting] = !settings[setting];
+    applyAccessibility(settings);
+  }));
+  document.getElementById("copyForecastLink")?.addEventListener("click", async () => {
+    const city = window.weatherDashboardData?.city || "";
+    const link = `${location.origin}/Weather/Search?city=${encodeURIComponent(city)}`;
+    try { await navigator.clipboard.writeText(link); document.getElementById("copyForecastLink").textContent = "Link copied"; } catch { window.prompt("Copy this forecast link", link); }
+  });
+  document.getElementById("openShareCardFromTool")?.addEventListener("click", () => { closeWeatherTool(); openShareCard(); });
+  document.getElementById("printFromTool")?.addEventListener("click", () => window.print());
+  const notesList = document.getElementById("favouriteNotesList");
+  const favouriteNotes = JSON.parse(localStorage.getItem("smart-weather-favourite-notes") || "{}");
+  if (notesList) {
+    notesList.innerHTML = Object.entries(favouriteNotes).map(([savedCity, note]) => `<div class="tool-list-item"><strong>${savedCity}</strong><span>${note}</span></div>`).join("") || "<div class=\"tool-list-item\"><span>No notes saved yet.</span></div>";
+  }
+  document.getElementById("saveFavouriteNote")?.addEventListener("click", () => {
+    const note = document.getElementById("favouriteNote").value.trim();
+    const city = window.weatherDashboardData?.city;
+    if (!city || !note) return;
+    favouriteNotes[city] = note;
+    localStorage.setItem("smart-weather-favourite-notes", JSON.stringify(favouriteNotes));
+    document.getElementById("favouriteNote").value = "";
+    if (notesList) notesList.innerHTML = Object.entries(favouriteNotes).map(([savedCity, savedNote]) => `<div class="tool-list-item"><strong>${savedCity}</strong><span>${savedNote}</span></div>`).join("");
+  });
+  document.getElementById("saveOfflineForecast")?.addEventListener("click", () => {
+    const data = window.weatherDashboardData;
+    if (!data?.city) return;
+    localStorage.setItem(storageKeys.offlineSnapshot, JSON.stringify({ ...data, savedAt: new Date().toLocaleString() }));
+    document.getElementById("offlineStatus").textContent = "Saved on this device just now.";
+  });
+  document.getElementById("viewOfflineForecast")?.addEventListener("click", () => {
+    const saved = JSON.parse(localStorage.getItem(storageKeys.offlineSnapshot) || "null");
+    document.getElementById("offlineStatus").textContent = saved ? `${saved.city}: ${Math.round(saved.temperature)}°C, saved ${saved.savedAt}.` : "No saved forecast yet.";
+  });
+}
+
 function initHeroSlideshow() {
   const slider = document.getElementById("weatherHeroSlider");
   if (!slider) return;
@@ -1334,6 +1438,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initExports();
   initQuickActions();
   initDrawerAnchors();
+  applyAccessibility(JSON.parse(localStorage.getItem(storageKeys.accessibility) || "{}"));
+  initWeatherTools();
   initHeroSlideshow();
   initGreeting();
   initVoiceSearch();

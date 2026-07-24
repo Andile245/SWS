@@ -123,6 +123,21 @@
                 </div>
             </section>
 
+            <section class="hourly-forecast-card glass-card" aria-labelledby="hourlyForecastTitle">
+                <div class="forecast-heading"><h2 id="hourlyForecastTitle">Hourly forecast</h2><span>Next 24 hours</span></div>
+                <div class="hourly-forecast-strip">
+                    @foreach (var hour in Model.HourlyForecast.Take(8))
+                    {
+                        <article>
+                            <time>@hour.Time</time>
+                            <img src="@hour.IconUrl" alt="@hour.Description icon" />
+                            <strong class="temperature-value-inline" data-celsius="@NumberValue(hour.Temperature)">@hour.Temperature.ToString("0")&deg;</strong>
+                            <small><i data-lucide="droplets"></i>@hour.Humidity.ToString("0")%</small>
+                        </article>
+                    }
+                </div>
+            </section>
+
             <section class="ai-weather-card glass-card" id="assistantPanel">
                 <div class="ai-avatar" aria-hidden="true"><i data-lucide="bot"></i></div>
                 <div><h2>Weather AI <span></span></h2><p>How can I help with your weather plans today?</p></div>
@@ -187,6 +202,9 @@
             temperature: @(Model.Current?.Temperature.ToString(CultureInfo.InvariantCulture) ?? "0"),
             windSpeed: @(Model.Current?.WindSpeed.ToString(CultureInfo.InvariantCulture) ?? "0"),
             humidity: @(Model.Current?.Humidity.ToString(CultureInfo.InvariantCulture) ?? "0"),
+            sunrise: @Html.Raw(JsonSerializer.Serialize(Model.Current?.Sunrise ?? "Unavailable")),
+            sunset: @Html.Raw(JsonSerializer.Serialize(Model.Current?.Sunset ?? "Unavailable")),
+            moonPhase: @Html.Raw(JsonSerializer.Serialize(Model.Current?.MoonPhase ?? "Unavailable")),
             chartLabels: @Html.Raw(JsonSerializer.Serialize(chartLabels)),
             tempHighs: @Html.Raw(JsonSerializer.Serialize(tempHighs)),
             tempLows: @Html.Raw(JsonSerializer.Serialize(tempLows)),
