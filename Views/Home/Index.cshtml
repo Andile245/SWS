@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Weather Search";
+}
+
+<section class="sky-landing">
+    <div class="container sky-landing-grid">
+        <div class="sky-hero-copy">
+            <span class="section-kicker">Forecasts, beautifully clear</span>
+            <h1>See every layer of<br /><span>your day.</span></h1>
+            <p>Live conditions, a five-day outlook, local alerts, maps, and thoughtful guidance for every plan you make.</p>
+            <div class="sky-hero-pills">
+                <span><i data-lucide="sparkles"></i>Live weather</span>
+                <span><i data-lucide="shield-check"></i>Plan with confidence</span>
+            </div>
+        </div>
+
+        <section class="glass-card sky-search-card">
+            <div class="sky-card-heading">
+                <span class="glass-icon-button"><i data-lucide="cloud-sun"></i></span>
+                <div><span class="section-kicker">Start exploring</span><h2>Where should we look?</h2></div>
+            </div>
+            <form class="sky-search-bar" asp-controller="Weather" asp-action="Search" method="get" id="weatherSearchForm">
+                <label class="visually-hidden" for="city">City name</label>
+                <i data-lucide="search"></i>
+                <input id="city" name="city" type="search" placeholder="Search a city, for example Durban" required maxlength="80" />
+                <button class="glass-button glass-button-primary" type="submit"><i data-lucide="arrow-right"></i><span>View weather</span></button>
+            </form>
+            <div class="sky-search-actions">
+                <button class="glass-button" id="useLocationBtn" type="button"><i data-lucide="crosshair"></i>Use my location</button>
+                <a class="glass-button" asp-controller="Weather" asp-action="Compare"><i data-lucide="git-compare-arrows"></i>Compare cities</a>
+            </div>
+            <p class="sky-search-status" id="locationStatus">Your location is only used to find local weather.</p>
+        </section>
+    </div>
+</section>
+
+<div class="dashboard-overlay" id="loadingOverlay" aria-hidden="true">
+    <div class="spinner-border text-light" role="status"></div>
+    <span>Loading weather...</span>
+</div>

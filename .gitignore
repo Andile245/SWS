@@ -1,0 +1,7 @@
+.aspnet-data-protection-keys/
+.vs/
+bin/
+obj/
+*.user
+*.log
+
