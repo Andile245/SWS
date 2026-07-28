@@ -437,9 +437,19 @@ public sealed class WeatherController : Controller
                     Date = group.Key,
                     High = ConvertTemperature(group.Max(item => item.Main.TempMax), model.Unit),
                     Low = ConvertTemperature(group.Min(item => item.Main.TempMin), model.Unit),
+                    FeelsLike = ConvertTemperature(group.Average(item => item.Main.FeelsLike), model.Unit),
+                    Humidity = group.Average(item => item.Main.Humidity),
+                    WindSpeed = group.Where(item => item.Wind.Speed > 0).Select(item => item.Wind.Speed).DefaultIfEmpty(data.Current.Wind.Speed).Average(),
+                    Pressure = group.Average(item => item.Main.Pressure),
+                    VisibilityKm = group.Where(item => item.Visibility > 0).Select(item => (double)item.Visibility).DefaultIfEmpty(data.Current.Visibility).Average() / 1000.0,
+                    CloudCover = group.Average(item => item.Clouds.All),
+                    RainProbability = group.Max(item => item.ProbabilityOfPrecipitation) * 100,
+                    RainAmountMm = group.Sum(item => item.Rain.ThreeHours),
                     Description = ToTitleCase(dominant.Description),
                     IconUrl = BuildIconUrl(dominant.Icon),
-                    ConditionCode = dominant.Id
+                    ConditionCode = dominant.Id,
+                    DetailSummary = BuildDailyForecastSummary(group.Key, dominant.Description, group.Min(item => item.Main.TempMin), group.Max(item => item.Main.TempMax), group.Where(item => item.Wind.Speed > 0).Select(item => item.Wind.Speed).DefaultIfEmpty(data.Current.Wind.Speed).Average(), group.Max(item => item.ProbabilityOfPrecipitation) * 100, group.Sum(item => item.Rain.ThreeHours)),
+                    Timeline = BuildDailyTimeline(group, model.Unit, data.Current.Wind.Speed)
                 };
             })
             .ToList();
@@ -499,6 +509,69 @@ public sealed class WeatherController : Controller
             ? string.Empty
             : $"https://openweathermap.org/img/wn/{icon}@2x.png";
     }
+
+    private static string BuildDailyForecastSummary(DateOnly date, string description, double low, double high, double windSpeed, double rainProbability, double rainAmount)
+    {
+        var advice = rainProbability >= 55 || rainAmount >= 1
+            ? "Keep rain protection nearby."
+            : windSpeed >= 8
+            ? "Plan for noticeable wind."
+            : high >= 28
+                ? "Hydrate and use sun protection."
+                : low <= 12
+                    ? "Carry a warm layer."
+                    : "Conditions look comfortable for everyday plans.";
+
+        return $"{date:dddd}: {ToTitleCase(description)}, {low:0}-{high:0}°C. Rain chance {rainProbability:0}% with {rainAmount:0.#} mm expected. {advice}";
+    }
+
+    private static List<DailyTimelinePeriodViewModel> BuildDailyTimeline(IEnumerable<ForecastItemInfo> items, string unit, double fallbackWindSpeed)
+    {
+        var periods = new[]
+        {
+            new TimelinePeriod("Morning", "06:00-11:59", 6, 12),
+            new TimelinePeriod("Afternoon", "12:00-16:59", 12, 17),
+            new TimelinePeriod("Evening", "17:00-20:59", 17, 21),
+            new TimelinePeriod("Night", "21:00-05:59", 21, 30)
+        };
+
+        return periods.Select(period =>
+        {
+            var periodItems = items
+                .Where(item =>
+                {
+                    var hour = DateTimeOffset.FromUnixTimeSeconds(item.UnixTime).LocalDateTime.Hour;
+                    var normalizedHour = hour < 6 ? hour + 24 : hour;
+                    return normalizedHour >= period.StartHour && normalizedHour < period.EndHour;
+                })
+                .ToList();
+
+            if (periodItems.Count == 0)
+            {
+                periodItems = items.ToList();
+            }
+
+            var condition = periodItems
+                .SelectMany(item => item.Weather)
+                .GroupBy(item => item.Id)
+                .OrderByDescending(item => item.Count())
+                .FirstOrDefault()?.FirstOrDefault() ?? new WeatherConditionInfo();
+
+            return new DailyTimelinePeriodViewModel
+            {
+                Period = period.Name,
+                TimeRange = period.TimeRange,
+                Temperature = ConvertTemperature(periodItems.Average(item => item.Main.Temperature), unit),
+                RainProbability = periodItems.Max(item => item.ProbabilityOfPrecipitation) * 100,
+                RainAmountMm = periodItems.Sum(item => item.Rain.ThreeHours),
+                WindSpeed = periodItems.Where(item => item.Wind.Speed > 0).Select(item => item.Wind.Speed).DefaultIfEmpty(fallbackWindSpeed).Average(),
+                Description = ToTitleCase(condition.Description),
+                IconUrl = BuildIconUrl(condition.Icon)
+            };
+        }).ToList();
+    }
+
+    private sealed record TimelinePeriod(string Name, string TimeRange, int StartHour, int EndHour);
 
     private static string ToTitleCase(string value)
     {

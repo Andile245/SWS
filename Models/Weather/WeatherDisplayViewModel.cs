@@ -62,9 +62,31 @@ public sealed class DailyForecastViewModel
     public DateOnly Date { get; set; }
     public double High { get; set; }
     public double Low { get; set; }
+    public double FeelsLike { get; set; }
+    public double Humidity { get; set; }
+    public double WindSpeed { get; set; }
+    public double Pressure { get; set; }
+    public double VisibilityKm { get; set; }
+    public double CloudCover { get; set; }
+    public double RainProbability { get; set; }
+    public double RainAmountMm { get; set; }
     public string Description { get; set; } = string.Empty;
     public string IconUrl { get; set; } = string.Empty;
     public int ConditionCode { get; set; }
+    public string DetailSummary { get; set; } = string.Empty;
+    public List<DailyTimelinePeriodViewModel> Timeline { get; set; } = [];
+}
+
+public sealed class DailyTimelinePeriodViewModel
+{
+    public string Period { get; set; } = string.Empty;
+    public string TimeRange { get; set; } = string.Empty;
+    public double Temperature { get; set; }
+    public double RainProbability { get; set; }
+    public double RainAmountMm { get; set; }
+    public double WindSpeed { get; set; }
+    public string Description { get; set; } = string.Empty;
+    public string IconUrl { get; set; } = string.Empty;
 }
 
 public sealed class HourlyForecastViewModel

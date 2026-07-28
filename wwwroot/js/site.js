@@ -971,7 +971,16 @@ function initWeatherLayersMap() {
 }
 
 function initStatisticsPage() {
-  if (typeof Chart === "undefined" || !document.getElementById("statisticsTemperatureChart")) return;
+  if (!document.getElementById("statisticsTemperatureChart")) return;
+
+  if (typeof Chart === "undefined") {
+    const fallback = document.getElementById("statisticsFallback");
+    if (fallback) fallback.hidden = false;
+    return;
+  }
+
+  const fallback = document.getElementById("statisticsFallback");
+  if (fallback) fallback.hidden = true;
 
   const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   new Chart(document.getElementById("statisticsTemperatureChart"), {
@@ -1102,12 +1111,104 @@ function closeWeatherTool() {
   modal?.setAttribute("aria-hidden", "true");
 }
 
+function readForecastDays() {
+  return Array.isArray(window.weatherDashboardData?.forecast) ? window.weatherDashboardData.forecast : [];
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function rainRisk(day) {
+  return Number(day?.rainProbability || 0) >= 50 || Number(day?.rainAmount || 0) >= 1 || String(day?.description || "").toLowerCase().includes("rain");
+}
+
+function activityRating(activity, day) {
+  const high = Number(day?.high || 0);
+  const low = Number(day?.low || 0);
+  const wind = Number(day?.wind || 0);
+  const rain = Number(day?.rainProbability || 0);
+  const rainAmount = Number(day?.rainAmount || 0);
+  const storm = String(day?.description || "").toLowerCase().includes("storm");
+  let score = 3;
+
+  if (storm) score -= 2;
+  if (rain >= 60 || rainAmount >= 2) score -= activity === "Laundry" || activity === "Picnic" ? 2 : 1;
+  if (wind >= 9) score -= activity === "Driving" || activity === "Travel" ? 1 : 0.5;
+  if (high >= 32) score -= activity === "Running" || activity === "Walking" ? 1 : 0.5;
+  if (low <= 10) score -= activity === "Picnic" ? 1 : 0.5;
+  if (activity === "Laundry" && rain < 25 && wind < 9 && high >= 20) score += 0.5;
+  if (activity === "Driving" && rain < 45 && wind < 11) score += 0.25;
+
+  if (score >= 3) return "Excellent";
+  if (score >= 2) return "Good";
+  if (score >= 1) return "Caution";
+  return "Avoid";
+}
+
+function activityAdvice(activity, day) {
+  if (rainRisk(day) && (activity === "Laundry" || activity === "Picnic")) return "Rain may interrupt this plan.";
+  if (Number(day?.wind || 0) >= 9 && (activity === "Driving" || activity === "Travel")) return "Watch exposed routes.";
+  if (Number(day?.high || 0) >= 32 && (activity === "Walking" || activity === "Running")) return "Avoid the hottest hours.";
+  if (activity === "Laundry") return "Best when rain chance stays low.";
+  return "Check the day timeline before leaving.";
+}
+
+function miniBar(label, value, max, suffix = "") {
+  const safeValue = Number.isFinite(Number(value)) ? Number(value) : 0;
+  const width = Math.max(4, Math.min(100, max > 0 ? (safeValue / max) * 100 : 0));
+  return `<div class="tool-mini-bar"><span>${escapeHtml(label)}</span><strong>${Math.round(safeValue)}${suffix}</strong><i style="width:${width}%"></i></div>`;
+}
+
+function needsForecastMarkup() {
+  return "<div class=\"tool-card\"><strong>Search a city first</strong><p>Open a city forecast to use this smart tool with real 5-day weather data.</p></div>";
+}
+
+function activityPlannerMarkup(days) {
+  if (!days.length) return needsForecastMarkup();
+  const day = days[0] || {};
+  const activities = ["Walking", "Running", "Driving", "Laundry", "Picnic", "Travel"];
+  return `<div class="tool-card"><strong>${escapeHtml(day.date || "Today")} activity outlook</strong><p>Ratings use rain chance, rainfall, wind, and temperature from the selected forecast.</p></div><div class="activity-planner-grid">${activities.map((activity) => `<article class="activity-planner-card rating-${activityRating(activity, day).toLowerCase()}"><span>${escapeHtml(activity)}</span><strong>${activityRating(activity, day)}</strong><small>${activityAdvice(activity, day)}</small></article>`).join("")}</div>`;
+}
+
+function forecastStatsMarkup(days) {
+  if (!days.length) return needsForecastMarkup();
+  const highs = days.map((day) => Number(day.high || 0));
+  const humidity = days.map((day) => Number(day.humidity || 0));
+  const wind = days.map((day) => Number(day.wind || 0));
+  const pressure = days.map((day) => Number(day.pressure || 0));
+  return `<div class="tool-card"><strong>Next 5 days at a glance</strong><p>Compact trend bars for temperature, humidity, wind, pressure, and rainfall.</p></div><div class="tool-stat-grid"><section><h3>Temperature</h3>${days.map((day) => miniBar(day.label || day.date, day.high, Math.max(...highs, 1), String.fromCharCode(176))).join("")}</section><section><h3>Humidity</h3>${days.map((day) => miniBar(day.label || day.date, day.humidity, Math.max(...humidity, 1), "%")).join("")}</section><section><h3>Wind</h3>${days.map((day) => miniBar(day.label || day.date, day.wind, Math.max(...wind, 1), " m/s")).join("")}</section><section><h3>Pressure</h3>${days.map((day) => miniBar(day.label || day.date, day.pressure, Math.max(...pressure, 1), " hPa")).join("")}</section></div>`;
+}
+
+function personalizedAlertsMarkup(days) {
+  if (!days.length) return needsForecastMarkup();
+  const saved = JSON.parse(localStorage.getItem("smart-weather-personal-alerts") || "{}");
+  const rainDay = days.find(rainRisk);
+  const hotDay = days.find((day) => Number(day.high || 0) >= 30);
+  const windDay = days.find((day) => Number(day.wind || 0) >= 9);
+  return `<div class="tool-card"><strong>Personalized weather alerts</strong><p>Choose the checks you care about. They are saved in this browser and evaluated against the visible 5-day forecast.</p></div><div class="alert-toggle-list"><label><input type="checkbox" data-personal-alert="rain" ${saved.rain ? "checked" : ""}> Notify me if rain is expected</label><label><input type="checkbox" data-personal-alert="heat" ${saved.heat ? "checked" : ""}> Notify me if temperature goes above 30${String.fromCharCode(176)}C</label><label><input type="checkbox" data-personal-alert="wind" ${saved.wind ? "checked" : ""}> Notify me if wind is strong</label></div><div class="tool-list mt-3"><div class="tool-list-item"><strong>Rain</strong><span>${rainDay ? `Possible on ${escapeHtml(rainDay.label || rainDay.date)} (${Math.round(Number(rainDay.rainProbability || 0))}% chance).` : "No strong rain signal in the 5-day forecast."}</span></div><div class="tool-list-item"><strong>Heat</strong><span>${hotDay ? `${escapeHtml(hotDay.label || hotDay.date)} may reach ${Math.round(Number(hotDay.high || 0))}${String.fromCharCode(176)}C.` : "No day is currently above 30 degrees."}</span></div><div class="tool-list-item"><strong>Wind</strong><span>${windDay ? `${escapeHtml(windDay.label || windDay.date)} may be windy at ${Number(windDay.wind || 0).toFixed(1)} m/s.` : "Wind looks manageable in this forecast."}</span></div></div>`;
+}
+
+function mapLayersMarkup() {
+  return `<div class="tool-card"><strong>Interactive layer preview</strong><p>Switch layers to explain rain, clouds, wind, and temperature during your demo without leaving the dashboard.</p></div><div class="layer-control-list compact-layer-controls"><button class="layer-control active" type="button" data-preview-layer="rain"><span class="layer-swatch rain"></span>Rain</button><button class="layer-control" type="button" data-preview-layer="temperature"><span class="layer-swatch temperature"></span>Temperature</button><button class="layer-control" type="button" data-preview-layer="wind"><span class="layer-swatch wind"></span>Wind</button><button class="layer-control" type="button" data-preview-layer="clouds"><span class="layer-swatch clouds"></span>Clouds</button></div><div class="tool-map-preview layer-rain" id="toolMapPreview"><span id="toolMapPreviewLabel">Rain areas and wet zones</span></div>`;
+}
+
 function weatherToolMarkup(tool) {
   const data = window.weatherDashboardData || {};
   const city = data.city || "your selected city";
   const temp = Number(data.temperature || 0);
   const windy = Number(data.windSpeed || 0) >= 9;
   const rainy = Number(data.conditionCode || 0) >= 200 && Number(data.conditionCode || 0) < 600;
+  const forecastDays = readForecastDays();
+  const titles = { trip: "Trip planner", activity: "Activity planner", "personal-alerts": "Personalized alerts", "forecast-stats": "5-day statistics", "map-layers": "Map layer preview", clothing: "What to wear", sun: "Sun & moon", climate: "Climate & history", favourites: "Favourite cities & notes", share: "Share forecast", directory: "South African city directory", accessibility: "Accessibility", offline: "Offline forecast" };
+  if (!forecastDays.length && ["activity", "personal-alerts", "forecast-stats", "trip", "clothing"].includes(tool)) {
+    return { title: titles[tool], html: needsForecastMarkup() };
+  }
   const days = (data.chartLabels || []).map((day, index) => ({ day, temp: Number(data.tempHighs?.[index] || 0) }));
   const mildest = days.reduce((best, item) => Math.abs(item.temp - 23) < Math.abs(best.temp - 23) ? item : best, days[0] || { day: "Later this week", temp: temp });
   const sunCountdown = (time, label) => {
@@ -1118,8 +1219,12 @@ function weatherToolMarkup(tool) {
     const minutes = Math.round((target - new Date()) / 60000);
     return `${label} in ${Math.floor(minutes / 60)}h ${minutes % 60}m`;
   };
-  const title = { trip: "Trip planner", clothing: "What to wear", sun: "Sun & moon", climate: "Climate & history", favourites: "Favourite cities & notes", share: "Share forecast", directory: "South African city directory", accessibility: "Accessibility", offline: "Offline forecast" }[tool];
+  const title = titles[tool];
   const bodies = {
+    activity: activityPlannerMarkup(forecastDays),
+    "personal-alerts": personalizedAlertsMarkup(forecastDays),
+    "forecast-stats": forecastStatsMarkup(forecastDays),
+    "map-layers": mapLayersMarkup(),
     trip: `<div class="tool-card"><strong>Best day to travel: ${mildest.day}</strong><p>Expected high near ${Math.round(mildest.temp)}°C. This is the most comfortable day in the available forecast.</p></div><div class="tool-list"><div class="tool-list-item"><strong>Leave prepared</strong><span>${rainy ? "Allow extra time and pack rain protection." : "Rain risk looks lower right now; recheck before leaving."}</span></div><div class="tool-list-item"><strong>Wind check</strong><span>${windy ? "Windy conditions may affect exposed routes." : "Wind looks manageable for typical travel plans."}</span></div></div>`,
     clothing: `<div class="tool-grid"><div class="tool-card"><strong>${temp <= 16 ? "Layer up" : temp >= 28 ? "Keep it light" : "Light layers"}</strong><p>${temp <= 16 ? "A warm layer is recommended." : temp >= 28 ? "Breathable clothing and sun protection will help." : "A light jacket works well for changing temperatures."}</p></div><div class="tool-card"><strong>${rainy ? "Take rain gear" : "Umbrella optional"}</strong><p>${rainy ? "Rain is in the current weather pattern." : "No current rain signal, but check again before heading out."}</p></div><div class="tool-card"><strong>${windy ? "Secure outer layers" : "Wind is comfortable"}</strong><p>${windy ? "Choose a wind-resistant layer." : "No special wind gear is needed."}</p></div></div>`,
     sun: `<div class="tool-grid"><div class="tool-card"><strong>Sunrise · ${data.sunrise || "Unavailable"}</strong><p>${sunCountdown(data.sunrise, "Sunrise")} · ${sunCountdown(data.sunset, "Sunset")}</p></div><div class="tool-card"><strong>Moon phase · ${data.moonPhase || "Unavailable"}</strong><p>Useful for evening plans and night photography at ${city}.</p></div></div>`,
@@ -1164,6 +1269,25 @@ function wireWeatherToolActions() {
     const settings = JSON.parse(localStorage.getItem(storageKeys.accessibility) || "{}");
     if (setting === "reset") Object.keys(settings).forEach((key) => delete settings[key]); else settings[setting] = !settings[setting];
     applyAccessibility(settings);
+  }));
+  document.querySelectorAll("[data-personal-alert]").forEach((checkbox) => checkbox.addEventListener("change", () => {
+    const settings = JSON.parse(localStorage.getItem("smart-weather-personal-alerts") || "{}");
+    settings[checkbox.dataset.personalAlert] = checkbox.checked;
+    localStorage.setItem("smart-weather-personal-alerts", JSON.stringify(settings));
+  }));
+  document.querySelectorAll("[data-preview-layer]").forEach((button) => button.addEventListener("click", () => {
+    const layer = button.dataset.previewLayer || "rain";
+    const labels = {
+      rain: "Rain areas and wet zones",
+      temperature: "Warmer and cooler zones",
+      wind: "Wind flow and exposed areas",
+      clouds: "Cloud cover and overcast zones"
+    };
+    document.querySelectorAll("[data-preview-layer]").forEach((item) => item.classList.toggle("active", item === button));
+    const preview = document.getElementById("toolMapPreview");
+    if (preview) preview.className = `tool-map-preview layer-${layer}`;
+    const label = document.getElementById("toolMapPreviewLabel");
+    if (label) label.textContent = labels[layer] || labels.rain;
   }));
   document.getElementById("copyForecastLink")?.addEventListener("click", async () => {
     const city = window.weatherDashboardData?.city || "";
@@ -1423,6 +1547,67 @@ function initShareCard() {
   });
 }
 
+function initForecastDetails() {
+  const modal = document.getElementById("forecastDetailModal");
+  if (!modal) return;
+
+  const setText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  };
+
+  const close = () => {
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+  };
+
+  document.querySelectorAll("[data-forecast-day]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const unit = localStorage.getItem(storageKeys.unit) || "C";
+      const icon = document.getElementById("forecastDetailIcon");
+      const forecastDay = readForecastDays()[Number(button.dataset.forecastIndex || 0)] || {};
+      const high = formatTemperature(button.dataset.high, unit);
+      const low = formatTemperature(button.dataset.low, unit);
+
+      setText("forecastDetailTitle", button.dataset.date || "Forecast day");
+      setText("forecastDetailCondition", button.dataset.description || "Weather details");
+      setText("forecastDetailRange", `${low} low / ${high} high`);
+      setText("forecastDetailSummary", button.dataset.summary || "");
+      setText("forecastDetailFeels", formatTemperature(button.dataset.feels, unit));
+      setText("forecastDetailHumidity", `${Math.round(Number(button.dataset.humidity || 0))}%`);
+      setText("forecastDetailWind", `${Number(button.dataset.wind || 0).toFixed(1)} m/s`);
+      setText("forecastDetailPressure", `${Math.round(Number(button.dataset.pressure || 0))} hPa`);
+      setText("forecastDetailVisibility", `${Number(button.dataset.visibility || 0).toFixed(1)} km`);
+      setText("forecastDetailClouds", `${Math.round(Number(button.dataset.clouds || 0))}%`);
+      setText("forecastDetailRainChance", `${Math.round(Number(button.dataset.rainProbability || forecastDay.rainProbability || 0))}%`);
+      setText("forecastDetailRainAmount", `${Number(button.dataset.rainAmount || forecastDay.rainAmount || 0).toFixed(1)} mm`);
+
+      const timeline = document.getElementById("forecastDetailTimeline");
+      if (timeline) {
+        const periods = Array.isArray(forecastDay.timeline) ? forecastDay.timeline : [];
+        timeline.innerHTML = periods.map((period) => `<article><div><strong>${escapeHtml(period.period)}</strong><span>${escapeHtml(period.timeRange)}</span></div><img src="${escapeHtml(period.icon)}" alt="${escapeHtml(period.description)} icon" /><p>${escapeHtml(period.description)}</p><small>${formatTemperature(period.temperature, unit)} ${String.fromCharCode(183)} ${Math.round(Number(period.rainProbability || 0))}% rain ${String.fromCharCode(183)} ${Number(period.wind || 0).toFixed(1)} m/s</small></article>`).join("");
+      }
+
+      if (icon) {
+        icon.src = button.dataset.icon || "";
+        icon.alt = `${button.dataset.description || "Forecast"} icon`;
+      }
+
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+      window.lucide?.createIcons();
+    });
+  });
+
+  document.getElementById("closeForecastDetailBtn")?.addEventListener("click", close);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("show")) close();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme(localStorage.getItem(storageKeys.theme) || "light");
   applyUnit(localStorage.getItem(storageKeys.unit) || "C");
@@ -1445,6 +1630,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initVoiceSearch();
   initAssistant();
   initShareCard();
+  initForecastDetails();
   applyLanguage(localStorage.getItem(storageKeys.language) || "en");
 
   document.getElementById("languageSelect")?.addEventListener("change", (event) => {
