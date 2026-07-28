@@ -10,6 +10,35 @@
     var hourlyLabels = Model.HourlyForecast.Select(item => item.Time).ToList();
     var hourlyHumidity = Model.HourlyForecast.Select(item => Math.Round(item.Humidity, 1)).ToList();
     var hourlyWind = Model.HourlyForecast.Select(item => Math.Round(item.WindSpeed, 1)).ToList();
+    var forecastDetails = Model.Forecast.Select(day => new
+    {
+        date = day.Date.ToString("dddd, dd MMMM yyyy"),
+        label = day.Date.ToString("ddd"),
+        description = day.Description,
+        icon = day.IconUrl,
+        high = Math.Round(day.High, 1),
+        low = Math.Round(day.Low, 1),
+        feels = Math.Round(day.FeelsLike, 1),
+        humidity = Math.Round(day.Humidity, 1),
+        wind = Math.Round(day.WindSpeed, 1),
+        pressure = Math.Round(day.Pressure, 1),
+        visibility = Math.Round(day.VisibilityKm, 1),
+        clouds = Math.Round(day.CloudCover, 1),
+        rainProbability = Math.Round(day.RainProbability, 1),
+        rainAmount = Math.Round(day.RainAmountMm, 1),
+        summary = day.DetailSummary,
+        timeline = day.Timeline.Select(period => new
+        {
+            period = period.Period,
+            timeRange = period.TimeRange,
+            temperature = Math.Round(period.Temperature, 1),
+            rainProbability = Math.Round(period.RainProbability, 1),
+            rainAmount = Math.Round(period.RainAmountMm, 1),
+            wind = Math.Round(period.WindSpeed, 1),
+            description = period.Description,
+            icon = period.IconUrl
+        })
+    }).ToList();
     string NumberValue(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 }
 
@@ -113,12 +142,29 @@
                 <div class="glass-forecast-grid">
                     @foreach (var day in Model.Forecast)
                     {
-                        <article>
+                        <button class="forecast-day-button" type="button"
+                                data-forecast-day
+                                data-forecast-index="@Model.Forecast.IndexOf(day)"
+                                data-date="@day.Date.ToString("dddd, dd MMMM yyyy")"
+                                data-description="@day.Description"
+                                data-icon="@day.IconUrl"
+                                data-high="@NumberValue(day.High)"
+                                data-low="@NumberValue(day.Low)"
+                                data-feels="@NumberValue(day.FeelsLike)"
+                                data-humidity="@NumberValue(day.Humidity)"
+                                data-wind="@NumberValue(day.WindSpeed)"
+                                data-pressure="@NumberValue(day.Pressure)"
+                                data-visibility="@NumberValue(day.VisibilityKm)"
+                                data-clouds="@NumberValue(day.CloudCover)"
+                                data-rain-probability="@NumberValue(day.RainProbability)"
+                                data-rain-amount="@NumberValue(day.RainAmountMm)"
+                                data-summary="@day.DetailSummary"
+                                aria-label="View details for @day.Date.ToString("dddd, dd MMMM")">
                             <time datetime="@day.Date.ToString("yyyy-MM-dd")">@day.Date.ToString("ddd").ToUpperInvariant()</time>
                             <img src="@day.IconUrl" alt="@day.Description icon" />
                             <strong class="temperature-value-inline" data-celsius="@NumberValue(day.High)">@day.High.ToString("0")&deg;</strong>
                             <small class="temperature-value-inline" data-celsius="@NumberValue(day.Low)">@day.Low.ToString("0")&deg;</small>
-                        </article>
+                        </button>
                     }
                 </div>
             </section>
@@ -190,6 +236,37 @@
                     </div>
                 </section>
             </div>
+
+            <div class="forecast-detail-modal" id="forecastDetailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="forecastDetailTitle">
+                <section class="forecast-detail-panel glass-card">
+                    <div class="forecast-detail-heading">
+                        <div>
+                            <span class="section-kicker">Daily details</span>
+                            <h2 id="forecastDetailTitle">Forecast day</h2>
+                        </div>
+                        <button class="glass-icon-button" id="closeForecastDetailBtn" type="button" aria-label="Close daily forecast details"><i data-lucide="x"></i></button>
+                    </div>
+                    <div class="forecast-detail-hero">
+                        <img id="forecastDetailIcon" src="" alt="" />
+                        <div>
+                            <strong id="forecastDetailCondition"></strong>
+                            <span id="forecastDetailRange"></span>
+                        </div>
+                    </div>
+                    <p id="forecastDetailSummary"></p>
+                    <div class="forecast-detail-grid">
+                        <article><span>Feels like</span><strong id="forecastDetailFeels"></strong></article>
+                        <article><span>Humidity</span><strong id="forecastDetailHumidity"></strong></article>
+                        <article><span>Wind</span><strong id="forecastDetailWind"></strong></article>
+                        <article><span>Pressure</span><strong id="forecastDetailPressure"></strong></article>
+                        <article><span>Visibility</span><strong id="forecastDetailVisibility"></strong></article>
+                        <article><span>Cloud cover</span><strong id="forecastDetailClouds"></strong></article>
+                        <article><span>Rain chance</span><strong id="forecastDetailRainChance"></strong></article>
+                        <article><span>Rain amount</span><strong id="forecastDetailRainAmount"></strong></article>
+                    </div>
+                    <div class="forecast-timeline" id="forecastDetailTimeline" aria-label="Daily weather timeline"></div>
+                </section>
+            </div>
         }
     </div>
 </section>
@@ -210,7 +287,8 @@
             tempLows: @Html.Raw(JsonSerializer.Serialize(tempLows)),
             hourlyLabels: @Html.Raw(JsonSerializer.Serialize(hourlyLabels)),
             hourlyHumidity: @Html.Raw(JsonSerializer.Serialize(hourlyHumidity)),
-            hourlyWind: @Html.Raw(JsonSerializer.Serialize(hourlyWind))
+            hourlyWind: @Html.Raw(JsonSerializer.Serialize(hourlyWind)),
+            forecast: @Html.Raw(JsonSerializer.Serialize(forecastDetails))
         };
     </script>
 }

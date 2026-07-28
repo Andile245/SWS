@@ -295,6 +295,7 @@ public sealed class OpenWeatherMapService : IWeatherService
         var condition = GetDemoCondition(city);
         var hash = GetDemoSeed(city);
         var baseTemperature = 18 + hash % 10;
+        var isWetCondition = condition.Id is >= 200 and < 600;
         var sunrise = new DateTimeOffset(now.Year, now.Month, now.Day, 6, 10, 0, now.Offset).ToUnixTimeSeconds();
         var sunset = new DateTimeOffset(now.Year, now.Month, now.Day, 17, 35, 0, now.Offset).ToUnixTimeSeconds();
 
@@ -332,6 +333,9 @@ public sealed class OpenWeatherMapService : IWeatherService
             {
                 var forecastTime = now.Date.AddDays(day).AddHours(hour);
                 var temp = baseTemperature + day - 1 + (hour is >= 12 and <= 15 ? 4 : 0);
+                var wetterHour = isWetCondition && hour is >= 9 and <= 18;
+                var precipitationChance = wetterHour ? Math.Clamp(0.45 + (hash % 25 / 100.0) - (day * 0.04), 0.15, 0.85) : 0.05;
+                var rainAmount = wetterHour ? Math.Round(0.3 + (hash % 12 / 10.0), 1) : 0;
                 forecast.List.Add(new ForecastItemInfo
                 {
                     UnixTime = new DateTimeOffset(forecastTime).ToUnixTimeSeconds(),
@@ -353,7 +357,12 @@ public sealed class OpenWeatherMapService : IWeatherService
                             Description = condition.Description,
                             Icon = condition.Icon
                         }
-                    ]
+                    ],
+                    Wind = new WindInfo { Speed = Math.Round(current.Wind.Speed + ((hour / 3) % 3) * 0.35, 1) },
+                    Clouds = new CloudInfo { All = isWetCondition ? 72 + (hour % 4) * 4 : current.Clouds.All },
+                    Visibility = isWetCondition ? 8000 : 10000,
+                    ProbabilityOfPrecipitation = precipitationChance,
+                    Rain = new RainInfo { ThreeHours = rainAmount }
                 });
             }
         }

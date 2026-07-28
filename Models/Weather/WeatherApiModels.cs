@@ -27,6 +27,7 @@ public sealed class CurrentWeatherApiResponse
 
     [JsonPropertyName("visibility")]
     public int Visibility { get; set; }
+
 }
 
 public sealed class ForecastApiResponse
@@ -45,6 +46,21 @@ public sealed class ForecastItemInfo
 
     [JsonPropertyName("weather")]
     public List<WeatherConditionInfo> Weather { get; set; } = [];
+
+    [JsonPropertyName("wind")]
+    public WindInfo Wind { get; set; } = new();
+
+    [JsonPropertyName("clouds")]
+    public CloudInfo Clouds { get; set; } = new();
+
+    [JsonPropertyName("visibility")]
+    public int Visibility { get; set; }
+
+    [JsonPropertyName("pop")]
+    public double ProbabilityOfPrecipitation { get; set; }
+
+    [JsonPropertyName("rain")]
+    public RainInfo Rain { get; set; } = new();
 }
 
 public sealed class MainWeatherInfo
@@ -114,6 +130,12 @@ public sealed class CloudInfo
 {
     [JsonPropertyName("all")]
     public int All { get; set; }
+}
+
+public sealed class RainInfo
+{
+    [JsonPropertyName("3h")]
+    public double ThreeHours { get; set; }
 }
 
 public sealed class AirQualityApiResponse
