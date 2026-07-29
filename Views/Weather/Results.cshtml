@@ -86,7 +86,15 @@
                     <select class="weather-language-select" id="languageSelect" aria-label="Language">
                         <option value="en">English</option>
                         <option value="zu">isiZulu</option>
+                        <option value="xh">isiXhosa</option>
                         <option value="af">Afrikaans</option>
+                        <option value="nso">Sepedi</option>
+                        <option value="tn">Setswana</option>
+                        <option value="st">Sesotho</option>
+                        <option value="ts">Xitsonga</option>
+                        <option value="ss">siSwati</option>
+                        <option value="ve">Tshivenda</option>
+                        <option value="nr">isiNdebele</option>
                     </select>
                     <button class="settings-orb" id="themeToggle" type="button" aria-label="Change theme"><i data-lucide="moon-star"></i></button>
                 </div>
@@ -138,7 +146,7 @@
             </section>
 
             <section class="forecast-glass-card glass-card">
-                <div class="forecast-heading"><h2>5-Day Forecast</h2><a asp-controller="Weather" asp-action="Statistics" aria-label="View weather trends">&#8250;</a></div>
+                <div class="forecast-heading"><h2>5-Day Forecast</h2><a href="#hourlyForecastTitle" aria-label="View hourly forecast">&#8250;</a></div>
                 <div class="glass-forecast-grid">
                     @foreach (var day in Model.Forecast)
                     {
@@ -170,9 +178,9 @@
             </section>
 
             <section class="hourly-forecast-card glass-card" aria-labelledby="hourlyForecastTitle">
-                <div class="forecast-heading"><h2 id="hourlyForecastTitle">Hourly forecast</h2><span>Next 24 hours</span></div>
+                <div class="forecast-heading"><h2 id="hourlyForecastTitle">Hourly forecast</h2><span>Next 36 hours</span></div>
                 <div class="hourly-forecast-strip">
-                    @foreach (var hour in Model.HourlyForecast.Take(8))
+                    @foreach (var hour in Model.HourlyForecast)
                     {
                         <article>
                             <time>@hour.Time</time>

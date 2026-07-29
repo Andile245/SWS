@@ -8,5 +8,4 @@ public sealed class WeatherBundle
     public GeoLocationInfo? Location { get; set; }
     public DateTimeOffset RetrievedAt { get; set; } = DateTimeOffset.UtcNow;
     public bool FromCache { get; set; }
-    public bool IsDemoData { get; set; }
 }

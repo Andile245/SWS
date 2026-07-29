@@ -7,7 +7,6 @@ public sealed class WeatherDisplayViewModel
     public string? Message { get; set; }
     public string ThemeClass { get; set; } = "theme-default";
     public bool FromCache { get; set; }
-    public bool IsDemoData { get; set; }
     public DateTimeOffset? RetrievedAt { get; set; }
     public List<string> SearchHistory { get; set; } = [];
     public CurrentWeatherViewModel? Current { get; set; }

@@ -15,7 +15,15 @@
                     <select class="weather-language-select" id="languageSelect" aria-label="Language">
                         <option value="en">English</option>
                         <option value="zu">isiZulu</option>
+                        <option value="xh">isiXhosa</option>
                         <option value="af">Afrikaans</option>
+                        <option value="nso">Sepedi</option>
+                        <option value="tn">Setswana</option>
+                        <option value="st">Sesotho</option>
+                        <option value="ts">Xitsonga</option>
+                        <option value="ss">siSwati</option>
+                        <option value="ve">Tshivenda</option>
+                        <option value="nr">isiNdebele</option>
                     </select>
                 </section>
                 <section class="settings-control-card">
@@ -33,6 +41,15 @@
                 <section class="settings-control-card">
                     <div><i data-lucide="locate-fixed"></i><h2>Location</h2><p>Browser permission is only used to look up local weather.</p></div>
                     <button class="glass-button" id="useLocationBtn" type="button"><i data-lucide="crosshair"></i>Use my location</button>
+                </section>
+                <section class="settings-control-card settings-accessibility-card">
+                    <div><i data-lucide="accessibility"></i><h2>Accessibility</h2><p>Adjust text size, contrast, and animation for a more comfortable display.</p></div>
+                    <div class="settings-accessibility-actions" aria-label="Accessibility controls">
+                        <div class="accessibility-option"><span>Larger text</span><button class="glass-button" type="button" data-accessibility="large" aria-pressed="false">Off</button></div>
+                        <div class="accessibility-option"><span>High contrast</span><button class="glass-button" type="button" data-accessibility="contrast" aria-pressed="false">Off</button></div>
+                        <div class="accessibility-option"><span>Reduced animation</span><button class="glass-button" type="button" data-accessibility="motion" aria-pressed="false">Off</button></div>
+                        <div class="accessibility-option"><span>Restore defaults</span><button class="glass-button" type="button" data-accessibility="reset">Reset</button></div>
+                    </div>
                 </section>
             </div>
         </div>

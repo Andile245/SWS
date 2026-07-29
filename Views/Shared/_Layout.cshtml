@@ -33,7 +33,7 @@
         <div class="offcanvas-body">
             <nav class="drawer-nav">
                 <a asp-controller="Home" asp-action="Index"><i data-lucide="house"></i>Overview</a>
-                <a href="#assistantPanel"><i data-lucide="bot"></i>Weather AI</a>
+                <a href="#assistantPanel" data-dashboard-link><i data-lucide="bot"></i>Weather AI</a>
                 <button class="drawer-location-button" id="drawerLocationBtn" type="button"><i data-lucide="crosshair"></i>Current location</button>
                 <a asp-controller="Weather" asp-action="Search"><i data-lucide="search"></i>Search weather</a>
                 <a asp-controller="Weather" asp-action="Compare"><i data-lucide="git-compare-arrows"></i>Compare cities</a>
@@ -48,12 +48,11 @@
                 <button class="drawer-feature-button" type="button" data-weather-tool="sun"><i data-lucide="sun-moon"></i>Sun &amp; moon</button>
                 <button class="drawer-feature-button" type="button" data-weather-tool="climate"><i data-lucide="calendar-days"></i>Climate &amp; history</button>
                 <button class="drawer-feature-button" type="button" data-weather-tool="favourites"><i data-lucide="notebook-pen"></i>Favourite cities &amp; notes</button>
-                <a href="#savedCitiesPanel"><i data-lucide="heart"></i>Saved cities</a>
-                <a href="#savedCitiesPanel"><i data-lucide="history"></i>Recent searches</a>
-                <a href="#reportActions"><i data-lucide="file-down"></i>Export report</a>
+                <a href="#savedCitiesPanel" data-dashboard-link><i data-lucide="heart"></i>Saved cities</a>
+                <a href="#savedCitiesPanel" data-dashboard-link><i data-lucide="history"></i>Recent searches</a>
+                <a href="#reportActions" data-export-link><i data-lucide="file-down"></i>Export report</a>
                 <button class="drawer-feature-button" type="button" data-weather-tool="share"><i data-lucide="link"></i>Share forecast link</button>
                 <button class="drawer-feature-button" type="button" data-weather-tool="directory"><i data-lucide="map-pinned"></i>South African city directory</button>
-                <button class="drawer-feature-button" type="button" data-weather-tool="accessibility"><i data-lucide="accessibility"></i>Accessibility</button>
                 <button class="drawer-feature-button" type="button" data-weather-tool="offline"><i data-lucide="cloud-off"></i>Offline forecast</button>
                 <a asp-controller="Weather" asp-action="Alerts"><i data-lucide="triangle-alert"></i>Weather alerts</a>
                 <a asp-controller="Weather" asp-action="AirQuality"><i data-lucide="wind"></i>Air quality</a>
@@ -77,7 +76,7 @@
     <nav class="glass-bottom-navigation" aria-label="Quick navigation">
         <a asp-controller="Home" asp-action="Index"><i data-lucide="house"></i><span>Overview</span></a>
         <a asp-controller="Weather" asp-action="Compare"><i data-lucide="git-compare-arrows"></i><span>Compare</span></a>
-        <a href="#assistantPanel"><i data-lucide="bot"></i><span>Weather AI</span></a>
+        <a href="#assistantPanel" data-dashboard-link><i data-lucide="bot"></i><span>Weather AI</span></a>
         <a asp-controller="Weather" asp-action="Maps"><i data-lucide="map"></i><span>Maps</span></a>
         <a asp-controller="Weather" asp-action="Settings"><i data-lucide="settings-2"></i><span>Settings</span></a>
     </nav>

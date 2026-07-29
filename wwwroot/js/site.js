@@ -118,7 +118,6 @@ const phraseTranslations = {
     "Coordinates:": "Amakhodineyithi:",
     "Marker uses your browser coordinates:": "Umaka usebenzisa amakhodineyithi esiphequluli sakho:",
     "Loaded from cache": "Kulayishwe kusilondolozi",
-    "Demo data - add a real API key for live weather": "Idatha yesibonelo - faka ukhiye wangempela we-API ukuze uthole isimo sezulu esibukhoma",
     "Updated": "Kubuyekezwe",
     "Feels like": "Kuzwakala njenge",
     "Smart Insight": "Ukuqonda Okuhlakaniphile",
@@ -343,7 +342,6 @@ const phraseTranslations = {
     "Coordinates:": "Koordinate:",
     "Marker uses your browser coordinates:": "Merker gebruik jou blaaierkoordinate:",
     "Loaded from cache": "Uit kas gelaai",
-    "Demo data - add a real API key for live weather": "Demodata - voeg 'n regte API-sleutel by vir lewendige weer",
     "Updated": "Bygewerk",
     "Feels like": "Voel soos",
     "Smart Insight": "Slim Insig",
@@ -509,6 +507,37 @@ const phraseTranslations = {
   }
 };
 
+// Core interface translations for every selectable South African language.
+// Forecast descriptions remain supplied by the weather provider, while the app controls below change immediately.
+Object.assign(phraseTranslations, {
+  xh: { "Smart Weather": "Imozulu Ehlakaniphile", "Weather Maps": "Iimephu Zemozulu", "Interactive Weather Layers": "Imigangatho Yemozulu Esebenzisanayo", "Choose a view": "Khetha umbono", "Rain Radar": "Irada Yemvula", "Temperature": "Iqondo lobushushu", "Wind": "Umoya", "Clouds": "Amafu", "Storms": "Izaqhwithi", "Search": "Khangela", "Overview": "Isishwankathelo", "Compare": "Thelekisa", "Settings": "Iisetingi", "Language": "Ulwimi", "Location": "Indawo", "Use My Location": "Sebenzisa Indawo Yam", "App Preferences": "Okukhethwa Lusetyenziso", "Accessibility": "Ufikeleleko", "Export report": "Thumela ingxelo" },
+  nso: { "Smart Weather": "Boemo bja Leratadima bjo Bohlale", "Weather Maps": "Dimepe tša Leratadima", "Interactive Weather Layers": "Mekhabo ya Leratadima ye e Sebelanago", "Choose a view": "Kgetha pono", "Rain Radar": "Radara ya Pula", "Temperature": "Mogote", "Wind": "Moya", "Clouds": "Maru", "Storms": "Ledimo", "Search": "Nyaka", "Overview": "Kakaretšo", "Compare": "Bapetša", "Settings": "Dipeakanyo", "Language": "Polelo", "Location": "Lefelo", "Use My Location": "Šomiša Lefelo la ka", "App Preferences": "Dikganyogo tša Tirišo", "Accessibility": "Go fihlelelega", "Export report": "Romela pego" },
+  tn: { "Smart Weather": "Maemo a Bosa a Botlhale", "Weather Maps": "Dimmapa tsa Bosa", "Interactive Weather Layers": "Dikarolo tsa Bosa tse di Dirisanang", "Choose a view": "Tlhopha pono", "Rain Radar": "Radar ya Pula", "Temperature": "Mogote", "Wind": "Phefo", "Clouds": "Maru", "Storms": "Ditsuatsue", "Search": "Batla", "Overview": "Kakaretso", "Compare": "Bapisa", "Settings": "Dipeakanyo", "Language": "Puo", "Location": "Lefelo", "Use My Location": "Dirisa Lefelo la me", "App Preferences": "Dikgetho tsa Tirisiso", "Accessibility": "Phitlhelelo", "Export report": "Romela pego" },
+  st: { "Smart Weather": "Boemo ba Leholimo bo Bohlale", "Weather Maps": "Limmapa tsa Boemo ba Leholimo", "Interactive Weather Layers": "Mekhahlelo e Sebelisanang ya Leholimo", "Choose a view": "Khetha pono", "Rain Radar": "Radara ya Pula", "Temperature": "Mocheso", "Wind": "Moya", "Clouds": "Maru", "Storms": "Difefefo", "Search": "Batla", "Overview": "Kakaretso", "Compare": "Bapisa", "Settings": "Ditlhophiso", "Language": "Puo", "Location": "Sebaka", "Use My Location": "Sebedisa Sebaka sa ka", "App Preferences": "Ditlhophiso tsa Tshebediso", "Accessibility": "Phihlello", "Export report": "Romela tlaleho" },
+  ts: { "Smart Weather": "Maxelo ya Vutlhari", "Weather Maps": "Mimepe ya Maxelo", "Interactive Weather Layers": "Swiyenge swa Maxelo leswi Tirhisaka", "Choose a view": "Hlawula nkoka", "Rain Radar": "Rada ya Mpfula", "Temperature": "Mahiselo", "Wind": "Moya", "Clouds": "Mapapa", "Storms": "Swidzedze", "Search": "Lavisisa", "Overview": "Nkatsakanyo", "Compare": "Pimanisa", "Settings": "Malulamiselelo", "Language": "Ririmi", "Location": "Ndhawu", "Use My Location": "Tirhisa Ndhawu ya mina", "App Preferences": "Swihlawulekisi swa App", "Accessibility": "Mfikelelo", "Export report": "Rhumela xiviko" },
+  ss: { "Smart Weather": "Simo Selitulu Lesihlakaniphile", "Weather Maps": "Emamephu Esimo Selitulu", "Interactive Weather Layers": "Tigaba Tesimo Selitulu Letisebentako", "Choose a view": "Khetsa umbono", "Rain Radar": "Iredari Yemvula", "Temperature": "Kushisa", "Wind": "Umoya", "Clouds": "Emafu", "Storms": "Tivunguvungu", "Search": "Funa", "Overview": "Sifinyeto", "Compare": "Catsanisa", "Settings": "Tilungiselelo", "Language": "Lulwimi", "Location": "Indzawo", "Use My Location": "Sebentisa Indzawo Yami", "App Preferences": "Lokukhetswa Ku-app", "Accessibility": "Kufinyeleleka", "Export report": "Thumela umbiko" },
+  ve: { "Smart Weather": "Mutsho wa Vhuṱali", "Weather Maps": "Mimapa ya Mutsho", "Interactive Weather Layers": "Zwipiḓa zwa Mutsho zwi Shumiswaho", "Choose a view": "Nangani mbonalo", "Rain Radar": "Rada ya Mvula", "Temperature": "Mufhiso", "Wind": "Muya", "Clouds": "Mawolode", "Storms": "Dziphuphu", "Search": "Ṱodani", "Overview": "Manweledzo", "Compare": "Vhambedzani", "Settings": "Nzudzanyo", "Language": "Luambo", "Location": "Fhethu", "Use My Location": "Shumisani Fhethu hanga", "App Preferences": "Zwinangwa zwa App", "Accessibility": "U swikelelea", "Export report": "Rumelani muvhigo" },
+  nr: { "Smart Weather": "Ubujamo Bezulu Obuhlakaniphile", "Weather Maps": "Amamebhe Wezulu", "Interactive Weather Layers": "Iingaba Zezulu Ezisebenzisanako", "Choose a view": "Khetha umbono", "Rain Radar": "Irada Yemvula", "Temperature": "Izinga lokutjhisa", "Wind": "Umoya", "Clouds": "Amafu", "Storms": "Iinkhathi zezulu", "Search": "Dinga", "Overview": "Isirhunyezo", "Compare": "Madanisa", "Settings": "Amasethingi", "Language": "Ilimi", "Location": "Indawo", "Use My Location": "Sebenzisa Indawo Yami", "App Preferences": "Okuthandwa Yi-app", "Accessibility": "Ukufikeleleka", "Export report": "Thumela umbiko" }
+});
+
+const weatherAiTranslations = {
+  "Weather AI": { zu: "I-AI Yesimo Sezulu", af: "Weer-AI", xh: "I-AI Yemozulu", nso: "AI ya Leratadima", tn: "AI ya Bosa", st: "AI ya Leholimo", ts: "AI ya Maxelo", ss: "AI yeSimo Selitulu", ve: "AI ya Mutsho", nr: "I-AI Yezulu" },
+  "How can I help with your weather plans today?": { zu: "Ngingakusiza kanjani ngezinhlelo zakho zesimo sezulu namuhla?", af: "Hoe kan ek vandag met jou weerplanne help?", xh: "Ndingakunceda njani ngezicwangciso zakho zemozulu namhlanje?", nso: "Nka go thuša bjang ka maano a gago a leratadima lehono?", tn: "Nka go thusa jang ka maano a gago a bosa gompieno?", st: "Nka o thusa jwang ka merero ya hao ya leholimo kajeno?", ts: "Ndzi nga ku pfuna njhani hi makungu ya wena ya maxelo namuntlha?", ss: "Ngingakusita njani ngeluhlelo lwakho lwesimo selitulu lamuhla?", ve: "Ndi nga ni thusa hani nga maanḓa aṋu a mutsho ṋamusi?", nr: "Ngingakusiza njani ngamahlelo wakho wezulu namhlanje?" },
+  "Will it rain tomorrow?": { zu: "Lizokuna kusasa?", af: "Gaan dit môre reën?", xh: "Ngaba kuza kuna ngomso?", nso: "Na pula e tla na gosasa?", tn: "A pula e tla na ka moso?", st: "Na pula e tla na hosane?", ts: "Xana mpfula yi ta na mundzuku?", ss: "Ngabe kutawuna imvula kusasa?", ve: "Naa mvula i ḓo na matshelo?", nr: "Kuzakuna izulu kusasa?" },
+  "Best day to wash?": { xh: "Luluphi usuku olulungileyo lokuhlamba?", nso: "Letšatši le lebotse la go hlatswa ke lefe?", tn: "Letsatsi le le siameng la go tlhatswa ke lefe?", st: "Letsatsi le letle la ho hlatswa ke lefe?", ts: "I siku lerinene ro hlantswa i rihi?", ss: "Lilanga lelihle lekwewasha nguliphi?", ve: "Ḓuvha ḽavhuḓi ḽa u ṱanzwa ndi ḽifhio?", nr: "Lilanga elihle lokuwatjha ngiliphi?" },
+  "Is it safe to travel?": { xh: "Kukhuselekile na ukuhamba?", nso: "Na go bolokegile go sepela?", tn: "A go babalesegile go tsamaya?", st: "Na ho bolokehile ho tsamaya?", ts: "Xana swi hlayisekile ku famba?", ss: "Kuphephile yini kuhamba?", ve: "Naa zwo tsireledzea u tshimbila?", nr: "Kuphephile na ukukhamba?" },
+  "Cape Town trip?": { xh: "Uhambo oluya eKapa?", nso: "Leeto la Cape Town?", tn: "Loeto lwa Cape Town?", st: "Leeto la Cape Town?", ts: "Rendzo ra Cape Town?", ss: "Luhambo lwase Cape Town?", ve: "Lwendo lwa Cape Town?", nr: "Uhambo lwe-Cape Town?" },
+  "Ask the weather AI": { xh: "Buza i-AI yemozulu", nso: "Botšiša AI ya leratadima", tn: "Botsa AI ya bosa", st: "Botsa AI ya leholimo", ts: "Vutisa AI ya maxelo", ss: "Buta i-AI yesimo selitulu", ve: "Vhudzisani AI ya mutsho", nr: "Buza i-AI yezulu" },
+  "Ask": { zu: "Buza", af: "Vra", xh: "Buza", nso: "Botšiša", tn: "Botsa", st: "Botsa", ts: "Vutisa", ss: "Buta", ve: "Vhudzisani", nr: "Buza" },
+  "Ask about weather, travel, clothing, rain, wind, or outdoor activities.": { xh: "Buza ngemozulu, uhambo, impahla, imvula, umoya, okanye imisebenzi yangaphandle.", nso: "Botšiša ka leratadima, maeto, diaparo, pula, moya goba mediro ya ka ntle.", tn: "Botsa ka bosa, maeto, diaparo, pula, phefo kgotsa ditiro tsa kwa ntle.", st: "Botsa ka leholimo, maeto, diaparo, pula, moya kapa mesebetsi ea kantle.", ts: "Vutisa hi maxelo, rendzo, swiambalo, mpfula, moya kumbe mintirho ya le handle.", ss: "Buta ngesimo selitulu, luhambo, timphahla, imvula, umoya noma imisebenti yangaphandle.", ve: "Vhudzisani nga mutsho, lwendo, zwiambaro, mvula, muya kana mishumo ya nnḓa.", nr: "Buza ngezulu, uhambo, izembatho, izulu, umoya namkha imisebenzi yangaphandle." }
+};
+
+Object.entries(weatherAiTranslations).forEach(([english, values]) => {
+  Object.entries(values).forEach(([language, translated]) => {
+    phraseTranslations[language] = { ...(phraseTranslations[language] || {}), [english]: translated };
+  });
+});
+
 const weatherTranslations = {
   zu: {
     "Clear Sky": "Isibhakabhaka Esicacile",
@@ -573,6 +602,10 @@ function writeList(key, value) {
 
 function currentLanguage() {
   return localStorage.getItem(storageKeys.language) || "en";
+}
+
+function languageText(language, key) {
+  return translations[language]?.[key] || translations.en[key];
 }
 
 function titleCase(value) {
@@ -642,8 +675,68 @@ function translateTextNodes(language) {
   });
 }
 
+function translationCacheKey(language) {
+  return `smart-weather-full-translation-${language}`;
+}
+
+function readTranslationCache(language) {
+  try { return JSON.parse(localStorage.getItem(translationCacheKey(language)) || "{}"); } catch { return {}; }
+}
+
+function writeTranslationCache(language, cache) {
+  localStorage.setItem(translationCacheKey(language), JSON.stringify(cache));
+}
+
+async function translatePhraseOnline(phrase, language, cache) {
+  if (!phrase || !phrase.trim() || language === "en") return phrase;
+  if (cache[phrase]) return cache[phrase];
+  const url = `/Weather/Translate?language=${encodeURIComponent(language)}&text=${encodeURIComponent(phrase)}`;
+  const response = await fetch(url, { headers: { Accept: "application/json" } });
+  if (!response.ok) throw new Error("Translation request failed");
+  const payload = await response.json();
+  const translated = payload?.translation || "";
+  if (!translated) throw new Error("Translation response was empty");
+  cache[phrase] = translated;
+  return translated;
+}
+
+async function translateWholeApplication(language) {
+  if (language === "en") return;
+  const cache = readTranslationCache(language);
+  const entries = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue.trim() || node.parentElement?.closest("script, style, canvas, noscript, [data-i18n-skip]")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const original = node.__smartWeatherOriginalText || node.nodeValue;
+    if (original.trim()) entries.push({ source: original.trim(), apply: (value) => { node.nodeValue = preserveWhitespace(original, value); } });
+  }
+  document.querySelectorAll("[placeholder], [aria-label], [title]").forEach((element) => {
+    ["placeholder", "aria-label", "title"].forEach((attribute) => {
+      const key = `i18nOriginal${attribute.replace(/[^a-z]/gi, "")}`;
+      const original = element.dataset[key] || element.getAttribute(attribute) || "";
+      if (original.trim()) entries.push({ source: original.trim(), apply: (value) => element.setAttribute(attribute, preserveWhitespace(original, value)) });
+    });
+  });
+  const phrases = [...new Set(entries.map((entry) => entry.source))];
+  const translated = new Map();
+  for (let index = 0; index < phrases.length; index += 4) {
+    const results = await Promise.all(phrases.slice(index, index + 4).map(async (phrase) => {
+      try { return [phrase, await translatePhraseOnline(phrase, language, cache)]; } catch { return [phrase, translateStatic(phrase, language)]; }
+    }));
+    results.forEach(([phrase, value]) => translated.set(phrase, value));
+  }
+  entries.forEach((entry) => entry.apply(translated.get(entry.source) || translateStatic(entry.source, language)));
+  writeTranslationCache(language, cache);
+}
+
 function refreshTranslations() {
   applyLanguage(currentLanguage(), false);
+  void translateWholeApplication(currentLanguage());
 }
 
 function toUnit(celsius, unit) {
@@ -692,6 +785,13 @@ function applyLanguage(language, persist = true) {
   if (select) select.value = language;
   if (persist) localStorage.setItem(storageKeys.language, language);
   initGreeting();
+}
+
+function setApplicationLanguage(language) {
+  const normalizedLanguage = language || "en";
+  localStorage.setItem(storageKeys.language, normalizedLanguage);
+  applyLanguage(normalizedLanguage, false);
+  void translateWholeApplication(normalizedLanguage);
 }
 
 function makeCityLink(city, removable = false) {
@@ -916,12 +1016,19 @@ function initWeatherLayersMap() {
   const lon = Number(target.dataset.lon) || 31.0218;
   const map = L.map(target).setView([lat, lon], 8);
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const baseLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
-    attribution: "&copy; OpenStreetMap contributors"
-  }).addTo(map);
+    attribution: "&copy; OpenStreetMap contributors",
+    crossOrigin: true
+  });
+  baseLayer.on("tileerror", () => {
+    target.classList.add("map-tiles-unavailable");
+    const note = document.getElementById("mapLayerNote");
+    if (note) note.textContent = "The map background could not load, but layer controls and your selected location are still available.";
+  });
+  baseLayer.addTo(map);
 
-  const overlay = L.rectangle([[-33.2, 27.8], [-27.1, 33.5]], {
+  const overlay = L.rectangle([[-35.5, 16.0], [-22.0, 33.5]], {
     color: "#0d6efd",
     fillColor: "#0d6efd",
     fillOpacity: 0.18,
@@ -966,6 +1073,48 @@ function initWeatherLayersMap() {
       target.dataset.lon = longitude;
       marker.setLatLng([latitude, longitude]).bindPopup("Your current location").openPopup();
       map.setView([latitude, longitude], 12);
+    });
+  });
+}
+
+function initDashboardLinks() {
+  document.querySelectorAll("[data-dashboard-link]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const hash = link.getAttribute("href") || "#assistantPanel";
+      const destination = document.querySelector(hash);
+      if (destination) {
+        event.preventDefault();
+        const drawer = document.getElementById("appDrawer");
+        const instance = drawer && window.bootstrap ? bootstrap.Offcanvas.getInstance(drawer) : null;
+        instance?.hide();
+        window.setTimeout(() => destination.scrollIntoView({ behavior: "smooth", block: "start" }), 180);
+        return;
+      }
+
+      event.preventDefault();
+      const city = window.weatherDashboardData?.city || readList(storageKeys.recent)[0] || "";
+      const query = city ? `?city=${encodeURIComponent(city)}` : "";
+      window.location.href = `/Weather/Search${query}${hash}`;
+    });
+  });
+}
+
+function initExportLinks() {
+  document.querySelectorAll("[data-export-link]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const exportButton = document.getElementById("downloadSummaryBtn");
+      if (exportButton) {
+        event.preventDefault();
+        exportButton.click();
+        const drawer = document.getElementById("appDrawer");
+        const instance = drawer && window.bootstrap ? bootstrap.Offcanvas.getInstance(drawer) : null;
+        instance?.hide();
+        return;
+      }
+
+      event.preventDefault();
+      const city = window.weatherDashboardData?.city || readList(storageKeys.recent)[0] || "";
+      window.location.href = city ? `/Weather/Search?city=${encodeURIComponent(city)}&export=1` : "/Weather/Search";
     });
   });
 }
@@ -1046,6 +1195,10 @@ function initExports() {
     link.click();
     URL.revokeObjectURL(link.href);
   });
+
+  if (new URLSearchParams(window.location.search).get("export") === "1") {
+    window.setTimeout(() => document.getElementById("downloadSummaryBtn")?.click(), 250);
+  }
 }
 
 function initQuickActions() {
@@ -1261,6 +1414,18 @@ function applyAccessibility(settings) {
   document.body.classList.toggle("accessibility-high-contrast", !!settings.contrast);
   document.body.classList.toggle("reduce-motion", !!settings.motion);
   localStorage.setItem(storageKeys.accessibility, JSON.stringify(settings));
+  syncAccessibilityControls(settings);
+}
+
+function syncAccessibilityControls(settings) {
+  document.querySelectorAll("[data-accessibility]").forEach((button) => {
+    const setting = button.dataset.accessibility;
+    if (setting === "reset") return;
+    const enabled = !!settings[setting];
+    button.classList.toggle("is-active", enabled);
+    button.setAttribute("aria-pressed", String(enabled));
+    button.textContent = enabled ? "On" : "Off";
+  });
 }
 
 function wireWeatherToolActions() {
@@ -1322,6 +1487,16 @@ function wireWeatherToolActions() {
   });
 }
 
+function initAccessibilityControls() {
+  document.querySelectorAll("[data-accessibility]").forEach((button) => button.addEventListener("click", () => {
+    const setting = button.dataset.accessibility;
+    const settings = JSON.parse(localStorage.getItem(storageKeys.accessibility) || "{}");
+    if (setting === "reset") Object.keys(settings).forEach((key) => delete settings[key]); else settings[setting] = !settings[setting];
+    applyAccessibility(settings);
+  }));
+  syncAccessibilityControls(JSON.parse(localStorage.getItem(storageKeys.accessibility) || "{}"));
+}
+
 function initHeroSlideshow() {
   const slider = document.getElementById("weatherHeroSlider");
   if (!slider) return;
@@ -1360,7 +1535,7 @@ function initVoiceSearch() {
 
   if (!SpeechRecognition) {
     button.addEventListener("click", () => {
-      if (status) status.textContent = translations[currentLanguage()].voiceUnsupported;
+      if (status) status.textContent = languageText(currentLanguage(), "voiceUnsupported");
     });
     return;
   }
@@ -1370,7 +1545,7 @@ function initVoiceSearch() {
   recognition.interimResults = false;
 
   button.addEventListener("click", () => {
-    if (status) status.textContent = translations[currentLanguage()].listening;
+    if (status) status.textContent = languageText(currentLanguage(), "listening");
     button.classList.add("listening");
     recognition.start();
   });
@@ -1379,14 +1554,14 @@ function initVoiceSearch() {
     const transcript = event.results[0][0].transcript;
     const city = parseCityFromSpeech(transcript);
     if (input) input.value = city;
-    if (status) status.textContent = `${translations[currentLanguage()].heard}: "${transcript}"`;
+    if (status) status.textContent = `${languageText(currentLanguage(), "heard")}: "${transcript}"`;
     document.getElementById("weatherSearchForm")?.requestSubmit();
   });
 
   recognition.addEventListener("end", () => button.classList.remove("listening"));
   recognition.addEventListener("error", () => {
     button.classList.remove("listening");
-    if (status) status.textContent = translations[currentLanguage()].voiceFailed;
+    if (status) status.textContent = languageText(currentLanguage(), "voiceFailed");
   });
 }
 
@@ -1623,7 +1798,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initExports();
   initQuickActions();
   initDrawerAnchors();
+  initDashboardLinks();
+  initExportLinks();
   applyAccessibility(JSON.parse(localStorage.getItem(storageKeys.accessibility) || "{}"));
+  initAccessibilityControls();
   initWeatherTools();
   initHeroSlideshow();
   initGreeting();
@@ -1632,9 +1810,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initShareCard();
   initForecastDetails();
   applyLanguage(localStorage.getItem(storageKeys.language) || "en");
+  void translateWholeApplication(currentLanguage());
 
   document.getElementById("languageSelect")?.addEventListener("change", (event) => {
-    applyLanguage(event.target.value);
+    setApplicationLanguage(event.target.value);
   });
 
   document.getElementById("themeToggle")?.addEventListener("click", () => {

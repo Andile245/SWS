@@ -750,8 +750,8 @@ body.dark-mode .chatbot-panel {
 
 .hourly-forecast-card { margin-top: 1rem; padding: 1.1rem; }
 .hourly-forecast-card .forecast-heading span { color: var(--text-muted); font-size: .82rem; font-weight: 700; }
-.hourly-forecast-strip { display: flex; gap: .65rem; overflow-x: auto; padding: .35rem 0 .2rem; scrollbar-width: thin; }
-.hourly-forecast-strip article { align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); border-radius: 16px; display: grid; flex: 0 0 78px; gap: .28rem; justify-items: center; padding: .65rem .35rem; }
+.hourly-forecast-strip { display: flex; gap: .65rem; overflow-x: auto; overscroll-behavior-inline: contain; padding: .35rem 0 .65rem; scrollbar-color: rgba(255,255,255,.65) transparent; scrollbar-width: thin; }
+.hourly-forecast-strip article { align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); border-radius: 16px; display: grid; flex: 0 0 88px; gap: .28rem; justify-items: center; padding: .65rem .35rem; }
 .hourly-forecast-strip time, .hourly-forecast-strip small { color: var(--text-muted); font-size: .75rem; }
 .hourly-forecast-strip img { height: 34px; width: 34px; }
 .hourly-forecast-strip small { align-items: center; display: flex; gap: .15rem; }
@@ -898,6 +898,12 @@ body.dark-mode .chatbot-panel {
   height: min(62vh, 620px);
   min-height: 430px;
   overflow: hidden;
+}
+
+.weather-layers-map.map-tiles-unavailable {
+  background:
+    linear-gradient(135deg, rgba(17, 95, 158, .86), rgba(68, 180, 203, .72)),
+    repeating-linear-gradient(35deg, rgba(255,255,255,.12) 0 2px, transparent 2px 24px);
 }
 
 .layer-control-list {
@@ -1492,9 +1498,13 @@ body:has(.weather-mobile-shell) .app-main {
 .forecast-glass-card { border-radius: 1.8rem; margin: 1rem 0; padding: 1rem .8rem 1.05rem; }.forecast-heading { align-items: center; display: flex; justify-content: space-between; margin: 0 .4rem .7rem; }.forecast-heading h2 { font-size: 1.25rem; font-weight: 500; margin: 0; text-transform: uppercase; }.forecast-heading a { color: #fff; font-size: 3rem; font-weight: 200; line-height: .5; text-decoration: none; }
 .glass-forecast-grid { display: grid; gap: .55rem; grid-template-columns: repeat(5, minmax(0, 1fr)); }.glass-forecast-grid article, .forecast-day-button { align-items: center; background: linear-gradient(145deg, rgba(255,255,255,.25), rgba(21,86,162,.25)); border: 1px solid rgba(255,255,255,.48); border-radius: 1.25rem; color: #fff; display: flex; flex-direction: column; min-width: 0; padding: .65rem .15rem; text-align: center; }.forecast-day-button { cursor: pointer; font: inherit; transition: background 160ms ease, border-color 160ms ease, transform 160ms ease; }.forecast-day-button:hover, .forecast-day-button:focus-visible { background: linear-gradient(145deg, rgba(255,255,255,.34), rgba(21,86,162,.34)); border-color: rgba(255,255,255,.82); outline: 0; transform: translateY(-2px); }.glass-forecast-grid time { font-size: .78rem; font-weight: 800; }.glass-forecast-grid img { filter: drop-shadow(0 4px 5px rgba(255,189,71,.35)); height: 2.6rem; margin: .3rem 0; width: 2.6rem; }.glass-forecast-grid strong { font-size: 1.45rem; }.glass-forecast-grid small { font-size: 1rem; opacity: .84; }
 
-.forecast-detail-modal { align-items: center; background: rgba(8, 20, 42, .62); display: none; inset: 0; justify-content: center; padding: 1rem; position: fixed; z-index: 1085; }
+.forecast-detail-modal { align-items: flex-start; background: rgba(8, 20, 42, .62); display: none; inset: 0; justify-content: center; overflow-y: auto; padding: max(1rem, env(safe-area-inset-top)) 1rem calc(7.5rem + env(safe-area-inset-bottom)); position: fixed; z-index: 1085; }
 .forecast-detail-modal.show { display: flex; }
-.forecast-detail-panel { border-radius: 1.6rem; max-width: 560px; padding: 1.15rem; width: 100%; }
+.forecast-detail-panel { border-radius: 1.6rem; margin: auto 0; max-width: 560px; padding: 1.15rem; width: 100%; }
+
+@media (max-width: 800px) {
+  .forecast-detail-panel { margin: 0; }
+}
 .forecast-detail-heading { align-items: flex-start; display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
 .forecast-detail-heading h2 { font-size: 1.4rem; margin: .1rem 0 0; }
 .glass-icon-button { align-items: center; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.38); border-radius: 50%; color: #fff; display: inline-flex; height: 2.5rem; justify-content: center; width: 2.5rem; }

@@ -34,7 +34,7 @@ public sealed class OpenWeatherMapService : IWeatherService
 
         if (IsMissingOrExampleKey(options.ApiKey))
         {
-            return GetDemoOrMissingKeyResult(cacheKey, normalizedCity, options);
+            return MissingApiKeyResult();
         }
 
         var location = await GetDirectGeocodeAsync(normalizedCity, options.ApiKey, cancellationToken);
@@ -59,7 +59,7 @@ public sealed class OpenWeatherMapService : IWeatherService
 
         if (IsMissingOrExampleKey(options.ApiKey))
         {
-            return GetDemoOrMissingKeyResult(cacheKey, "Your Location", options, latitude, longitude);
+            return MissingApiKeyResult();
         }
 
         var query = $"lat={latitude.ToString(CultureInfo.InvariantCulture)}&lon={longitude.ToString(CultureInfo.InvariantCulture)}";
@@ -67,17 +67,8 @@ public sealed class OpenWeatherMapService : IWeatherService
         return await GetWeatherCoreAsync(cacheKey, query, "your location", options, cancellationToken, latitude, longitude, location);
     }
 
-    private WeatherResult GetDemoOrMissingKeyResult(string cacheKey, string place, WeatherOptions options, double? latitude = null, double? longitude = null)
-    {
-        if (!options.EnableDemoDataWhenApiKeyMissing)
-        {
-            return WeatherResult.Failure("The OpenWeatherMap API key is not configured yet. Add it to appsettings.json and try again.");
-        }
-
-        var demoBundle = CreateDemoBundle(place, latitude, longitude);
-        _cache.Set(cacheKey, demoBundle, TimeSpan.FromMinutes(Math.Max(1, options.CacheExpiryMinutes)));
-        return WeatherResult.Success(demoBundle);
-    }
+    private static WeatherResult MissingApiKeyResult() => WeatherResult.Failure(
+        "The OpenWeatherMap API key is not configured. Add OpenWeatherMap:ApiKey with .NET User Secrets or an environment variable, then try again.");
 
     private async Task<WeatherResult> GetWeatherCoreAsync(
         string cacheKey,
@@ -157,7 +148,7 @@ public sealed class OpenWeatherMapService : IWeatherService
 
         if (response.StatusCode == HttpStatusCode.Unauthorized)
         {
-            return ApiResult<T>.Failure("OpenWeatherMap rejected the API key. Paste a real key from your OpenWeatherMap account into appsettings.json.");
+            return ApiResult<T>.Failure("OpenWeatherMap rejected the API key. Update your .NET User Secret or OpenWeatherMap__ApiKey environment variable and try again.");
         }
 
         if ((int)response.StatusCode == 429)
@@ -285,164 +276,6 @@ public sealed class OpenWeatherMapService : IWeatherService
     private static string FirstNonEmpty(params string?[] values)
     {
         return values.FirstOrDefault(value => !string.IsNullOrWhiteSpace(value)) ?? string.Empty;
-    }
-
-    private static WeatherBundle CreateDemoBundle(string requestedCity, double? requestedLatitude, double? requestedLongitude)
-    {
-        var location = ResolveDemoLocation(requestedCity, requestedLatitude, requestedLongitude);
-        var city = location.Name;
-        var now = DateTimeOffset.Now;
-        var condition = GetDemoCondition(city);
-        var hash = GetDemoSeed(city);
-        var baseTemperature = 18 + hash % 10;
-        var isWetCondition = condition.Id is >= 200 and < 600;
-        var sunrise = new DateTimeOffset(now.Year, now.Month, now.Day, 6, 10, 0, now.Offset).ToUnixTimeSeconds();
-        var sunset = new DateTimeOffset(now.Year, now.Month, now.Day, 17, 35, 0, now.Offset).ToUnixTimeSeconds();
-
-        var current = new CurrentWeatherApiResponse
-        {
-            CityName = city,
-            Sys = new SystemInfo { Country = "Demo", Sunrise = sunrise, Sunset = sunset },
-            Main = new MainWeatherInfo
-            {
-                Temperature = baseTemperature,
-                FeelsLike = baseTemperature + 1,
-                Humidity = 52 + hash % 30,
-                Pressure = 1012 + hash % 16
-            },
-            Wind = new WindInfo { Speed = 2.4 + hash % 30 / 10.0 },
-            Coord = new CoordinateInfo { Latitude = location.Latitude, Longitude = location.Longitude },
-            Clouds = new CloudInfo { All = condition.Id > 800 ? 72 : 18 },
-            Visibility = 10000,
-            Weather =
-            [
-                new WeatherConditionInfo
-                {
-                    Id = condition.Id,
-                    Main = condition.Main,
-                    Description = condition.Description,
-                    Icon = condition.Icon
-                }
-            ]
-        };
-
-        var forecast = new ForecastApiResponse();
-        for (var day = 0; day < 5; day++)
-        {
-            for (var hour = 0; hour < 24; hour += 3)
-            {
-                var forecastTime = now.Date.AddDays(day).AddHours(hour);
-                var temp = baseTemperature + day - 1 + (hour is >= 12 and <= 15 ? 4 : 0);
-                var wetterHour = isWetCondition && hour is >= 9 and <= 18;
-                var precipitationChance = wetterHour ? Math.Clamp(0.45 + (hash % 25 / 100.0) - (day * 0.04), 0.15, 0.85) : 0.05;
-                var rainAmount = wetterHour ? Math.Round(0.3 + (hash % 12 / 10.0), 1) : 0;
-                forecast.List.Add(new ForecastItemInfo
-                {
-                    UnixTime = new DateTimeOffset(forecastTime).ToUnixTimeSeconds(),
-                    Main = new MainWeatherInfo
-                    {
-                        Temperature = temp,
-                        FeelsLike = temp,
-                        TempMin = temp - 2,
-                        TempMax = temp + 2,
-                        Humidity = Math.Clamp(current.Main.Humidity - day * 2 + hour / 3, 35, 96),
-                        Pressure = current.Main.Pressure
-                    },
-                    Weather =
-                    [
-                        new WeatherConditionInfo
-                        {
-                            Id = condition.Id,
-                            Main = condition.Main,
-                            Description = condition.Description,
-                            Icon = condition.Icon
-                        }
-                    ],
-                    Wind = new WindInfo { Speed = Math.Round(current.Wind.Speed + ((hour / 3) % 3) * 0.35, 1) },
-                    Clouds = new CloudInfo { All = isWetCondition ? 72 + (hour % 4) * 4 : current.Clouds.All },
-                    Visibility = isWetCondition ? 8000 : 10000,
-                    ProbabilityOfPrecipitation = precipitationChance,
-                    Rain = new RainInfo { ThreeHours = rainAmount }
-                });
-            }
-        }
-
-        return new WeatherBundle
-        {
-            Current = current,
-            Forecast = forecast,
-            Location = location,
-            AirQuality = new AirQualityApiResponse
-            {
-                List = [new AirQualityItemInfo { Main = new AirQualityMainInfo { Aqi = 2 } }]
-            },
-            RetrievedAt = DateTimeOffset.UtcNow,
-            IsDemoData = true
-        };
-    }
-
-    private static WeatherConditionInfo GetDemoCondition(string city)
-    {
-        return (GetDemoSeed(city) % 4) switch
-        {
-            0 => new WeatherConditionInfo { Id = 800, Main = "Clear", Description = "clear sky", Icon = "01d" },
-            1 => new WeatherConditionInfo { Id = 500, Main = "Rain", Description = "light rain", Icon = "10d" },
-            2 => new WeatherConditionInfo { Id = 802, Main = "Clouds", Description = "scattered clouds", Icon = "03d" },
-            _ => new WeatherConditionInfo { Id = 701, Main = "Mist", Description = "mist", Icon = "50d" }
-        };
-    }
-
-    private static GeoLocationInfo ResolveDemoLocation(string requestedCity, double? latitude, double? longitude)
-    {
-        if (latitude.HasValue && longitude.HasValue)
-        {
-            return new GeoLocationInfo
-            {
-                Name = string.IsNullOrWhiteSpace(requestedCity) ? "Your Current Location" : requestedCity,
-                Country = "Demo",
-                Latitude = latitude.Value,
-                Longitude = longitude.Value
-            };
-        }
-
-        var normalized = string.Join(' ', requestedCity.Trim().ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries));
-        return normalized switch
-        {
-            "cape town" or "capetown" => DemoLocation("Cape Town", "Western Cape", -33.9249, 18.4241),
-            "durban" => DemoLocation("Durban", "KwaZulu-Natal", -29.8587, 31.0218),
-            "johannesburg" or "joburg" or "jozi" => DemoLocation("Johannesburg", "Gauteng", -26.2041, 28.0473),
-            "pretoria" or "tshwane" => DemoLocation("Pretoria", "Gauteng", -25.7479, 28.2293),
-            "gqeberha" or "port elizabeth" => DemoLocation("Gqeberha", "Eastern Cape", -33.9608, 25.6022),
-            "bloemfontein" => DemoLocation("Bloemfontein", "Free State", -29.0852, 26.1596),
-            "mbombela" or "nelspruit" => DemoLocation("Mbombela", "Mpumalanga", -25.4658, 30.9853),
-            "polokwane" => DemoLocation("Polokwane", "Limpopo", -23.9045, 29.4689),
-            "kimberley" => DemoLocation("Kimberley", "Northern Cape", -28.7282, 24.7499),
-            "mahikeng" or "mafikeng" => DemoLocation("Mahikeng", "North West", -25.8652, 25.6442),
-            _ => new GeoLocationInfo { Name = requestedCity.Trim(), Country = "Demo" }
-        };
-    }
-
-    private static GeoLocationInfo DemoLocation(string name, string state, double latitude, double longitude) => new()
-    {
-        Name = name,
-        State = state,
-        Country = "ZA",
-        Latitude = latitude,
-        Longitude = longitude
-    };
-
-    private static int GetDemoSeed(string value)
-    {
-        unchecked
-        {
-            var hash = 17;
-            foreach (var character in value.Trim().ToUpperInvariant())
-            {
-                hash = (hash * 31) + character;
-            }
-
-            return hash == int.MinValue ? int.MaxValue : Math.Abs(hash);
-        }
     }
 
     private sealed class ApiResult<T>

@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc;
 using SmartWeatherSystem.Models.Weather;
@@ -11,10 +13,12 @@ public sealed class WeatherController : Controller
     private const string UnitSessionKey = "weather-unit";
     private const string HistorySessionKey = "weather-history";
     private readonly IWeatherService _weatherService;
+    private readonly IHttpClientFactory _httpClientFactory;
 
-    public WeatherController(IWeatherService weatherService)
+    public WeatherController(IWeatherService weatherService, IHttpClientFactory httpClientFactory)
     {
         _weatherService = weatherService;
+        _httpClientFactory = httpClientFactory;
     }
 
     [HttpGet]
@@ -133,11 +137,6 @@ public sealed class WeatherController : Controller
         }
 
         var request = ParseAssistantQuestion(question, currentCity);
-        if (!IsWeatherRelatedQuestion(question))
-        {
-            return Json(new { answer = "I can help with weather, climate, forecasts, travel conditions, outdoor activities, clothing, rain, wind, heat, and safety advice. Ask me something weather-related and I will guide you." });
-        }
-
         if (string.IsNullOrWhiteSpace(request.City))
         {
             return Json(new { answer = BuildGeneralWeatherAnswer(question) });
@@ -153,6 +152,41 @@ public sealed class WeatherController : Controller
         ApplyWeatherData(model, result.Data);
 
         return Json(new { answer = BuildAssistantAnswer(question, request, model) });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Translate(string? text, string? language, CancellationToken cancellationToken)
+    {
+        var supportedLanguages = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "af", "zu", "xh", "nso", "tn", "st", "ts", "ss", "ve", "nr"
+        };
+        var source = text?.Trim();
+        if (string.IsNullOrWhiteSpace(source) || source.Length > 500 || string.IsNullOrWhiteSpace(language) || !supportedLanguages.Contains(language))
+        {
+            return BadRequest();
+        }
+
+        var client = _httpClientFactory.CreateClient();
+        var requestUrl = $"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl={Uri.EscapeDataString(language)}&dt=t&q={Uri.EscapeDataString(source)}";
+        using var response = await client.GetAsync(requestUrl, cancellationToken);
+        if (!response.IsSuccessStatusCode)
+        {
+            return StatusCode((int)response.StatusCode);
+        }
+
+        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+        using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+        var translated = new StringBuilder();
+        foreach (var segment in document.RootElement[0].EnumerateArray())
+        {
+            if (segment.GetArrayLength() > 0 && segment[0].ValueKind == JsonValueKind.String)
+            {
+                translated.Append(segment[0].GetString());
+            }
+        }
+
+        return Json(new { translation = translated.ToString() });
     }
 
     [HttpGet]
@@ -388,7 +422,6 @@ public sealed class WeatherController : Controller
         var localNow = DateTimeOffset.Now;
 
         model.FromCache = data.FromCache;
-        model.IsDemoData = data.IsDemoData;
         model.RetrievedAt = data.RetrievedAt;
         model.ThemeClass = GetThemeClass(condition.Id, condition.Icon);
         model.Current = new CurrentWeatherViewModel
